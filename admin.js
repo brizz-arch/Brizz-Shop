@@ -20,6 +20,10 @@
   function safe(value) {
     return String(value == null ? "" : value).replace(/[&<>"']/g, (c) => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
   }
+  function dateLabel(value) {
+    const date = new Date(value);
+    return Number.isNaN(date.getTime()) ? "Date unavailable" : date.toLocaleString();
+  }
   async function loadRequests() {
     $("pending-list").innerHTML = '<div class="panel muted">Loading pending deposits...</div>';
     try {
@@ -31,7 +35,7 @@
       $("pending-list").innerHTML = data.requests.map((item) => {
         const note = item.payment_details || {};
         return '<article class="panel review-card" data-id="' + safe(item.id) + '">' +
-          '<div class="review-head"><div><div class="eyebrow">' + safe(item.reference) + '</div><h3>NPR ' + Number(item.amount_npr).toLocaleString("en-IN") + '</h3><p class="muted">' + safe(item.user_email || item.user_id) + '</p></div><span class="status">PENDING</span></div>' +
+          '<div class="review-head"><div><div class="eyebrow">' + safe(item.reference) + '</div><h3>NPR ' + Number(item.amount_npr).toLocaleString("en-IN") + '</h3><p class="muted">' + safe(item.user_email || item.user_id) + '</p><p class="review-date">Submitted ' + safe(dateLabel(item.created_at)) + '</p></div><span class="status">PENDING</span></div>' +
           '<p class="review-method">Payment method: <strong>' + safe(note.payment_method || "Not supplied") + '</strong></p>' +
           (item.proof_url ? '<a class="proof-link" href="' + safe(item.proof_url) + '" target="_blank" rel="noreferrer"><img src="' + safe(item.proof_url) + '" alt="Customer payment receipt">Open receipt ↗</a>' : '<p class="message">Receipt unavailable. Do not approve without checking evidence.</p>') +
           '<div class="review-actions"><button type="button" class="approve-button" data-action="approve" ' + (!item.proof_url ? "disabled" : "") + '>Approve & credit wallet</button><button type="button" class="reject-button" data-action="reject">Reject</button></div>' +
