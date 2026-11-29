@@ -1,0 +1,90 @@
+const crypto = require("crypto");
+const catalog = require("../../catalog.json");
+const { send, configReady, currentUser, db } = require("../_wallet");
+
+module.exports = async function handler(req, res) {
+  if (req.method !== "POST") return send(res, 405, { error: "Method not allowed." });
+  if (!configReady()) return send(res, 503, { error: "Wallet checkout is not configured." });
+  try {
+    const user = await currentUser(req);
+    if (!user) return send(res, 401, { error: "Sign in to your BRIZZ STORE wallet before paying." });
+    let body = req.body;
+    if (typeof body === "string") {
+      try { body = JSON.parse(body); } catch (_) { return send(res, 400, { error: "Invalid checkout details." }); }
+    }
+    const name = String(body && body.name || "").trim().slice(0, 60);
+    const contact = String(body && body.contact || "").trim().slice(0, 80);
+    const note = String(body && body.note || "").trim().slice(0, 300);
+    if (name.length < 2 || contact.length < 3) return send(res, 400, { error: "Enter your name and contact details." });
+    if (!Array.isArray(body.items) || !body.items.length || body.items.length > 12) return send(res, 400, { error: "Your cart is empty or invalid." });
+
+    const items = [];
+    let total = 0;
+    for (const requested of body.items) {
+      const product = catalog.products.find((entry) => entry.id === String(requested.productId || ""));
+      const variant = product && product.variants.find((entry) => entry.id === String(requested.variantId || ""));
+      const quantity = Number(requested.quantity);
+      if (!product || !variant || !Number.isInteger(quantity) || quantity < 1 || quantity > 10) {
+        return send(res, 400, { error: "A selected plan is invalid. Refresh your cart and try again." });
+      }
+      total += variant.price * quantity;
+      items.push({ product: product.name, plan: variant.label, price: variant.price, quantity });
+    }
+
+    const orderId = "BRZ-" + Date.now().toString(36).toUpperCase() + "-" + crypto.randomBytes(2).toString("hex").toUpperCase();
+    const result = await db("rpc/checkout_with_wallet", {
+      method: "POST",
+      body: {
+        p_user_id: user.id,
+        p_order_id: orderId,
+        p_customer_name: name,
+        p_customer_contact: contact,
+        p_note: note,
+        p_items: items,
+        p_total_npr: total
+      }
+    });
+    const saved = Array.isArray(result) ? result[0] : result;
+
+    const token = process.env.BOT_TOKEN;
+    const adminChatId = process.env.ADMIN_CHAT_ID;
+    let notificationSent = false;
+    if (token && adminChatId) {
+      const lines = items.map((item) => "• " + item.product + " — " + item.plan + " × " + item.quantity);
+      const message = [
+        "<b>BRIZZ STORE — WALLET ORDER PAID</b>",
+        "<b>Reference:</b> " + orderId,
+        "<b>Customer:</b> " + String(user.email || user.id).replace(/[&<>"]/g, ""),
+        "<b>Contact:</b> " + name.replace(/[&<>"]/g, "") + " · " + contact.replace(/[&<>"]/g, ""),
+        "<b>Items:</b>",
+        ...lines,
+        "<b>Total:</b> NPR " + total.toLocaleString("en-IN"),
+        "<b>Remaining balance:</b> NPR " + Number(saved.balance_npr).toLocaleString("en-IN")
+      ].join("\n");
+      try {
+        const sent = await fetch("https://api.telegram.org/bot" + token + "/sendMessage", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ chat_id: adminChatId, text: message, parse_mode: "HTML", disable_web_page_preview: true })
+        });
+        const data = await sent.json();
+        notificationSent = Boolean(sent.ok && data.ok);
+      } catch (_) { /* Order and wallet debit are already committed atomically. */ }
+    }
+
+    return send(res, 201, {
+      ok: true,
+      orderId: orderId,
+      total: total,
+      balance: saved.balance_npr,
+      notificationSent
+    });
+  } catch (error) {
+    const detail = String(error && error.message || "");
+    if (/Insufficient wallet balance/i.test(detail)) {
+      return send(res, 409, { error: "Your wallet balance is too low for this order. Please top up first." });
+    }
+    console.error("BRIZZ wallet checkout failed:", detail);
+    return send(res, 502, { error: "Wallet checkout could not be completed. Your balance has not been charged unless the order was successfully created." });
+  }
+};
