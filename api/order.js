@@ -41,6 +41,7 @@ module.exports = async function handler(req, res) {
   const token = process.env.BOT_TOKEN;
   const adminChatId = process.env.ADMIN_CHAT_ID;
   if (!token || !adminChatId) {
+    if (orderSaved) return send(res, 200, { ok: true, orderId: orderId, total: total, orderSaved: true, notificationSent: false });
     return send(res, 503, { error: "Order notifications are not configured yet. Please contact BRIZZ STORE on Telegram." });
   }
   const orderId = "BRZ-" + Date.now().toString(36).toUpperCase() + "-" + crypto.randomBytes(2).toString("hex").toUpperCase();
