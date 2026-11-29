@@ -107,7 +107,7 @@ The customer wallet pages are available at `/wallet` and the restricted review p
 ### Current limits / not yet launch-ready
 
 - The wallet backend and customer/admin interfaces are committed, but it is **not live until Supabase and Vercel environment variables are configured and the SQL is run**.
-- Product checkout has not yet been connected to wallet debiting. It will only be enabled together with the supplier fulfilment workflow so customers are not charged without a reliable fulfilment path.
+- Wallet checkout is connected to atomic wallet debit and order creation. Automatic key delivery is still unavailable until the real supplier API and fulfilment workflow are configured; do not promise instant key delivery yet.
 - Automatic key delivery still requires the supplier's real API documentation, endpoint and authentication details. Do not put supplier secrets in the browser or in GitHub.
 - The payment QR and receiving account values are intentionally left blank until the owner supplies the correct payment details.
 
