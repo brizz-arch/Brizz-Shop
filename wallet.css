@@ -51,3 +51,6 @@
 .leaderboard-rank{font:700 14px "Space Grotesk";color:#e17c86}.leaderboard-row strong,.leaderboard-row small{display:block}.leaderboard-row strong{font-size:12px}.leaderboard-row small{font-size:9px;color:var(--muted);margin-top:4px}.leaderboard-row b{font:600 12px "Space Grotesk"}
 .transaction-side b.negative{color:#f08a94}.transaction-side b.positive{color:#79d9a4}
 @media(max-width:720px){.account-layout{grid-template-columns:1fr}.account-sidebar{position:static;display:flex;overflow-x:auto;gap:4px;padding:8px}.sidebar-label{display:none}.account-nav{width:auto;white-space:nowrap;padding:10px 12px}.account-nav.sound-toggle{margin:0;border:0;padding:10px 12px}.account-content{width:100%}}
+
+/* Manual fulfilment details */
+.delivery-input{display:block;width:100%;min-height:104px;margin:12px 0;padding:12px;border:1px solid var(--line,#30333b);border-radius:12px;background:#101116;color:inherit;font:inherit;resize:vertical}.delivery-saved,.customer-delivery{margin-top:12px;padding:14px;border:1px solid var(--line,#30333b);border-radius:12px;background:rgba(255,255,255,.03)}.delivery-saved pre,.customer-delivery pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 0;font:inherit;color:inherit}
