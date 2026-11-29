@@ -8,7 +8,7 @@ module.exports = async function handler(req, res) {
     if (!user) return send(res, 401, { error: "Please sign in to view your orders." });
     const orders = await db(
       "store_orders?user_id=eq." + encodeURIComponent(user.id) +
-      "&select=order_id,items,total_npr,status,created_at,updated_at&order=created_at.desc&limit=50"
+      "&select=order_id,items,total_npr,status,delivered_content,delivered_at,created_at,updated_at&order=created_at.desc&limit=50"
     );
     return send(res, 200, { orders: orders || [] });
   } catch (error) {
