@@ -379,7 +379,13 @@ begin
   if not found or current_status<>'pending' then raise exception 'No pending reseller application'; end if;
   update public.customer_profiles set reseller_status=case when p_approve then 'approved' else 'rejected' end,updated_at=now()
   where user_id=p_user_id;
-  return jsonb_build_object('ok',true,'status',case when p_approve then 'approved' else 'rejected' end);
+  if not p_approve then
+    insert into public.wallets(user_id,balance_npr) values(p_user_id,1000)
+    on conflict(user_id) do update set balance_npr=public.wallets.balance_npr+1000,updated_at=now();
+    insert into public.wallet_transactions(user_id,kind,amount_npr,status,reference,note,reviewed_at)
+    values(p_user_id,'refund',1000,'approved','BRZRR-'||upper(encode(gen_random_bytes(5),'hex')),'Refund for rejected reseller application',now());
+  end if;
+  return jsonb_build_object('ok',true,'status',case when p_approve then 'approved' else 'rejected' end,'refunded',not p_approve);
 end;
 $$;
 revoke all on function public.review_brizz_reseller(uuid,boolean) from public,anon,authenticated;
