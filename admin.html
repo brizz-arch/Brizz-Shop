@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090a0d">
+  <title>Wallet Admin — BRIZZ STORE</title>
+  <link rel="stylesheet" href="/wallet.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="wallet-header">
+    <a class="brand" href="/"><span class="brand-mark">B<span>.</span></span><span class="brand-copy"><strong>BRIZZ</strong><small>STORE ADMIN</small></span></a>
+    <nav><a href="/">Store</a><a href="/wallet">Wallet</a><a class="active" href="/admin">Admin</a></nav>
+  </header>
+  <main class="wallet-shell">
+    <div class="wallet-intro"><div class="eyebrow">PRIVATE CONTROL PANEL</div><h1>Wallet <span>reviews.</span></h1><p>Review uploaded receipts. Approve only after matching the payment in your eSewa, Khalti or bank account.</p></div>
+    <section class="auth-card" id="admin-auth">
+      <div class="eyebrow">ADMIN SIGN IN</div><h2>Restricted access</h2>
+      <form id="admin-login">
+        <label>Admin email<input id="admin-email" type="email" required autocomplete="username"></label>
+        <label>Password<input id="admin-password" type="password" required autocomplete="current-password"></label>
+        <button class="primary-button" id="login-button" type="submit">Sign in <span>→</span></button>
+      </form>
+      <p class="message" id="admin-auth-message" role="status"></p>
+    </section>
+    <section id="admin-panel" class="hidden">
+      <div class="dashboard-top"><div><div class="eyebrow">DEPOSIT MANAGEMENT</div><h2>Pending top-ups</h2><p class="muted" id="admin-identity"></p></div><div><button class="ghost-button" id="reload-requests" type="button">Refresh</button> <button class="ghost-button" id="admin-signout" type="button">Sign out</button></div></div>
+      <div id="pending-list" class="admin-list"><div class="panel muted">Loading requests...</div></div>
+      <p class="message" id="admin-message" role="status"></p>
+    </section>
+  </main>
+  <footer><span>BRIZZ STORE · Admin tools</span><a href="/">Back to store ↗</a></footer>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="/admin.js" defer></script>
+</body>
+</html>
