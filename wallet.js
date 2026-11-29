@@ -266,6 +266,13 @@
       document.querySelectorAll("[data-account-view]").forEach(b=>b.classList.toggle("active",b===button));
       document.querySelectorAll("[data-view]").forEach(view=>view.classList.toggle("hidden",view.dataset.view!==button.dataset.accountView));
     }));
+    document.querySelectorAll("[data-jump-view]").forEach(button=>button.addEventListener("click",()=>{
+      const target=button.dataset.jumpView;
+      document.querySelectorAll("[data-account-view]").forEach(nav=>nav.classList.toggle("active",nav.dataset.accountView===target));
+      document.querySelectorAll("[data-view]").forEach(view=>view.classList.toggle("hidden",view.dataset.view!==target));
+      const activeView=document.querySelector('[data-view="'+target+'"]');
+      if(activeView) activeView.scrollIntoView({behavior:"smooth",block:"start"});
+    }));
     $("sound-toggle").addEventListener("click",()=>{
       const off=localStorage.getItem("brizz_sounds")==="off";
       localStorage.setItem("brizz_sounds",off?"on":"off");
