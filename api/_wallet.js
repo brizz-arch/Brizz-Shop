@@ -37,8 +37,23 @@ async function db(path, options = {}) {
   if (!response.ok) throw new Error(data && data.message ? data.message : "Wallet database request failed");
   return data;
 }
+async function signedProofUrl(path) {
+  const encoded = String(path).split("/").map(encodeURIComponent).join("/");
+  const response = await fetch(SUPABASE_URL + "/storage/v1/object/sign/wallet-proofs/" + encoded, {
+    method: "POST",
+    headers: {
+      apikey: SERVICE_KEY,
+      Authorization: "Bearer " + SERVICE_KEY,
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({ expiresIn: 3600 })
+  });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok || !data.signedURL) return null;
+  return data.signedURL.startsWith("http") ? data.signedURL : SUPABASE_URL + "/storage/v1" + data.signedURL;
+}
 function isAdmin(user) {
   const allowed = (process.env.ADMIN_EMAILS || "").split(",").map(x => x.trim().toLowerCase()).filter(Boolean);
   return Boolean(user && user.email && allowed.includes(user.email.toLowerCase()));
 }
-module.exports = { send, configReady, currentUser, db, isAdmin, bearer, SUPABASE_URL };
+module.exports = { send, configReady, currentUser, db, isAdmin, bearer, signedProofUrl, SUPABASE_URL };
