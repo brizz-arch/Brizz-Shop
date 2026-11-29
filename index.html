@@ -126,7 +126,7 @@
     <form id="checkout-form">
       <label class="form-label">Your name<input name="name" required maxlength="60" placeholder="Enter your name"></label>
       <label class="form-label">Telegram or WhatsApp contact<input name="contact" required maxlength="80" placeholder="@username or phone number"></label>
-      <label class="form-label">Preferred payment method<select name="payment" required><option value="">Select preference</option><option>eSewa</option><option>Khalti</option><option>QR / Bank transfer</option><option>Discuss with support</option></select></label>
+      <label class="form-label">Preferred payment method<select name="payment" required><option value="">Select preference</option><option>eSewa</option><option>Khalti</option><option>QR / Bank transfer</option><option>Discuss with support</option><option>Wallet balance</option></select></label>
       <label class="form-label">Order note <span class="optional-label">OPTIONAL</span><textarea name="note" maxlength="300" rows="3" placeholder="Anything the team should know?"></textarea></label>
       <div class="checkout-summary"><span>Order total</span><strong id="checkout-total">NPR 0</strong></div>
       <button class="button button-primary full-button" id="submit-order" type="submit">Submit order <span>→</span></button>
@@ -135,6 +135,7 @@
     </form>
   </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="/app.js" defer></script>
 </body>
 </html>
