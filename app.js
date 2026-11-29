@@ -1,0 +1,204 @@
+(function () {
+  "use strict";
+  const byId = (id) => document.getElementById(id);
+  const money = (value) => "NPR " + Number(value).toLocaleString("en-IN");
+  let catalog = null;
+  let cart = loadCart();
+  let activeFilter = "all";
+  let toastTimer = null;
+
+  function loadCart() {
+    try {
+      const value = JSON.parse(localStorage.getItem("brizz-store-cart") || "[]");
+      return Array.isArray(value) ? value : [];
+    } catch (_) { return []; }
+  }
+  function saveCart() {
+    try { localStorage.setItem("brizz-store-cart", JSON.stringify(cart)); } catch (_) {}
+    updateCartCount();
+  }
+  function updateCartCount() {
+    byId("cart-count").textContent = cart.reduce((sum, item) => sum + item.quantity, 0);
+  }
+  function getVariant(productId, variantId) {
+    const product = catalog.products.find((entry) => entry.id === productId);
+    return product && product.variants.find((entry) => entry.id === variantId);
+  }
+  function cartTotal() {
+    return cart.reduce((sum, item) => {
+      const variant = getVariant(item.productId, item.variantId);
+      return sum + (variant ? variant.price * item.quantity : 0);
+    }, 0);
+  }
+  function showToast(message) {
+    const node = byId("toast");
+    node.textContent = message;
+    node.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => node.classList.remove("show"), 2200);
+  }
+  function renderProducts() {
+    const query = byId("product-search").value.trim().toLowerCase();
+    const products = catalog.products.filter((product) => {
+      const matchesFilter = activeFilter === "all" || product.platform === activeFilter;
+      const text = (product.name + " " + product.description + " " + product.category).toLowerCase();
+      return matchesFilter && text.includes(query);
+    });
+    const grid = byId("product-grid");
+    if (!products.length) {
+      grid.innerHTML = '<div class="empty-state">No plans match your search. Try another product name.</div>';
+      return;
+    }
+    grid.innerHTML = products.map((product) => {
+      const first = product.variants[0];
+      const options = product.variants.map((variant) =>
+        '<option value="' + variant.id + '">' + variant.label + ' — ' + money(variant.price) + '</option>'
+      ).join("");
+      return '<article class="product-card" data-product="' + product.id + '">' +
+        '<div class="product-card-head"><span class="product-icon">' + (product.platform === "Android" ? "A" : "PC") + '</span><span class="product-badge">' + product.badge + '</span></div>' +
+        '<h3>' + product.name + '</h3><p>' + product.description + '</p>' +
+        '<div class="product-meta"><span>PLATFORM</span><strong>' + product.platform + '</strong></div>' +
+        '<label class="variant-label" for="variant-' + product.id + '">Choose duration</label>' +
+        '<select class="variant-select" id="variant-' + product.id + '" aria-label="Choose ' + product.name + ' duration">' + options + '</select>' +
+        '<div class="product-purchase"><div class="product-price" id="price-' + product.id + '">' + money(first.price) + '<small>Selected plan</small></div>' +
+        '<button class="add-button" type="button" data-add="' + product.id + '">Add to cart +</button></div></article>';
+    }).join("");
+    products.forEach((product) => {
+      const select = byId("variant-" + product.id);
+      select.addEventListener("change", () => {
+        const variant = product.variants.find((entry) => entry.id === select.value);
+        byId("price-" + product.id).innerHTML = money(variant.price) + "<small>Selected plan</small>";
+      });
+    });
+    grid.querySelectorAll("[data-add]").forEach((button) => {
+      button.addEventListener("click", () => addToCart(button.dataset.add));
+    });
+  }
+  function addToCart(productId) {
+    const select = byId("variant-" + productId);
+    const variantId = select.value;
+    const existing = cart.find((item) => item.productId === productId && item.variantId === variantId);
+    if (existing) existing.quantity = Math.min(existing.quantity + 1, 10);
+    else cart.push({ productId: productId, variantId: variantId, quantity: 1 });
+    saveCart();
+    renderCart();
+    showToast("Added to your cart");
+  }
+  function renderCart() {
+    const container = byId("cart-items");
+    if (!cart.length) {
+      container.innerHTML = '<div class="cart-empty">Your cart is empty.<br>Choose a plan to get started.</div>';
+    } else {
+      container.innerHTML = cart.map((item, index) => {
+        const product = catalog.products.find((entry) => entry.id === item.productId);
+        const variant = getVariant(item.productId, item.variantId);
+        if (!product || !variant) return "";
+        return '<div class="cart-row"><div><strong>' + product.name + '</strong><small>' + variant.label + ' · Qty ' + item.quantity + '</small></div>' +
+          '<div class="cart-row-side"><b>' + money(variant.price * item.quantity) + '</b><button class="remove-item" type="button" data-remove="' + index + '">Remove</button></div></div>';
+      }).join("");
+      container.querySelectorAll("[data-remove]").forEach((button) => {
+        button.addEventListener("click", () => {
+          cart.splice(Number(button.dataset.remove), 1);
+          saveCart();
+          renderCart();
+        });
+      });
+    }
+    byId("cart-total").textContent = money(cartTotal());
+    byId("checkout-total").textContent = money(cartTotal());
+    byId("checkout-button").disabled = !cart.length;
+    byId("checkout-button").style.opacity = cart.length ? "1" : ".45";
+  }
+  function openDialog(id) {
+    const dialog = byId(id);
+    if (dialog && !dialog.open) dialog.showModal();
+  }
+  function closeDialog(id) {
+    const dialog = byId(id);
+    if (dialog && dialog.open) dialog.close();
+  }
+  async function submitOrder(event) {
+    event.preventDefault();
+    if (!cart.length) return;
+    const form = event.currentTarget;
+    const button = byId("submit-order");
+    const message = byId("form-message");
+    const data = new FormData(form);
+    const payload = {
+      name: String(data.get("name") || "").trim(),
+      contact: String(data.get("contact") || "").trim(),
+      payment: String(data.get("payment") || ""),
+      note: String(data.get("note") || "").trim(),
+      items: cart.map((item) => ({ productId: item.productId, variantId: item.variantId, quantity: item.quantity }))
+    };
+    button.disabled = true;
+    button.textContent = "Sending order...";
+    message.className = "form-message";
+    message.textContent = "";
+    try {
+      const response = await fetch("/api/order", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.error || "Order could not be sent. Please contact support.");
+      message.className = "form-message success";
+      message.textContent = "Order request sent. Reference: " + result.orderId + ". The BRIZZ STORE team will contact you.";
+      cart = [];
+      saveCart();
+      renderCart();
+      form.reset();
+      button.textContent = "Order sent ✓";
+      setTimeout(() => {
+        closeDialog("checkout-dialog");
+        button.disabled = false;
+        button.innerHTML = 'Submit order <span>→</span>';
+        message.textContent = "";
+      }, 3000);
+    } catch (error) {
+      message.textContent = error.message || "Something went wrong. Contact support on Telegram.";
+      button.disabled = false;
+      button.innerHTML = 'Submit order <span>→</span>';
+    }
+  }
+
+  async function init() {
+    byId("year").textContent = new Date().getFullYear();
+    updateCartCount();
+    try {
+      const response = await fetch("/catalog.json", { cache: "no-cache" });
+      if (!response.ok) throw new Error("Catalog unavailable");
+      catalog = await response.json();
+      renderProducts();
+      renderCart();
+    } catch (_) {
+      byId("product-grid").innerHTML = '<div class="empty-state">The store catalogue could not load. Please refresh or contact support.</div>';
+    }
+    byId("product-search").addEventListener("input", renderProducts);
+    document.querySelectorAll(".filter-tab").forEach((button) => {
+      button.addEventListener("click", () => {
+        activeFilter = button.dataset.filter;
+        document.querySelectorAll(".filter-tab").forEach((tab) => tab.classList.toggle("active", tab === button));
+        renderProducts();
+      });
+    });
+    byId("open-cart").addEventListener("click", () => { renderCart(); openDialog("cart-dialog"); });
+    byId("checkout-button").addEventListener("click", () => {
+      if (!cart.length) return;
+      byId("checkout-total").textContent = money(cartTotal());
+      closeDialog("cart-dialog");
+      openDialog("checkout-dialog");
+    });
+    byId("checkout-form").addEventListener("submit", submitOrder);
+    document.querySelectorAll("[data-close]").forEach((button) => {
+      button.addEventListener("click", () => closeDialog(button.dataset.close));
+    });
+    document.querySelectorAll("dialog").forEach((dialog) => {
+      dialog.addEventListener("click", (event) => {
+        if (event.target === dialog) dialog.close();
+      });
+    });
+  }
+  document.addEventListener("DOMContentLoaded", init);
+})();
