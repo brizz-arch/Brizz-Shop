@@ -1,7 +1,11 @@
 (function () {
   "use strict";
   const currentPath = location.pathname.endsWith("/") ? location.pathname.slice(0, -1) : location.pathname;
-  if (currentPath === "/wallet") {
+  const authCallback = location.hash.includes("access_token=") ||
+    location.hash.includes("error_description=") ||
+    new URLSearchParams(location.search).has("code") ||
+    new URLSearchParams(location.search).has("token_hash");
+  if (currentPath === "/wallet" && !authCallback) {
     const params = new URLSearchParams(location.search);
     if (!params.has("view")) params.set("view", "overview");
     location.replace("/dashboard?" + params.toString());
@@ -213,7 +217,7 @@
           email, password,
           options: {
             data: { full_name: email.split("@")[0], name: email.split("@")[0] },
-            emailRedirectTo: location.origin + "/wallet"
+            emailRedirectTo: location.origin + "/dashboard"
           }
         });
         if (result.error) throw result.error;
@@ -303,7 +307,7 @@
         return;
       }
       try {
-        const result = await supabase.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+"/wallet"}});
+        const result = await supabase.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+"/dashboard"}});
         if(result.error) throw result.error;
       } catch(error) { message("auth-message",error.message || "Google sign-in could not start."); }
     });
