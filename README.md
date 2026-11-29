@@ -86,8 +86,7 @@ The customer wallet pages are available at `/wallet` and the restricted review p
 
 ### Required setup before using the wallet
 
-1. Create a Supabase project.
-2. In Supabase SQL Editor, run the latest full `supabase/schema.sql` file from this repository. If you ran an earlier version, run the updated file again so the order, wallet-checkout and refund functions are created. It creates the wallet tables, row-level security, private `wallet-proofs` storage bucket and upload/read policies.
+1. Use the connected BRIZZ STORE Supabase project. Its full schema and follow-up security migrations have already been applied and verified. If you choose a different Supabase project, run the latest full `supabase/schema.sql` file from this repository there. It creates the wallet tables, row-level security, private `wallet-proofs` storage bucket and upload/read policies.
 3. In Supabase Authentication, enable Email and Password sign-in. Create your owner account. Configure email confirmation to suit your launch process.
 4. Add these server-side environment variables in Vercel:
    - `SUPABASE_URL`
@@ -106,7 +105,7 @@ The customer wallet pages are available at `/wallet` and the restricted review p
 
 ### Current limits / not yet launch-ready
 
-- The wallet backend and customer/admin interfaces are committed, but it is **not live until Supabase and Vercel environment variables are configured and the SQL is run**.
+- The wallet backend and customer/admin interfaces are committed. The connected Supabase database migrations are applied and verified; the website is **not live until Vercel environment variables are configured and a deployment is verified**.
 - Wallet checkout is connected to atomic wallet debit and order creation. Automatic key delivery is still unavailable until the real supplier API and fulfilment workflow are configured; do not promise instant key delivery yet.
 - **Current fulfilment is manual:** the admin reviews payment, obtains the key from the supplier, then pastes the key or delivery instructions into the order and selects “Save key & mark delivered”. No supplier API or automatic key delivery is used. For account-linked wallet orders, the customer can view the saved delivery in Wallet → Wallet & History. For guest orders, contact the customer using the order contact details. Keep supplier keys private and never commit supplier credentials.
 - The payment QR and receiving account values are intentionally left blank until the owner supplies the correct payment details.
