@@ -334,7 +334,7 @@ grant execute on function public.attach_brizz_referral(uuid,text) to service_rol
 
 create or replace function public.brizz_leaderboard()
 returns table(display_name text, purchases bigint, referrals bigint, spent_npr bigint)
-language sql stable security definer set search_path=public as $$
+language sql stable security invoker set search_path=public as $
   select coalesce(nullif(p.display_name,''),'BRIZZ Member'),
     count(distinct o.id) filter (where o.status in ('payment_confirmed','processing','delivered')) as purchases,
     (select count(*) from public.customer_profiles rp where rp.referred_by=p.user_id) as referrals,
@@ -345,8 +345,8 @@ language sql stable security definer set search_path=public as $$
   order by spent_npr desc, referrals desc, purchases desc
   limit 50;
 $$;
-revoke all on function public.brizz_leaderboard() from public,anon;
-grant execute on function public.brizz_leaderboard() to authenticated;
+revoke all on function public.brizz_leaderboard() from public,anon,authenticated;
+grant execute on function public.brizz_leaderboard() to service_role;
 
 create or replace function public.apply_brizz_reseller(p_user_id uuid)
 returns jsonb language plpgsql security definer set search_path=public as $$
