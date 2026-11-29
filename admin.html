@@ -16,7 +16,7 @@
     <nav><a href="/">Store</a><a href="/wallet">Wallet</a><a class="active" href="/admin">Admin</a></nav>
   </header>
   <main class="wallet-shell">
-    <div class="wallet-intro"><div class="eyebrow">PRIVATE CONTROL PANEL</div><h1>Wallet <span>reviews.</span></h1><p>Review uploaded receipts. Approve only after matching the payment in your eSewa, Khalti or bank account.</p></div>
+    <div class="wallet-intro"><div class="eyebrow">PRIVATE CONTROL PANEL</div><h1>Store <span>control.</span></h1><p>Manage customer orders and review wallet deposits from one place.</p></div>
     <section class="auth-card" id="admin-auth">
       <div class="eyebrow">ADMIN SIGN IN</div><h2>Restricted access</h2>
       <form id="admin-login">
@@ -27,8 +27,13 @@
       <p class="message" id="admin-auth-message" role="status"></p>
     </section>
     <section id="admin-panel" class="hidden">
-      <div class="dashboard-top"><div><div class="eyebrow">DEPOSIT MANAGEMENT</div><h2>Pending top-ups</h2><p class="muted" id="admin-identity"></p></div><div><button class="ghost-button" id="reload-requests" type="button">Refresh</button> <button class="ghost-button" id="admin-signout" type="button">Sign out</button></div></div>
-      <div id="pending-list" class="admin-list"><div class="panel muted">Loading requests...</div></div>
+      <div class="dashboard-top"><div><div class="eyebrow">STORE MANAGEMENT</div><h2>Dashboard</h2><p class="muted" id="admin-identity"></p></div><div><button class="ghost-button" id="reload-requests" type="button">Refresh</button> <button class="ghost-button" id="admin-signout" type="button">Sign out</button></div></div>
+      <div class="admin-tabs" role="tablist" aria-label="Admin sections">
+        <button class="admin-tab active" type="button" data-admin-tab="orders">Customer orders</button>
+        <button class="admin-tab" type="button" data-admin-tab="wallet">Wallet top-ups</button>
+      </div>
+      <section class="admin-section" id="orders-section"><div class="section-subhead"><h3>Recent orders</h3><span>Latest 100</span></div><div id="orders-list" class="admin-list"><div class="panel muted">Loading orders...</div></div></section>
+      <section class="admin-section hidden" id="wallet-section"><div class="section-subhead"><h3>Pending top-ups</h3><span>Verify before approving</span></div><div id="pending-list" class="admin-list"><div class="panel muted">Loading requests...</div></div></section>
       <p class="message" id="admin-message" role="status"></p>
     </section>
   </main>
