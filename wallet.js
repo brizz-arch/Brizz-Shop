@@ -70,7 +70,7 @@
       return;
     }
     container.innerHTML = rows.map((item) => {
-      const kind = item.kind === "topup" ? "Wallet top-up" : item.kind === "purchase" ? "Purchase" : item.kind;
+      const kind = item.kind === "topup" ? "Wallet top-up" : item.kind === "purchase" ? "Purchase" : item.kind === "refund" ? "Refund" : item.kind;
       return '<div class="transaction"><div><strong>' + escapeHtml(kind) + '</strong><small>' +
         escapeHtml(item.reference || item.id.slice(0, 8)) + " · " +
         new Date(item.created_at).toLocaleString() + '</small></div><div class="transaction-side"><b>' +
