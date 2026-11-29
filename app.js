@@ -212,8 +212,23 @@
     const link = byId("account-link");
     const signout = byId("header-signout");
     if (!link || !signout) return;
-    link.textContent = session ? "My account ↗" : "Sign in ↗";
-    link.href = session ? "/wallet?view=overview" : "#account-dialog";
+    const label = byId("account-label");
+    const avatar = byId("account-avatar-image");
+    const initial = byId("account-avatar-initial");
+    const metadata = session && session.user && session.user.user_metadata || {};
+    const photo = metadata.avatar_url || metadata.picture || metadata.photo_url || "";
+    if (label) label.textContent = session ? "Dashboard" : "Sign in";
+    link.href = session ? "/dashboard?view=overview" : "#account-dialog";
+    if (avatar && initial) {
+      if (session && /^https:\\/\\//i.test(photo)) {
+        avatar.onload = () => { avatar.hidden = false; initial.hidden = true; };
+        avatar.onerror = () => { avatar.hidden = true; initial.hidden = false; };
+        avatar.src = photo;
+      } else {
+        avatar.hidden = true;
+        initial.hidden = false;
+      }
+    }
     signout.hidden = !session;
   }
 
