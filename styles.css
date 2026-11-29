@@ -79,3 +79,6 @@
   .member-tools-grid{grid-template-columns:1fr;gap:10px;margin-top:20px}
   .member-tools-grid a{min-height:130px}
 }
+
+.account-google-button{display:block;height:43px;border:1px solid #e5e7eb;background:#f6f7f9;color:#111318;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer}
+.account-google-button:disabled{opacity:.45;cursor:not-allowed}
