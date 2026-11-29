@@ -134,3 +134,77 @@ create index if not exists store_orders_status_created_idx
 
 alter table public.store_orders enable row level security;
 revoke all on public.store_orders from anon, authenticated;
+
+
+-- Atomic wallet checkout: reserve/debit the balance and create the order and
+-- purchase transaction in one database transaction. The API validates the
+-- catalogue and passes the authenticated user ID from Supabase Auth.
+alter table public.store_orders
+  add column if not exists user_id uuid references auth.users(id) on delete set null;
+
+create or replace function public.checkout_with_wallet(
+  p_user_id uuid,
+  p_order_id text,
+  p_customer_name text,
+  p_customer_contact text,
+  p_note text,
+  p_items jsonb,
+  p_total_npr bigint
+) returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  current_balance bigint;
+  new_order public.store_orders%rowtype;
+  purchase_ref text;
+begin
+  if p_total_npr is null or p_total_npr <= 0 then
+    raise exception 'Invalid order total';
+  end if;
+  if p_items is null or jsonb_typeof(p_items) <> 'array' or jsonb_array_length(p_items) = 0 then
+    raise exception 'Invalid order items';
+  end if;
+
+  select balance_npr into current_balance
+  from public.wallets
+  where user_id = p_user_id
+  for update;
+
+  if not found or current_balance < p_total_npr then
+    raise exception 'Insufficient wallet balance';
+  end if;
+
+  update public.wallets
+  set balance_npr = balance_npr - p_total_npr, updated_at = now()
+  where user_id = p_user_id;
+
+  insert into public.store_orders (
+    user_id, order_id, customer_name, customer_contact,
+    payment_preference, note, items, total_npr, status
+  ) values (
+    p_user_id, p_order_id, p_customer_name, p_customer_contact,
+    'Wallet', nullif(p_note, ''), p_items, p_total_npr, 'payment_confirmed'
+  ) returning * into new_order;
+
+  purchase_ref := 'BRZP-' || upper(encode(gen_random_bytes(5), 'hex'));
+  insert into public.wallet_transactions (
+    user_id, kind, amount_npr, status, reference, note, reviewed_at
+  ) values (
+    p_user_id, 'purchase', p_total_npr, 'approved', purchase_ref,
+    'Order ' || p_order_id, now()
+  );
+
+  return jsonb_build_object(
+    'ok', true,
+    'order_id', new_order.order_id,
+    'order_uuid', new_order.id,
+    'balance_npr', current_balance - p_total_npr,
+    'purchase_reference', purchase_ref
+  );
+end;
+$$;
+
+revoke all on function public.checkout_with_wallet(uuid, text, text, text, text, jsonb, bigint) from public, anon, authenticated;
+grant execute on function public.checkout_with_wallet(uuid, text, text, text, text, jsonb, bigint) to service_role;
