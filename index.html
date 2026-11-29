@@ -23,14 +23,25 @@
       <a href="/wallet">Wallet</a>
       <a href="#how">How it works</a>
       <a href="#faq">FAQ</a>
+      <a href="/wallet?view=overview">Member hub</a>
     </nav>
     <div class="header-actions">
       <a class="support-link" href="/wallet">Wallet <span>↗</span></a>
-      <a class="account-link" id="account-link" href="/wallet">Sign in <span>↗</span></a>
+      <a class="account-link" id="account-link" href="#account-dialog">Sign in <span>↗</span></a>
       <button class="header-signout" id="header-signout" type="button" hidden>Sign out</button>
       <a class="support-link" href="https://t.me/BrizzXYeager" target="_blank" rel="noreferrer">Support <span>↗</span></a>
       <button class="cart-trigger" id="open-cart" type="button" aria-label="Open cart">Cart <span id="cart-count">0</span></button>
     </div>
+    <button class="mobile-menu-toggle" id="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu"><span>☰</span> Menu</button>
+    <nav class="mobile-menu" id="mobile-menu" hidden aria-label="Mobile navigation">
+      <a href="#products">Browse store <span>↘</span></a>
+      <a href="/wallet?view=overview">My account <span>↗</span></a>
+      <a href="/wallet?view=wallet">Wallet & history <span>↗</span></a>
+      <a href="/wallet?view=referrals">Referral program <span>↗</span></a>
+      <a href="/wallet?view=leaderboard">Leaderboard <span>↗</span></a>
+      <a href="/wallet?view=reseller">Become a reseller <span>↗</span></a>
+      <a href="https://t.me/BrizzXYeager" target="_blank" rel="noreferrer">Telegram support <span>↗</span></a>
+    </nav>
   </header>
 
   <main id="home">
@@ -67,6 +78,16 @@
       <div><span class="trust-icon">↗</span><span><b>Human support</b><small>Confirmation through our team</small></span></div>
     </section>
 
+    <section class="member-tools page-shell" id="member-tools">
+      <div class="eyebrow"><span class="eyebrow-line"></span> MORE INSIDE BRIZZ</div>
+      <div class="member-tools-heading"><h2>Your account.<br><span>More than a wallet.</span></h2><p>Everything customers need after joining BRIZZ STORE, in one member space.</p></div>
+      <div class="member-tools-grid">
+        <a href="/wallet?view=wallet"><span>01 / WALLET</span><strong>Balance & history</strong><small>Top up manually, track spending and follow your orders.</small><i>↗</i></a>
+        <a href="/wallet?view=referrals"><span>02 / COMMUNITY</span><strong>Referrals & leaderboard</strong><small>Get your personal referral link and see the rankings.</small><i>↗</i></a>
+        <a href="/wallet?view=reseller"><span>03 / RESELLER</span><strong>Become a reseller</strong><small>Apply for reseller access and unlock member pricing after approval.</small><i>↗</i></a>
+      </div>
+    </section>
+
     <section class="products-section page-shell" id="products">
       <div class="section-heading">
         <div><div class="eyebrow"><span class="eyebrow-line"></span> THE COLLECTION</div><h2>Find your <span>plan.</span></h2></div>
@@ -78,6 +99,7 @@
           <button class="filter-tab active" data-filter="all" type="button">All plans</button>
           <button class="filter-tab" data-filter="Android" type="button">Android</button>
           <button class="filter-tab" data-filter="Windows PC" type="button">PC</button>
+          <button class="filter-tab" data-filter="iOS" type="button">iOS</button>
         </div>
       </div>
       <div class="product-grid" id="product-grid">
@@ -135,6 +157,18 @@
       <p class="form-footnote" id="checkout-footnote">Other payment methods send an order request for manual confirmation. Wallet balance pays instantly.</p>
       <div class="form-message" id="form-message" role="status" aria-live="polite"></div>
     </form>
+  </dialog>
+  <dialog class="modal account-modal" id="account-dialog">
+    <div class="modal-header"><div><span class="modal-kicker">BRIZZ MEMBER ACCESS</span><h2 id="account-auth-title">Sign in to BRIZZ</h2></div><button class="icon-button" data-close="account-dialog" aria-label="Close sign in">×</button></div>
+    <p class="account-auth-description" id="account-auth-description">Sign in or create your account without leaving the store.</p>
+    <form id="account-auth-form">
+      <label class="form-label">Email address<input id="account-auth-email" type="email" autocomplete="email" required maxlength="180" placeholder="you@example.com"></label>
+      <label class="form-label">Password<input id="account-auth-password" type="password" autocomplete="current-password" required minlength="8" maxlength="128" placeholder="At least 8 characters"></label>
+      <button class="button button-primary full-button" id="account-auth-submit" type="submit" disabled>Sign in <span>→</span></button>
+    </form>
+    <button class="google-button account-google-button" id="account-google-signin" type="button" disabled>Continue with Google</button>
+    <button class="account-auth-toggle" id="account-auth-toggle" type="button">New here? Create an account</button>
+    <p class="form-message" id="account-auth-message" role="status" aria-live="polite"></p>
   </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
