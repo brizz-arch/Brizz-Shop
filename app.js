@@ -70,15 +70,19 @@
       ).join("");
       const platformCode = product.platform === "Android" ? "A" : product.platform === "Windows PC" ? "PC" : "iOS";
       const artClass = product.platform === "Android" ? "product-art-android" : product.platform === "Windows PC" ? "product-art-pc" : "product-art-ios";
-      return '<article class="product-card" data-product="' + product.id + '">' +
-        '<div class="product-card-head"><span class="product-icon">' + platformCode + '</span><span class="product-badge">' + product.badge + '</span></div>' +
-        '<div class="product-art ' + artClass + '"><span class="product-art-label">BRIZZ / DIGITAL ACCESS</span><strong>' + product.name + '</strong><small>' + product.category + ' · NEPAL 🇳🇵</small><i>B.</i></div>' +
+      const artwork = product.image ? '<img class="product-art-image" src="' + product.image + '" alt="' + product.name + ' custom artwork" loading="lazy">' : '';
+      const isMaintenance = product.status === "maintenance";
+      return '<article class="product-card ' + (isMaintenance ? 'is-maintenance' : '') + '" data-product="' + product.id + '">' +
+        '<div class="product-card-head"><span class="product-icon">' + platformCode + '</span><span class="product-badge">' + (isMaintenance ? 'Maintenance' : product.badge) + '</span></div>' +
+        '<div class="product-art ' + artClass + '">' + artwork + '<span class="product-art-label">BRIZZ / DIGITAL ACCESS</span><strong>' + product.name + '</strong><small>' + product.category + ' · NEPAL 🇳🇵</small></div>' +
+        (isMaintenance ? '<div class="maintenance-panel"><strong>UNDER MAINTENANCE</strong><span>We are checking this product. Orders are temporarily paused.</span></div>' : '') +
         '<h3>' + product.name + '</h3><p>' + product.description + '</p>' +
         '<div class="product-meta"><span>PLATFORM</span><strong>' + product.platform + '</strong></div>' +
+        (isMaintenance ? '<button class="add-button" type="button" disabled>Temporarily unavailable</button>' :
         '<label class="variant-label" for="variant-' + product.id + '">Choose duration</label>' +
         '<select class="variant-select" id="variant-' + product.id + '" aria-label="Choose ' + product.name + ' duration">' + options + '</select>' +
         '<div class="product-purchase"><div class="product-price" id="price-' + product.id + '">' + money(first.price) + '<small>Selected plan</small></div>' +
-        '<button class="add-button" type="button" data-add="' + product.id + '">Add to cart +</button></div></article>';
+        '<button class="add-button" type="button" data-add="' + product.id + '">Add to cart +</button></div>') + '</article>';
     }).join("");
     products.forEach((product) => {
       const select = byId("variant-" + product.id);
