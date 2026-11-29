@@ -1,6 +1,7 @@
 {
   "currency": "NPR",
   "supportTelegram": "https://t.me/BrizzXYeager",
+  "platforms": ["Android", "Windows PC", "iOS"],
   "products": [
     {
       "id": "bala-mods",
