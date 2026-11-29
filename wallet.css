@@ -33,3 +33,21 @@
 .customer-order-items{font-size:11px;line-height:1.8;color:#b7bec8;margin:12px 0;padding:10px 0;border-top:1px solid #292f38;border-bottom:1px solid #292f38}
 .customer-order-total span{font-size:10px;color:#929aa6}
 .customer-order-total strong{font-size:13px;color:#f2f3f5}
+
+
+.google-button{width:100%;height:43px;margin-top:10px;border:1px solid #414854;border-radius:8px;background:#f4f5f7;color:#17191d;font:700 11px "DM Sans";cursor:pointer}
+.account-layout{display:grid;grid-template-columns:205px minmax(0,1fr);gap:18px;align-items:start}
+.account-sidebar{position:sticky;top:18px;padding:12px;background:#11141a;border:1px solid var(--line);border-radius:14px;display:grid;gap:5px}
+.sidebar-label{padding:10px 11px 8px;color:#e17c86;font-size:9px;font-weight:700;letter-spacing:1.8px}
+.account-nav{width:100%;text-align:left;padding:12px 11px;border:1px solid transparent;border-radius:8px;background:transparent;color:#aeb4bf;font:600 11px "DM Sans";cursor:pointer}
+.account-nav:hover,.account-nav.active{background:#22262f;border-color:#373e49;color:#fff}
+.account-nav.sound-toggle{margin-top:8px;border-top:1px solid #2c323c;border-radius:0;padding-top:16px}
+.account-content{min-width:0}.account-view{min-width:0}.account-view>.panel{margin-bottom:16px}
+.wallet-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.wallet-stats .panel{padding:18px}.wallet-stats small{display:block;color:var(--muted);font-size:9px;letter-spacing:1.2px}.wallet-stats strong{display:block;font:600 22px "Space Grotesk";margin-top:9px}
+.referral-code{font:700 26px "Space Grotesk";letter-spacing:2px;background:#090b0f;border:1px dashed #555e6b;border-radius:10px;padding:18px;margin:15px 0;color:#fff;text-align:center}
+.reseller-fee{font:700 32px "Space Grotesk";margin:20px 0 10px}.reseller-fee small{display:block;font:400 10px "DM Sans";color:var(--muted);margin-top:4px}
+.leaderboard-row{display:grid;grid-template-columns:38px 1fr auto;gap:12px;align-items:center;padding:13px 4px;border-bottom:1px solid #2a3039}
+.leaderboard-rank{font:700 14px "Space Grotesk";color:#e17c86}.leaderboard-row strong,.leaderboard-row small{display:block}.leaderboard-row strong{font-size:12px}.leaderboard-row small{font-size:9px;color:var(--muted);margin-top:4px}.leaderboard-row b{font:600 12px "Space Grotesk"}
+.transaction-side b.negative{color:#f08a94}.transaction-side b.positive{color:#79d9a4}
+@media(max-width:720px){.account-layout{grid-template-columns:1fr}.account-sidebar{position:static;display:flex;overflow-x:auto;gap:4px;padding:8px}.sidebar-label{display:none}.account-nav{width:auto;white-space:nowrap;padding:10px 12px}.account-nav.sound-toggle{margin:0;border:0;padding:10px 12px}.account-content{width:100%}}
