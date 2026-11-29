@@ -39,3 +39,43 @@
 .product-art i{position:absolute;right:16px;top:30px;font:700 76px "Space Grotesk";font-style:normal;letter-spacing:-9px;color:#ffffff12}
 .product-art-pc{background:radial-gradient(ellipse at 82% 22%,#39475a 0%,transparent 44%),linear-gradient(125deg,#252b36,#11151c 70%)}
 @media(max-width:620px){.product-art{height:132px}}
+
+
+/* BRIZZ STORE member access and mobile navigation */
+.mobile-menu-toggle{display:none;align-items:center;gap:8px;border:1px solid #343943;background:#12151b;color:#f4f5f7;border-radius:9px;padding:9px 12px;font-size:11px;font-weight:700;cursor:pointer}
+.mobile-menu{display:none}
+.mobile-menu[hidden]{display:none}
+.member-tools{padding-top:62px;padding-bottom:75px;border-top:1px solid #20232a}
+.member-tools-heading{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-top:14px}
+.member-tools-heading h2{font:600 clamp(30px,4vw,42px)/1.08 "Space Grotesk";letter-spacing:-1.5px;margin:0}
+.member-tools-heading h2 span{color:#858c98}
+.member-tools-heading p{max-width:330px;color:#9299a5;font-size:12px;line-height:1.8;margin:0 0 4px}
+.member-tools-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:27px}
+.member-tools-grid a{position:relative;display:flex;flex-direction:column;gap:9px;min-height:155px;padding:20px 22px;background:linear-gradient(145deg,#171a21,#101217);border:1px solid #2b303a;border-radius:13px;text-decoration:none;transition:border-color .2s,transform .2s}
+.member-tools-grid a:hover{border-color:#7d3b46;transform:translateY(-3px)}
+.member-tools-grid a>span{font-size:8px;letter-spacing:1.7px;color:#e17b87}
+.member-tools-grid a strong{font:600 17px "Space Grotesk";color:#f4f5f7}
+.member-tools-grid a small{max-width:260px;color:#89919d;font-size:10px;line-height:1.7}
+.member-tools-grid a i{position:absolute;right:18px;top:18px;color:#f18a94;font-style:normal}
+.ios-empty{display:flex;flex-direction:column;align-items:center;gap:8px}
+.ios-empty strong{font:600 19px "Space Grotesk";color:#f2f3f5}
+.ios-empty span{max-width:470px;line-height:1.8;color:#9299a5}
+.product-art-ios{background:radial-gradient(ellipse at 82% 22%,#41434a 0%,transparent 44%),linear-gradient(125deg,#282b31,#11151c 70%)}
+.account-modal{width:min(440px,calc(100% - 26px))}
+.account-auth-description{font-size:11px;color:#9299a5;line-height:1.7;margin:15px 0 2px}
+.account-modal form{padding-top:14px}
+.account-modal .form-label{display:block;margin-bottom:13px}
+.account-modal .form-label input{display:block;width:100%;margin-top:6px;background:#0b0d11;border:1px solid #323843;border-radius:8px;color:#f4f5f7;padding:12px;font-size:12px}
+.account-google-button{width:100%;margin-top:10px}
+.account-auth-toggle{display:block;margin:13px 0 0;padding:0;border:0;background:none;color:#e88b96;font-size:11px;font-weight:700;cursor:pointer}
+@media(max-width:620px){
+  .mobile-menu-toggle{display:inline-flex}
+  .mobile-menu:not([hidden]){display:grid;position:fixed;z-index:30;top:76px;left:17px;right:17px;gap:0;padding:8px;background:#11141a;border:1px solid #343943;border-radius:13px;box-shadow:0 22px 60px #000b}
+  .mobile-menu a{display:flex;justify-content:space-between;align-items:center;padding:14px 12px;color:#e7e9ed;text-decoration:none;font-size:12px;border-bottom:1px solid #272c35}
+  .mobile-menu a:last-child{border-bottom:0}
+  .member-tools{padding-top:48px;padding-bottom:55px}
+  .member-tools-heading{display:block}
+  .member-tools-heading p{margin-top:13px}
+  .member-tools-grid{grid-template-columns:1fr;gap:10px;margin-top:20px}
+  .member-tools-grid a{min-height:130px}
+}
