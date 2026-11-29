@@ -3,7 +3,7 @@
   const currentPath = location.pathname.endsWith("/") ? location.pathname.slice(0, -1) : location.pathname;
   if (currentPath === "/wallet") {
     const params = new URLSearchParams(location.search);
-    if (!params.has("view")) params.set("view", "wallet");
+    if (!params.has("view")) params.set("view", "overview");
     location.replace("/dashboard?" + params.toString());
     return;
   }
@@ -213,7 +213,7 @@
           email, password,
           options: {
             data: { full_name: email.split("@")[0], name: email.split("@")[0] },
-            emailRedirectTo: location.origin + "/"
+            emailRedirectTo: location.origin + "/wallet"
           }
         });
         if (result.error) throw result.error;
@@ -303,7 +303,7 @@
         return;
       }
       try {
-        const result = await supabase.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+"/"}});
+        const result = await supabase.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+"/wallet"}});
         if(result.error) throw result.error;
       } catch(error) { message("auth-message",error.message || "Google sign-in could not start."); }
     });
