@@ -163,6 +163,10 @@
   }
   async function submitAuth(event) {
     event.preventDefault();
+    if (!supabase || !supabase.auth) {
+      message("auth-message", "Account service is not connected yet. Please refresh in a moment or contact BRIZZ STORE support.");
+      return;
+    }
     const email = $("auth-email").value.trim();
     const password = $("auth-password").value;
     const button = $("auth-submit");
@@ -237,15 +241,22 @@
       if (!response.ok || !config.supabaseUrl || !config.supabaseAnonKey) throw new Error("Wallet service is not configured yet. Please contact the store owner.");
       if (!window.supabase || !window.supabase.createClient) throw new Error("Secure sign-in library could not load.");
       supabase = window.supabase.createClient(config.supabaseUrl, config.supabaseAnonKey);
+      $("auth-submit").disabled = false;
+      $("google-signin").disabled = false;
       const session = await supabase.auth.getSession();
       if (session.data.session) showAccount(session.data.session.user);
       supabase.auth.onAuthStateChange((_event, newSession) => showAccount(newSession && newSession.user));
     } catch (error) {
       $("auth-submit").disabled = true;
+      $("google-signin").disabled = true;
       message("auth-message", error.message);
     }
     $("auth-form").addEventListener("submit", submitAuth);
     $("google-signin").addEventListener("click", async () => {
+      if (!supabase || !supabase.auth) {
+        message("auth-message", "Google sign-in is not ready because the account service is not configured.");
+        return;
+      }
       try {
         const result = await supabase.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+"/wallet"}});
         if(result.error) throw result.error;
@@ -288,7 +299,12 @@
       $("auth-password").autocomplete = isSignup ? "new-password" : "current-password";
       message("auth-message", "");
     });
-    $("sign-out").addEventListener("click", async () => { await supabase.auth.signOut(); showAccount(null); });
+    $("sign-out").addEventListener("click", async () => {
+      if (!supabase || !supabase.auth) return;
+      const result = await supabase.auth.signOut();
+      if (result.error) return message("profile-message", result.error.message);
+      showAccount(null);
+    });
     $("payment-method").addEventListener("change", (event) => paymentInstructions(event.target.value));
     document.querySelectorAll("[data-amount]").forEach((button) => button.addEventListener("click", () => {
       $("topup-amount").value = button.dataset.amount;
