@@ -55,7 +55,7 @@ The saved ZRAX prices were approximate (about NPR 124, NPR 233 and NPR 388), so 
 
 The website does not collect money or claim automatic delivery. It validates the selected product and price on the server and creates an order reference. When SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are configured, it first saves the order in the private store_orders table, then sends the Telegram notification. If Telegram is temporarily unavailable after the database save, checkout still confirms the saved order and reports that the notification is delayed. Without the Supabase service-role settings, the legacy Telegram-only flow remains available.
 
-The store_orders table is created by running supabase/schema.sql. Row-level security is enabled and anon/authenticated access is revoked; order creation uses the server-side service-role key only. Payment is still confirmed manually by the store team.
+The store_orders table is created by running supabase/schema.sql. Row-level security is enabled and anon/authenticated access is revoked; order creation uses the server-side service-role key only. Payment is confirmed manually by the store team. Keys are also delivered manually: an admin must paste the key/details on the order before it can be marked delivered. The customer sees saved delivery details in their authenticated Wallet order history when the order is linked to their account.
 
 ## Local preview
 
@@ -108,7 +108,7 @@ The customer wallet pages are available at `/wallet` and the restricted review p
 
 - The wallet backend and customer/admin interfaces are committed, but it is **not live until Supabase and Vercel environment variables are configured and the SQL is run**.
 - Wallet checkout is connected to atomic wallet debit and order creation. Automatic key delivery is still unavailable until the real supplier API and fulfilment workflow are configured; do not promise instant key delivery yet.
-- Automatic key delivery still requires the supplier's real API documentation, endpoint and authentication details. Do not put supplier secrets in the browser or in GitHub.
+- **Current fulfilment is manual:** the admin reviews payment, obtains the key from the supplier, then pastes the key or delivery instructions into the order and selects “Save key & mark delivered”. No supplier API or automatic key delivery is used. For account-linked wallet orders, the customer can view the saved delivery in Wallet → Wallet & History. For guest orders, contact the customer using the order contact details. Keep supplier keys private and never commit supplier credentials.
 - The payment QR and receiving account values are intentionally left blank until the owner supplies the correct payment details.
 
 ## Local development
@@ -133,3 +133,14 @@ Use Node.js 18 or later. Install the Vercel CLI and run `npm start` after config
 - Approved resellers receive a default 10% discount on wallet checkout. Configure `RESELLER_DISCOUNT_PERCENT` in Vercel to change it (allowed range 1–30%). Reseller discounts require Wallet balance checkout so the server can verify the customer's reseller status and calculate the price.
 - Run the latest full `supabase/schema.sql` in Supabase SQL Editor to create the profile, referral, leaderboard and reseller functions/tables. Existing accounts receive a referral code the first time they open their account after the schema update.
 - Google sign-in requires the Google provider to be enabled in Supabase; the code alone cannot enable Google OAuth in your Supabase project.
+
+
+### Manual key fulfilment (current mode)
+
+1. Review the order and confirm payment manually.
+2. Move the order to Processing after sourcing the key.
+3. Paste the key or delivery instructions into the manual fulfilment box in Admin → Customer orders.
+4. Select “Save key & mark delivered”. The server rejects delivery status updates without fulfilment content.
+5. Account-linked customers see the saved key in Wallet → Wallet & History. For guest orders, send the key directly to the contact recorded on the order.
+
+There is no supplier API integration or automatic key generation/delivery in this version.
