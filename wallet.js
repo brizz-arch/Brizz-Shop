@@ -1,6 +1,7 @@
 (function () {
   "use strict";
-  if (location.pathname.replace(/\\/+$/, "") === "/wallet") {
+  const currentPath = location.pathname.endsWith("/") ? location.pathname.slice(0, -1) : location.pathname;
+  if (currentPath === "/wallet") {
     const params = new URLSearchParams(location.search);
     if (!params.has("view")) params.set("view", "wallet");
     location.replace("/dashboard?" + params.toString());
@@ -53,7 +54,7 @@
     const image = $("dashboard-avatar-image");
     const initial = $("dashboard-avatar-initial");
     if (image && initial) {
-      if (/^https:\\/\\//i.test(avatar)) {
+      if (avatar.startsWith("https://") || avatar.startsWith("http://")) {
         image.onload = () => { image.hidden = false; initial.hidden = true; };
         image.onerror = () => { image.hidden = true; initial.hidden = false; };
         image.src = avatar;
