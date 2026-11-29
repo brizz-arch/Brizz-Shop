@@ -21,7 +21,7 @@ module.exports = async function handler(req,res) {
     const profile=rows[0];
     const leaderboard=await db("rpc/brizz_leaderboard",{method:"POST",body:{}});
     const referrals=await db("customer_profiles?referred_by=eq."+encodeURIComponent(user.id)+"&select=user_id");
-    return send(res,200,{profile,leaderboard:leaderboard||[],referralCount:referrals.length});
+    return send(res,200,{profile,leaderboard:leaderboard||[],referralCount:referrals.length,discountPercent:profile.reseller_status==="approved"?Math.min(30,Math.max(1,Number(process.env.RESELLER_DISCOUNT_PERCENT||10))):0});
   } catch(error) {
     console.error("BRIZZ account load failed:",error&&error.message);
     return send(res,502,{error:"Could not load your account."});
