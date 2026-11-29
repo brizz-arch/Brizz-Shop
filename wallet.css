@@ -2,3 +2,24 @@
 
 .admin-list{display:grid;gap:14px}.review-card{padding:20px}.review-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.review-head h3{font:600 25px "Space Grotesk";margin:6px 0}.review-head .muted{margin:0}.review-date{font-size:9px;color:#78818e;margin:5px 0 0}.review-method{font-size:11px;color:#9da5b1}.review-method strong{color:#f2f3f5}.proof-link{display:inline-flex;flex-direction:column;gap:7px;color:#e6a0a7;text-decoration:none;font-size:10px}.proof-link img{display:block;max-width:220px;max-height:230px;object-fit:contain;border:1px solid #414854;border-radius:9px;background:#08090c}.review-actions{display:flex;gap:9px;margin-top:16px}.approve-button,.reject-button{min-height:39px;padding:0 13px;border-radius:8px;font:700 10px "DM Sans";cursor:pointer}.approve-button{background:#1e4932;color:#a1e4b9;border:1px solid #2b7650}.reject-button{background:#391c22;color:#f1a0a8;border:1px solid #75343d}.approve-button:disabled,.reject-button:disabled{opacity:.45;cursor:wait}
 @media(max-width:480px){.review-actions{flex-direction:column}.review-actions button{width:100%}.dashboard-top{align-items:flex-start}.wallet-header nav{gap:10px}}
+
+.admin-tabs{display:flex;gap:8px;border-bottom:1px solid #2b3039;margin:24px 0 20px;padding-bottom:10px}
+.admin-tab{border:1px solid transparent;background:transparent;color:#969eaa;border-radius:8px;padding:10px 14px;font-size:12px;font-weight:700;cursor:pointer}
+.admin-tab.active{background:#20242c;border-color:#3a414d;color:#fff}
+.admin-section{margin-bottom:28px}
+.section-subhead{display:flex;align-items:center;justify-content:space-between;margin:0 0 12px}
+.section-subhead h3{font:600 17px "Space Grotesk";margin:0}
+.section-subhead span{font-size:10px;color:#858d99}
+.order-card{padding:18px}
+.order-card .review-head{align-items:flex-start}
+.order-items{margin:12px 0;padding:12px 0;border-top:1px solid #2a3039;border-bottom:1px solid #2a3039;color:#b5bbc5;font-size:11px;line-height:1.8}
+.order-meta{display:flex;gap:16px;flex-wrap:wrap;color:#9299a5;font-size:10px;margin:8px 0}
+.order-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.order-actions button{border:1px solid #3a414d;background:#20242c;color:#e9ebef;border-radius:7px;padding:9px 12px;font-size:10px;font-weight:700;cursor:pointer}
+.order-actions button[data-status="delivered"]{border-color:#315e49;color:#8cdbad}
+.order-actions button[data-status="cancelled"]{border-color:#65313b;color:#f09aa2}
+.order-actions button:disabled{opacity:.45;cursor:not-allowed}
+.status.status-payment_confirmed,.status.status-processing{color:#f0c77d}
+.status.status-delivered{color:#7dd6a5}
+.status.status-cancelled{color:#f09aa2}
+@media(max-width:520px){.admin-tabs{width:100%}.admin-tab{flex:1;padding:10px 8px;font-size:11px}.order-card{padding:14px}}
