@@ -208,3 +208,65 @@ $$;
 
 revoke all on function public.checkout_with_wallet(uuid, text, text, text, text, jsonb, bigint) from public, anon, authenticated;
 grant execute on function public.checkout_with_wallet(uuid, text, text, text, text, jsonb, bigint) to service_role;
+
+
+-- Refund a wallet-funded order atomically when an admin cancels it.
+create or replace function public.cancel_wallet_order(
+  p_order_uuid uuid,
+  p_admin_id uuid
+) returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  o public.store_orders%rowtype;
+  refund_ref text;
+begin
+  select * into o
+  from public.store_orders
+  where id = p_order_uuid
+  for update;
+
+  if not found then
+    raise exception 'Order not found';
+  end if;
+  if o.payment_preference <> 'Wallet' then
+    raise exception 'Order was not paid from wallet';
+  end if;
+  if o.status not in ('payment_confirmed', 'processing') then
+    raise exception 'Order cannot be refunded in its current status';
+  end if;
+  if o.user_id is null then
+    raise exception 'Wallet customer account is missing';
+  end if;
+
+  insert into public.wallets(user_id, balance_npr)
+  values (o.user_id, o.total_npr)
+  on conflict (user_id) do update
+    set balance_npr = public.wallets.balance_npr + excluded.balance_npr,
+        updated_at = now();
+
+  refund_ref := 'BRZR-' || upper(encode(gen_random_bytes(5), 'hex'));
+  insert into public.wallet_transactions (
+    user_id, kind, amount_npr, status, reference, note, reviewed_at, reviewed_by
+  ) values (
+    o.user_id, 'refund', o.total_npr, 'approved', refund_ref,
+    'Refund for cancelled order ' || o.order_id, now(), p_admin_id
+  );
+
+  update public.store_orders
+  set status = 'cancelled', updated_at = now()
+  where id = o.id;
+
+  return jsonb_build_object(
+    'ok', true,
+    'order_id', o.order_id,
+    'refund_npr', o.total_npr,
+    'refund_reference', refund_ref
+  );
+end;
+$$;
+
+revoke all on function public.cancel_wallet_order(uuid, uuid) from public, anon, authenticated;
+grant execute on function public.cancel_wallet_order(uuid, uuid) to service_role;
