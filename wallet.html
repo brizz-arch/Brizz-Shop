@@ -31,6 +31,7 @@
         <label>Password<input id="auth-password" type="password" autocomplete="current-password" required minlength="8" maxlength="128" placeholder="At least 8 characters"></label>
         <button class="primary-button" id="auth-submit" type="submit">Sign in <span>→</span></button>
       </form>
+      <button class="google-button" id="google-signin" type="button">Continue with Google</button>
       <button class="text-button" id="toggle-auth" type="button">New here? Create an account</button>
       <p class="message" id="auth-message" role="status" aria-live="polite"></p>
     </section>
@@ -45,7 +46,39 @@
         <div class="balance-mark">B<span>.</span></div>
       </div>
 
-      <div class="wallet-columns">
+      <div class="account-layout">
+        <aside class="account-sidebar" aria-label="Account menu">
+          <div class="sidebar-label">MY ACCOUNT</div>
+          <button class="account-nav active" type="button" data-account-view="overview">Overview</button>
+          <button class="account-nav" type="button" data-account-view="profile">Profile</button>
+          <button class="account-nav" type="button" data-account-view="wallet">Wallet & History</button>
+          <button class="account-nav" type="button" data-account-view="referrals">Referrals</button>
+          <button class="account-nav" type="button" data-account-view="leaderboard">Leaderboard</button>
+          <button class="account-nav" type="button" data-account-view="reseller">Become a Reseller</button>
+          <button class="account-nav sound-toggle" id="sound-toggle" type="button">Sound: On</button>
+        </aside>
+        <div class="account-content">
+        <section class="account-view" data-view="overview">
+          <div class="balance-card">
+            <div><span>AVAILABLE BALANCE</span><strong id="wallet-balance">NPR 0</strong><small>Only approved deposits appear here.</small></div>
+            <div class="balance-mark">B<span>.</span></div>
+          </div>
+          <div class="wallet-stats">
+            <div class="panel"><small>TOTAL ADDED</small><strong id="total-added">NPR 0</strong></div>
+            <div class="panel"><small>TOTAL SPENT</small><strong id="total-spent">NPR 0</strong></div>
+          </div>
+        </section>
+        <section class="account-view hidden" data-view="profile">
+          <div class="panel">
+            <div class="eyebrow">PERSONAL DETAILS</div><h3>Your profile</h3>
+            <label>Display name<input id="profile-name" maxlength="60" placeholder="Your name"></label>
+            <p class="muted" id="profile-email"></p>
+            <button class="primary-button" id="save-profile" type="button">Save profile <span>→</span></button>
+            <p class="message" id="profile-message" role="status"></p>
+          </div>
+        </section>
+        <section class="account-view hidden" data-view="wallet">
+        <div class="wallet-columns">
         <section class="panel">
           <div class="eyebrow">ADD FUNDS</div><h3>Request a top-up</h3>
           <p class="muted">Pay manually, upload the receipt and wait for an admin to verify it.</p>
@@ -71,10 +104,40 @@
           <div class="wallet-notice">Top-ups are reviewed manually. Your wallet is credited only after payment is confirmed. Withdrawals are not available.</div>
         </section>
       </div>
-      <section class="panel order-history-panel">
-        <div class="history-heading"><div><div class="eyebrow">YOUR PURCHASES</div><h3>Order history</h3></div><span class="muted">Latest 50</span></div>
-        <div id="customer-orders" class="customer-orders"><p class="muted">Your wallet purchases will appear here.</p></div>
-      </section>
+        <section class="panel order-history-panel">
+          <div class="history-heading"><div><div class="eyebrow">YOUR PURCHASES</div><h3>Order history</h3></div><span class="muted">Latest 50</span></div>
+          <div id="customer-orders" class="customer-orders"><p class="muted">Your wallet purchases will appear here.</p></div>
+        </section>
+        </section>
+        <section class="account-view hidden" data-view="referrals">
+          <div class="panel"><div class="eyebrow">INVITE & EARN</div><h3>Your referral link</h3>
+            <p class="muted">Your referral code is generated once and stays linked to your account.</p>
+            <div class="referral-code" id="referral-code">Loading...</div>
+            <label>Personal referral link<input id="referral-link" readonly></label>
+            <button class="primary-button" id="copy-referral" type="button">Copy referral link <span>↗</span></button>
+            <p class="muted" id="referral-count">0 people referred</p>
+            <label>Have a referral code? <input id="use-referral-code" maxlength="11" placeholder="BRZXXXXXXXX"></label>
+            <button class="ghost-button" id="attach-referral" type="button">Apply referral code</button>
+            <p class="message" id="referral-message" role="status"></p>
+          </div>
+        </section>
+        <section class="account-view hidden" data-view="leaderboard">
+          <div class="panel"><div class="eyebrow">BRIZZ COMMUNITY</div><h3>Top customers</h3>
+            <p class="muted">Ranked by verified purchase spending. Only display names are shown.</p>
+            <div id="leaderboard-list" class="leaderboard-list"><p class="muted">Loading leaderboard...</p></div>
+          </div>
+        </section>
+        <section class="account-view hidden" data-view="reseller">
+          <div class="panel"><div class="eyebrow">BRIZZ RESELLER PROGRAM</div><h3>Become a reseller</h3>
+            <p class="muted">Pay a one-time NPR 1,000 application fee from your wallet. Your reseller access starts after admin approval. Approved resellers receive lower prices.</p>
+            <div class="reseller-fee">NPR 1,000 <small>one-time application fee</small></div>
+            <p id="reseller-status" class="muted">Checking your status...</p>
+            <button class="primary-button" id="apply-reseller" type="button">Apply to become a reseller <span>→</span></button>
+            <p class="message" id="reseller-message" role="status"></p>
+          </div>
+        </section>
+        </div>
+      </div>
     </section>
   </main>
   <footer><span>© <span id="year"></span> BRIZZ STORE · Nepal 🇳🇵</span><a href="/">Back to store ↗</a></footer>
