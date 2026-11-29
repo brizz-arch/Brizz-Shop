@@ -215,6 +215,12 @@
       openDialog("checkout-dialog");
     });
     byId("checkout-form").addEventListener("submit", submitOrder);
+    const paymentSelect = byId("checkout-form").elements.payment;
+    paymentSelect.addEventListener("change", () => {
+      byId("checkout-footnote").textContent = paymentSelect.value === "Wallet balance"
+        ? "Your wallet will be charged immediately after the order is confirmed. Make sure your balance covers the total."
+        : "This sends an order request only. The BRIZZ STORE team will confirm payment manually.";
+    });
     document.querySelectorAll("[data-close]").forEach((button) => {
       button.addEventListener("click", () => closeDialog(button.dataset.close));
     });
