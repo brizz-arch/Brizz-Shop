@@ -28,6 +28,14 @@ module.exports = async function handler(req, res) {
     const existing = await db("store_orders?id=eq." + encodeURIComponent(id) + "&select=id,order_id,payment_preference,status,user_id,total_npr");
     if (!Array.isArray(existing) || !existing.length) return send(res, 404, { error: "Order not found." });
     const order = existing[0];
+    const transitions = {
+      pending: ["payment_confirmed", "cancelled"],
+      payment_confirmed: ["processing", "cancelled"],
+      processing: ["delivered", "cancelled"]
+    };
+    if (!(transitions[order.status] || []).includes(status)) {
+      return send(res, 409, { error: "This order can no longer move from " + order.status + " to " + status + "." });
+    }
 
     if (status === "cancelled" && order.payment_preference === "Wallet") {
       const refund = await db("rpc/cancel_wallet_order", {
