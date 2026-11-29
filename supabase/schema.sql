@@ -270,3 +270,117 @@ $$;
 
 revoke all on function public.cancel_wallet_order(uuid, uuid) from public, anon, authenticated;
 grant execute on function public.cancel_wallet_order(uuid, uuid) to service_role;
+
+
+-- BRIZZ STORE customer profiles, one-time referral codes, leaderboard and reseller access.
+create table if not exists public.customer_profiles (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  display_name text not null default '',
+  referral_code text not null unique,
+  referred_by uuid references auth.users(id) on delete set null,
+  reseller_status text not null default 'customer' check (reseller_status in ('customer','pending','approved','rejected')),
+  reseller_applied_at timestamptz,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  check (referred_by is null or referred_by <> user_id)
+);
+create index if not exists customer_profiles_referrer_idx on public.customer_profiles(referred_by);
+alter table public.customer_profiles enable row level security;
+drop policy if exists "read own customer profile" on public.customer_profiles;
+create policy "read own customer profile" on public.customer_profiles for select to authenticated using (auth.uid() = user_id);
+grant select on public.customer_profiles to authenticated;
+revoke insert, update, delete on public.customer_profiles from anon, authenticated;
+
+create or replace function public.make_brizz_referral_code()
+returns text language plpgsql as $$
+declare candidate text;
+begin
+  loop
+    candidate := 'BRZ' || upper(encode(gen_random_bytes(4), 'hex'));
+    exit when not exists(select 1 from public.customer_profiles where referral_code = candidate);
+  end loop;
+  return candidate;
+end;
+$$;
+
+create or replace function public.create_customer_profile()
+returns trigger language plpgsql security definer set search_path=public as $$
+begin
+  insert into public.customer_profiles(user_id, display_name, referral_code)
+  values (new.id, coalesce(new.raw_user_meta_data->>'full_name', new.raw_user_meta_data->>'name', ''), public.make_brizz_referral_code())
+  on conflict (user_id) do nothing;
+  return new;
+end;
+$$;
+drop trigger if exists brizz_create_customer_profile on auth.users;
+create trigger brizz_create_customer_profile after insert on auth.users
+for each row execute procedure public.create_customer_profile();
+
+create or replace function public.attach_brizz_referral(p_user_id uuid, p_referral_code text)
+returns jsonb language plpgsql security definer set search_path=public as $$
+declare referrer uuid;
+begin
+  select user_id into referrer from public.customer_profiles
+  where referral_code = upper(trim(p_referral_code));
+  if referrer is null then raise exception 'Referral code not found'; end if;
+  if referrer = p_user_id then raise exception 'You cannot use your own referral code'; end if;
+  update public.customer_profiles set referred_by=referrer, updated_at=now()
+  where user_id=p_user_id and referred_by is null;
+  if not found then raise exception 'Referral already attached or profile missing'; end if;
+  return jsonb_build_object('ok',true);
+end;
+$$;
+revoke all on function public.attach_brizz_referral(uuid,text) from public,anon,authenticated;
+grant execute on function public.attach_brizz_referral(uuid,text) to service_role;
+
+create or replace function public.brizz_leaderboard()
+returns table(display_name text, purchases bigint, referrals bigint, spent_npr bigint)
+language sql stable security definer set search_path=public as $$
+  select coalesce(nullif(p.display_name,''),'BRIZZ Member'),
+    count(distinct o.id) filter (where o.status in ('payment_confirmed','processing','delivered')) as purchases,
+    (select count(*) from public.customer_profiles rp where rp.referred_by=p.user_id) as referrals,
+    coalesce(sum(o.total_npr) filter (where o.status in ('payment_confirmed','processing','delivered')),0)::bigint as spent_npr
+  from public.customer_profiles p
+  left join public.store_orders o on o.user_id=p.user_id
+  group by p.user_id,p.display_name
+  order by spent_npr desc, referrals desc, purchases desc
+  limit 50;
+$$;
+revoke all on function public.brizz_leaderboard() from public,anon;
+grant execute on function public.brizz_leaderboard() to authenticated;
+
+create or replace function public.apply_brizz_reseller(p_user_id uuid)
+returns jsonb language plpgsql security definer set search_path=public as $$
+declare current_balance bigint; current_status text; fee_ref text;
+begin
+  select reseller_status into current_status from public.customer_profiles where user_id=p_user_id for update;
+  if not found then raise exception 'Customer profile not found'; end if;
+  if current_status='approved' then raise exception 'You are already a reseller'; end if;
+  if current_status='pending' then raise exception 'Your reseller application is already pending'; end if;
+  select balance_npr into current_balance from public.wallets where user_id=p_user_id for update;
+  if not found or current_balance < 1000 then raise exception 'You need at least NPR 1,000 in your wallet'; end if;
+  update public.wallets set balance_npr=balance_npr-1000,updated_at=now() where user_id=p_user_id;
+  fee_ref := 'BRZRS-' || upper(encode(gen_random_bytes(5),'hex'));
+  insert into public.wallet_transactions(user_id,kind,amount_npr,status,reference,note,reviewed_at)
+  values(p_user_id,'purchase',1000,'approved',fee_ref,'Reseller application fee',now());
+  update public.customer_profiles set reseller_status='pending',reseller_applied_at=now(),updated_at=now()
+  where user_id=p_user_id;
+  return jsonb_build_object('ok',true,'reference',fee_ref,'status','pending');
+end;
+$$;
+revoke all on function public.apply_brizz_reseller(uuid) from public,anon,authenticated;
+grant execute on function public.apply_brizz_reseller(uuid) to service_role;
+
+create or replace function public.review_brizz_reseller(p_user_id uuid,p_approve boolean)
+returns jsonb language plpgsql security definer set search_path=public as $$
+declare current_status text;
+begin
+  select reseller_status into current_status from public.customer_profiles where user_id=p_user_id for update;
+  if not found or current_status<>'pending' then raise exception 'No pending reseller application'; end if;
+  update public.customer_profiles set reseller_status=case when p_approve then 'approved' else 'rejected' end,updated_at=now()
+  where user_id=p_user_id;
+  return jsonb_build_object('ok',true,'status',case when p_approve then 'approved' else 'rejected' end);
+end;
+$$;
+revoke all on function public.review_brizz_reseller(uuid,boolean) from public,anon,authenticated;
+grant execute on function public.review_brizz_reseller(uuid,boolean) to service_role;
