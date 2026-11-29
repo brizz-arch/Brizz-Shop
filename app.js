@@ -61,6 +61,7 @@
       ).join("");
       return '<article class="product-card" data-product="' + product.id + '">' +
         '<div class="product-card-head"><span class="product-icon">' + (product.platform === "Android" ? "A" : "PC") + '</span><span class="product-badge">' + product.badge + '</span></div>' +
+        '<div class="product-art ' + (product.platform === "Android" ? "product-art-android" : "product-art-pc") + '"><span class="product-art-label">BRIZZ / DIGITAL ACCESS</span><strong>' + product.name + '</strong><small>' + product.category + ' · NEPAL 🇳🇵</small><i>B.</i></div>' +
         '<h3>' + product.name + '</h3><p>' + product.description + '</p>' +
         '<div class="product-meta"><span>PLATFORM</span><strong>' + product.platform + '</strong></div>' +
         '<label class="variant-label" for="variant-' + product.id + '">Choose duration</label>' +
