@@ -1,0 +1,27 @@
+name: Validate BRIZZ STORE
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        run: |
+          node --check app.js
+          node --check api/order.js
+          node --check api/telegram.js
+          node --check api/set-webhook.js
+          node --check scripts/validate-catalog.js
+      - name: Validate product catalogue
+        run: node scripts/validate-catalog.js
