@@ -7,6 +7,7 @@
   let activeFilter = "all";
   let toastTimer = null;
   let walletClient = null;
+  let currentAuthSession = null;
   let resellerDiscountPercent = 0;
   let accountIsSignup = false;
   function accountAuthMessage(text, success) {
@@ -197,6 +198,7 @@
   }
 
   function updateHeaderAccount(session) {
+    currentAuthSession = session || null;
     const link = byId("account-link");
     const signout = byId("header-signout");
     if (!link || !signout) return;
@@ -225,20 +227,10 @@
       }
     });
     byId("account-link").addEventListener("click", (event) => {
-      if (!walletClient || !walletClient.auth) {
+      if (!currentAuthSession) {
         event.preventDefault();
         openDialog("account-dialog");
-        return;
       }
-      walletClient.auth.getSession().then(({ data }) => {
-        if (!data.session) {
-          event.preventDefault();
-          openDialog("account-dialog");
-        }
-      }).catch(() => {
-        event.preventDefault();
-        openDialog("account-dialog");
-      });
     });
     byId("account-auth-form").addEventListener("submit", async (event) => {
       event.preventDefault();
