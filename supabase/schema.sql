@@ -79,3 +79,32 @@ $$;
 
 revoke all on function public.approve_wallet_topup(uuid, uuid) from public, anon, authenticated;
 grant execute on function public.approve_wallet_topup(uuid, uuid) to service_role;
+
+
+-- Store customer payment receipts in private Supabase Storage.
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('wallet-proofs', 'wallet-proofs', false, 5242880, array['image/jpeg','image/png','image/webp'])
+on conflict (id) do update
+set public = false, file_size_limit = 5242880,
+    allowed_mime_types = array['image/jpeg','image/png','image/webp'];
+
+drop policy if exists "customers upload own wallet proofs" on storage.objects;
+create policy "customers upload own wallet proofs"
+on storage.objects for insert to authenticated
+with check (
+  bucket_id = 'wallet-proofs'
+  and (storage.foldername(name))[1] = auth.uid()::text
+);
+
+drop policy if exists "customers read own wallet proofs" on storage.objects;
+create policy "customers read own wallet proofs"
+on storage.objects for select to authenticated
+using (
+  bucket_id = 'wallet-proofs'
+  and (storage.foldername(name))[1] = auth.uid()::text
+);
+
+-- The browser may read only its own wallet data. All mutations use server-side
+-- endpoints and the service role; never expose that service key to the browser.
+grant select on public.wallets, public.wallet_transactions to authenticated;
+revoke insert, update, delete on public.wallets, public.wallet_transactions from anon, authenticated;
