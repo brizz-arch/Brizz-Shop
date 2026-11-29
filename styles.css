@@ -104,3 +104,16 @@
 .hero-visual .visual-card{border-color:#7e2938;box-shadow:0 25px 80px #000b,0 0 75px #e13d4c20}
 @media(max-width:760px){.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product-card{padding:9px;border-radius:12px}.product-art{height:128px}.product-art strong{font-size:17px;padding-inline:9px}.product-art-label,.product-art small{padding-inline:9px;font-size:7px}.product-card h3{font-size:14px;margin:8px 0 4px}.product-card p{font-size:10px;min-height:42px;margin-bottom:10px}.product-card .product-meta{font-size:8px}.product-card .variant-label{font-size:9px;margin:10px 0 5px}.product-card .variant-select{height:36px;font-size:10px;padding:0 5px}.product-card .product-purchase{align-items:flex-start;flex-direction:column;gap:8px}.product-card .product-price{font-size:17px}.product-card .add-button{width:100%;height:36px}.hero{grid-template-columns:1fr;min-height:unset;padding-top:38px;padding-bottom:32px}.hero-visual{height:260px}.visual-card{height:185px}.hero-meta{gap:14px}.hero-meta span{font-size:9px}}
 @media(min-width:761px){.product-art{height:220px}}
+
+/* Product artwork: keep the image clean; titles live only below the image. */
+.product-art{height:184px;margin:0 0 15px;padding:0;display:block;isolation:isolate;background:#0b0b10}
+.product-art-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;display:block}
+.product-art-label,.product-art strong,.product-art small,.product-art i{display:none!important}
+.product-art:before,.product-art:after{display:none!important}
+.product-card h3{margin:5px 0 5px}
+.quote-price{display:flex;justify-content:space-between;align-items:center;padding:13px 0 10px;border-top:1px solid #2a3039;margin-top:15px}
+.quote-price span{font-size:9px;letter-spacing:1.4px;color:#9299a5}
+.quote-price strong{font:600 16px "Space Grotesk";color:#f4f5f7}
+.quote-button{display:flex;align-items:center;justify-content:center;text-decoration:none}
+@media(max-width:760px){.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product-card{padding:9px;border-radius:12px}.product-art{height:125px;margin-bottom:10px}.product-card h3{font-size:13px;line-height:1.2}.product-card p{font-size:9px;line-height:1.5;min-height:38px;margin-bottom:9px}.quote-price strong{font-size:13px}.quote-price{padding:9px 0 8px;margin-top:10px}.quote-button{font-size:9px;min-width:0!important}}
+@media(max-width:380px){.product-art{height:106px}.product-card{padding:8px}.product-card .add-button{font-size:9px}}
