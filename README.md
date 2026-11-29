@@ -9,6 +9,7 @@ Premium, mobile-first digital access storefront and Telegram order bot.
 - Cart saved in the visitor's browser.
 - Checkout form that recalculates prices on the server.
 - Telegram notification to the store owner when an order is submitted.
+- Optional persistent checkout-order records in Supabase when the service-role environment is configured.
 - Telegram bot commands: /start, /catalog, /support, /help and /id.
 - GitHub Actions checks JavaScript syntax and validates the catalogue on pushes and pull requests.
 - No payment credentials or bot tokens are stored in the repository.
@@ -52,9 +53,9 @@ The saved ZRAX prices were approximate (about NPR 124, NPR 233 and NPR 388), so 
 
 ## How orders work
 
-The website does not collect money or claim automatic delivery. It validates the selected product and price on the server, creates an order reference, then sends the order details to the configured store-owner Telegram chat. The store team confirms payment and fulfilment directly with the customer.
+The website does not collect money or claim automatic delivery. It validates the selected product and price on the server and creates an order reference. When SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are configured, it first saves the order in the private store_orders table, then sends the Telegram notification. If Telegram is temporarily unavailable after the database save, checkout still confirms the saved order and reports that the notification is delayed. Without the Supabase service-role settings, the legacy Telegram-only flow remains available.
 
-Orders are not stored in a database in this initial release. Keep the Telegram order notifications as the order record, or add a database before relying on the site for higher-volume order management.
+The store_orders table is created by running supabase/schema.sql. Row-level security is enabled and anon/authenticated access is revoked; order creation uses the server-side service-role key only. Payment is still confirmed manually by the store team.
 
 ## Local preview
 
@@ -90,6 +91,7 @@ The customer wallet pages are available at `/wallet` and the restricted review p
    - `SUPABASE_ANON_KEY`
    - `SUPABASE_SERVICE_ROLE_KEY` (private; never expose in browser code)
    - `ADMIN_EMAILS` (the exact email address used by the store admin account)
+   - For persistent checkout orders, the same `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` are used by the order API.
 5. Add the payment details you want customers to see:
    - `ESEWA_ID`, `ESEWA_NAME`
    - `KHALTI_ID`, `KHALTI_NAME`
