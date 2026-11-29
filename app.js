@@ -220,7 +220,7 @@
     if (label) label.textContent = session ? "Dashboard" : "Sign in";
     link.href = session ? "/dashboard?view=overview" : "#account-dialog";
     if (avatar && initial) {
-      if (session && /^https:\\/\\//i.test(photo)) {
+      if (session && (photo.startsWith("https://") || photo.startsWith("http://"))) {
         avatar.onload = () => { avatar.hidden = false; initial.hidden = true; };
         avatar.onerror = () => { avatar.hidden = true; initial.hidden = false; };
         avatar.src = photo;
