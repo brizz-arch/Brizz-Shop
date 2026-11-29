@@ -142,6 +142,7 @@
     message.textContent = "";
     try {
       const walletPayment = payload.payment === "Wallet balance";
+      if(resellerDiscountPercent && !walletPayment) throw new Error("Reseller pricing is available with Wallet balance checkout. Choose Wallet balance to use your discount.");
       let response;
       if (walletPayment) {
         if (!walletClient) throw new Error("Wallet service is not configured. Please contact BRIZZ STORE support.");
@@ -208,7 +209,7 @@
           const profileResponse=await fetch("/api/wallet/account",{headers:{Authorization:"Bearer "+auth.data.session.access_token}});
           if(profileResponse.ok) {
             const profileData=await profileResponse.json();
-            if(profileData.profile && profileData.profile.reseller_status==="approved") resellerDiscountPercent=10;
+            if(profileData.profile && profileData.profile.reseller_status==="approved") resellerDiscountPercent=Number(profileData.discountPercent||10);
           }
         }
       }
