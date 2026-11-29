@@ -1,0 +1,12 @@
+{
+  "name": "brizz-store",
+  "version": "1.0.0",
+  "private": true,
+  "description": "BRIZZ STORE website and Telegram order bot",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "npx vercel dev"
+  }
+}
