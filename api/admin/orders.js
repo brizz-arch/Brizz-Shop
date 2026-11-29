@@ -11,7 +11,7 @@ module.exports = async function handler(req, res) {
     if (!isAdmin(user)) return send(res, 403, { error: "Admin access required." });
 
     if (req.method === "GET") {
-      const orders = await db("store_orders?select=id,order_id,customer_name,customer_contact,payment_preference,note,items,total_npr,status,created_at,updated_at&order=created_at.desc&limit=100");
+      const orders = await db("store_orders?select=id,order_id,customer_name,customer_contact,payment_preference,note,items,total_npr,status,delivered_content,created_at,updated_at&order=created_at.desc&limit=100");
       return send(res, 200, { orders: orders || [] });
     }
 
@@ -22,6 +22,10 @@ module.exports = async function handler(req, res) {
     const id = String(body && body.order_id || "");
     const status = String(body && body.status || "");
     const allowed = ["payment_confirmed", "processing", "delivered", "cancelled"];
+    const deliveryContent = String(body && body.delivery_content || "").trim().slice(0, 5000);
+    if (status === "delivered" && !deliveryContent) {
+      return send(res, 400, { error: "Add the manually delivered key or fulfilment details before marking this order delivered." });
+    }
     if (!/^[0-9a-f-]{36}$/i.test(id) || !allowed.includes(status)) {
       return send(res, 400, { error: "Invalid order or status." });
     }
@@ -48,7 +52,7 @@ module.exports = async function handler(req, res) {
 
     const updated = await db("store_orders?id=eq." + encodeURIComponent(id), {
       method: "PATCH",
-      body: { status: status, updated_at: new Date().toISOString() }
+      body: { status: status, ...(status === "delivered" ? { delivered_content: deliveryContent, delivered_at: new Date().toISOString() } : {}), updated_at: new Date().toISOString() }
     });
     if (!Array.isArray(updated) || !updated.length) return send(res, 404, { error: "Order not found." });
     return send(res, 200, { ok: true, order: updated[0] });
