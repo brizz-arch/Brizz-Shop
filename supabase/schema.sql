@@ -185,7 +185,7 @@ begin
     'Wallet', nullif(p_note, ''), p_items, p_total_npr, 'payment_confirmed'
   ) returning * into new_order;
 
-  purchase_ref := 'BRZP-' || upper(encode(gen_random_bytes(5), 'hex'));
+  purchase_ref := 'BRZP-' || upper(encode(extensions.gen_random_bytes(5), 'hex'));
   insert into public.wallet_transactions (
     user_id, kind, amount_npr, status, reference, note, reviewed_at
   ) values (
@@ -243,7 +243,7 @@ begin
     set balance_npr = public.wallets.balance_npr + excluded.balance_npr,
         updated_at = now();
 
-  refund_ref := 'BRZR-' || upper(encode(gen_random_bytes(5), 'hex'));
+  refund_ref := 'BRZR-' || upper(encode(extensions.gen_random_bytes(5), 'hex'));
   insert into public.wallet_transactions (
     user_id, kind, amount_npr, status, reference, note, reviewed_at, reviewed_by
   ) values (
@@ -291,7 +291,7 @@ returns text language plpgsql as $$
 declare candidate text;
 begin
   loop
-    candidate := 'BRZ' || upper(encode(gen_random_bytes(4), 'hex'));
+    candidate := 'BRZ' || upper(encode(extensions.gen_random_bytes(4), 'hex'));
     exit when not exists(select 1 from public.customer_profiles where referral_code = candidate);
   end loop;
   return candidate;
@@ -359,7 +359,7 @@ begin
   select balance_npr into current_balance from public.wallets where user_id=p_user_id for update;
   if not found or current_balance < 1000 then raise exception 'You need at least NPR 1,000 in your wallet'; end if;
   update public.wallets set balance_npr=balance_npr-1000,updated_at=now() where user_id=p_user_id;
-  fee_ref := 'BRZRS-' || upper(encode(gen_random_bytes(5),'hex'));
+  fee_ref := 'BRZRS-' || upper(encode(extensions.gen_random_bytes(5),'hex'));
   insert into public.wallet_transactions(user_id,kind,amount_npr,status,reference,note,reviewed_at)
   values(p_user_id,'purchase',1000,'approved',fee_ref,'Reseller application fee',now());
   update public.customer_profiles set reseller_status='pending',reseller_applied_at=now(),updated_at=now()
@@ -382,7 +382,7 @@ begin
     insert into public.wallets(user_id,balance_npr) values(p_user_id,1000)
     on conflict(user_id) do update set balance_npr=public.wallets.balance_npr+1000,updated_at=now();
     insert into public.wallet_transactions(user_id,kind,amount_npr,status,reference,note,reviewed_at)
-    values(p_user_id,'refund',1000,'approved','BRZRR-'||upper(encode(gen_random_bytes(5),'hex')),'Refund for rejected reseller application',now());
+    values(p_user_id,'refund',1000,'approved','BRZRR-'||upper(encode(extensions.gen_random_bytes(5),'hex')),'Refund for rejected reseller application',now());
   end if;
   return jsonb_build_object('ok',true,'status',case when p_approve then 'approved' else 'rejected' end,'refunded',not p_approve);
 end;
