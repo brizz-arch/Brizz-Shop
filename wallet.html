@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090a0d">
+  <title>Wallet — BRIZZ STORE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/wallet.css">
+</head>
+<body>
+  <header class="wallet-header">
+    <a class="brand" href="/"><span class="brand-mark">B<span>.</span></span><span class="brand-copy"><strong>BRIZZ</strong><small>STORE</small></span></a>
+    <nav><a href="/">Store</a><a class="active" href="/wallet">Wallet</a><a href="https://t.me/BrizzXYeager" target="_blank" rel="noreferrer">Support ↗</a></nav>
+  </header>
+  <main class="wallet-shell">
+    <div class="wallet-intro">
+      <div class="eyebrow">BRIZZ STORE / ACCOUNT</div>
+      <h1>Your money.<br><span>Your control.</span></h1>
+      <p>Sign in to manage your balance, submit a manual top-up and track deposit approvals.</p>
+    </div>
+
+    <section class="auth-card" id="auth-card">
+      <div class="eyebrow">CUSTOMER ACCESS</div>
+      <h2 id="auth-title">Welcome back</h2>
+      <p class="muted" id="auth-description">Sign in or create your BRIZZ STORE account.</p>
+      <form id="auth-form">
+        <label>Email address<input id="auth-email" type="email" autocomplete="email" required maxlength="180" placeholder="you@example.com"></label>
+        <label>Password<input id="auth-password" type="password" autocomplete="current-password" required minlength="8" maxlength="128" placeholder="At least 8 characters"></label>
+        <button class="primary-button" id="auth-submit" type="submit">Sign in <span>→</span></button>
+      </form>
+      <button class="text-button" id="toggle-auth" type="button">New here? Create an account</button>
+      <p class="message" id="auth-message" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="dashboard hidden" id="wallet-dashboard">
+      <div class="dashboard-top">
+        <div><div class="eyebrow">YOUR WALLET</div><h2>Wallet overview</h2><p class="muted" id="signed-in-as"></p></div>
+        <button class="ghost-button" id="sign-out" type="button">Sign out</button>
+      </div>
+      <div class="balance-card">
+        <div><span>AVAILABLE BALANCE</span><strong id="wallet-balance">NPR 0</strong><small>Only approved deposits appear here.</small></div>
+        <div class="balance-mark">B<span>.</span></div>
+      </div>
+
+      <div class="wallet-columns">
+        <section class="panel">
+          <div class="eyebrow">ADD FUNDS</div><h3>Request a top-up</h3>
+          <p class="muted">Pay manually, upload the receipt and wait for an admin to verify it.</p>
+          <div class="amount-presets" id="amount-presets">
+            <button type="button" data-amount="500">NPR 500</button>
+            <button type="button" data-amount="1000">NPR 1,000</button>
+            <button type="button" data-amount="1500">NPR 1,500</button>
+            <button type="button" data-amount="2000">NPR 2,000</button>
+          </div>
+          <label>Top-up amount (NPR)<input id="topup-amount" type="number" inputmode="numeric" min="50" max="50000" step="1" placeholder="Enter 50–50,000" required></label>
+          <div class="limits">Minimum NPR 50 <span>·</span> Maximum NPR 50,000</div>
+          <label>Payment method<select id="payment-method"><option value="">Choose method</option><option>eSewa</option><option>Khalti</option><option>QR / Bank transfer</option></select></label>
+          <div class="payment-instructions" id="payment-instructions"><span class="muted">Choose a payment method to view the store's payment instructions.</span></div>
+          <label>Payment screenshot / receipt<input id="payment-proof" type="file" accept="image/png,image/jpeg,image/webp" required></label>
+          <p class="limits">Image only · Maximum 5 MB · Do not upload passwords or private account details.</p>
+          <button class="primary-button" id="submit-topup" type="button">Submit top-up request <span>→</span></button>
+          <p class="message" id="topup-message" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="panel">
+          <div class="history-heading"><div><div class="eyebrow">ACTIVITY</div><h3>Wallet history</h3></div><button class="ghost-button small" id="refresh-wallet" type="button">Refresh</button></div>
+          <div id="transactions" class="transactions"><p class="muted">Your wallet activity will appear here.</p></div>
+          <div class="wallet-notice">Top-ups are reviewed manually. Your wallet is credited only after payment is confirmed. Withdrawals are not available.</div>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer><span>© <span id="year"></span> BRIZZ STORE · Nepal 🇳🇵</span><a href="/">Back to store ↗</a></footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="/wallet.js" defer></script>
+</body>
+</html>
