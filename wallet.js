@@ -32,6 +32,8 @@
       $("signed-in-as").textContent = user.email || "Signed in";
       loadWallet();
       loadOrders();
+      loadAccount();
+      attachPendingReferral();
     }
   }
   function paymentInstructions(method) {
@@ -65,6 +67,11 @@
   }
   function renderTransactions(rows) {
     const container = $("transactions");
+    const added = rows.filter((x) => x.kind === "topup" && x.status === "approved").reduce((s,x) => s + Number(x.amount_npr),0);
+    const spent = rows.filter((x) => x.kind === "purchase" && x.status === "approved" && !String(x.note||"").includes("Reseller application fee")).reduce((s,x) => s + Number(x.amount_npr),0);
+    const refunds = rows.filter((x) => x.kind === "refund" && x.status === "approved").reduce((s,x) => s + Number(x.amount_npr),0);
+    if ($("total-added")) $("total-added").textContent = money(added);
+    if ($("total-spent")) $("total-spent").textContent = money(Math.max(0,spent-refunds));
     if (!rows.length) {
       container.innerHTML = "<p class='muted'>No wallet activity yet.</p>";
       return;
@@ -105,6 +112,56 @@
       container.innerHTML = "<p class='muted'>" + escapeHtml(error.message) + "</p>";
     }
   }
+  async function loadAccount() {
+    try {
+      const data = await api("/api/wallet/account");
+      const p = data.profile || {};
+      $("profile-name").value = p.display_name || "";
+      $("profile-email").textContent = user && user.email || "";
+      $("referral-code").textContent = p.referral_code || "Not available";
+      const link = location.origin + "/wallet?ref=" + encodeURIComponent(p.referral_code || "");
+      $("referral-link").value = link;
+      $("referral-count").textContent = Number(data.referralCount || 0) + " people referred";
+      $("reseller-status").textContent = "Reseller status: " + String(p.reseller_status || "customer").toUpperCase();
+      $("apply-reseller").disabled = ["pending","approved"].includes(p.reseller_status);
+      const rows = data.leaderboard || [];
+      $("leaderboard-list").innerHTML = rows.length ? rows.map((row,i) =>
+        '<div class="leaderboard-row"><span class="leaderboard-rank">#' + (i+1) +
+        '</span><div><strong>' + escapeHtml(row.display_name) + '</strong><small>' +
+        Number(row.purchases) + ' purchases · ' + Number(row.referrals) + ' referrals</small></div><b>' +
+        money(row.spent_npr) + '</b></div>').join("") : "<p class='muted'>No rankings yet.</p>";
+    } catch(error) {
+      $("leaderboard-list").textContent = error.message;
+      $("reseller-status").textContent = error.message;
+    }
+  }
+  async function attachPendingReferral() {
+    const code = sessionStorage.getItem("brizz_pending_referral");
+    if (!code || !user) return;
+    try {
+      await api("/api/wallet/referral",{method:"POST",body:JSON.stringify({code})});
+      sessionStorage.removeItem("brizz_pending_referral");
+      message("referral-message","Referral code attached successfully.",true);
+      loadAccount();
+    } catch(error) {
+      if (/already attached|own referral/i.test(error.message)) sessionStorage.removeItem("brizz_pending_referral");
+      message("referral-message",error.message);
+    }
+  }
+  function playClick() {
+    if (localStorage.getItem("brizz_sounds") === "off") return;
+    try {
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContext) return;
+      const ctx = new AudioContext(), osc = ctx.createOscillator(), gain = ctx.createGain();
+      osc.type = "sine"; osc.frequency.setValueAtTime(620,ctx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(420,ctx.currentTime+0.045);
+      gain.gain.setValueAtTime(0.045,ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+0.055);
+      osc.connect(gain); gain.connect(ctx.destination); osc.start(); osc.stop(ctx.currentTime+0.06);
+      osc.onended=()=>ctx.close();
+    } catch(_) {}
+  }
   async function submitAuth(event) {
     event.preventDefault();
     const email = $("auth-email").value.trim();
@@ -114,7 +171,7 @@
     message("auth-message", "");
     try {
       if (isSignup) {
-        const result = await supabase.auth.signUp({ email, password });
+        const result = await supabase.auth.signUp({ email, password, options: { data: { full_name: email.split("@")[0] } } });
         if (result.error) throw result.error;
         if (result.data.session) {
           message("auth-message", "Account created successfully.", true);
@@ -172,6 +229,9 @@
   }
   async function init() {
     $("year").textContent = new Date().getFullYear();
+    const referral = new URLSearchParams(location.search).get("ref");
+    if (referral) sessionStorage.setItem("brizz_pending_referral", referral.toUpperCase());
+    document.addEventListener("click",(event)=>{if(event.target.closest("button,a")) playClick();});
     try {
       const response = await fetch("/api/wallet/config", { cache: "no-store" });
       config = await response.json();
@@ -186,6 +246,40 @@
       message("auth-message", error.message);
     }
     $("auth-form").addEventListener("submit", submitAuth);
+    $("google-signin").addEventListener("click", async () => {
+      try {
+        const result = await supabase.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+"/wallet"}});
+        if(result.error) throw result.error;
+      } catch(error) { message("auth-message",error.message || "Google sign-in could not start."); }
+    });
+    document.querySelectorAll("[data-account-view]").forEach(button=>button.addEventListener("click",()=>{
+      document.querySelectorAll("[data-account-view]").forEach(b=>b.classList.toggle("active",b===button));
+      document.querySelectorAll("[data-view]").forEach(view=>view.classList.toggle("hidden",view.dataset.view!==button.dataset.accountView));
+    }));
+    $("sound-toggle").addEventListener("click",()=>{
+      const off=localStorage.getItem("brizz_sounds")==="off";
+      localStorage.setItem("brizz_sounds",off?"on":"off");
+      $("sound-toggle").textContent="Sound: "+(off?"On":"Off");
+    });
+    $("sound-toggle").textContent="Sound: "+(localStorage.getItem("brizz_sounds")==="off"?"Off":"On");
+    $("save-profile").addEventListener("click",async()=>{
+      try { await api("/api/wallet/account",{method:"PATCH",body:JSON.stringify({display_name:$("profile-name").value})}); message("profile-message","Profile saved.",true); loadAccount(); }
+      catch(error){message("profile-message",error.message);}
+    });
+    $("copy-referral").addEventListener("click",async()=>{
+      try { await navigator.clipboard.writeText($("referral-link").value); message("referral-message","Referral link copied.",true); }
+      catch(_){ $("referral-link").select(); message("referral-message","Select and copy your link."); }
+    });
+    $("attach-referral").addEventListener("click",async()=>{
+      try { await api("/api/wallet/referral",{method:"POST",body:JSON.stringify({code:$("use-referral-code").value})}); message("referral-message","Referral code attached.",true); $("use-referral-code").value=""; loadAccount(); }
+      catch(error){message("referral-message",error.message);}
+    });
+    $("apply-reseller").addEventListener("click",async()=>{
+      if(!confirm("Apply for reseller access for NPR 1,000? This fee will be deducted from your wallet.")) return;
+      const button=$("apply-reseller"); button.disabled=true;
+      try { const result=await api("/api/wallet/reseller",{method:"POST",body:"{}"}); message("reseller-message","Application submitted. Reference: "+(result.result&&result.result.reference||"saved"),true); await loadWallet(); await loadAccount(); }
+      catch(error){message("reseller-message",error.message);button.disabled=false;}
+    });
     $("toggle-auth").addEventListener("click", () => {
       isSignup = !isSignup;
       $("auth-title").textContent = isSignup ? "Create your account" : "Welcome back";
