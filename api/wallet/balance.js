@@ -6,7 +6,7 @@ module.exports = async function handler(req, res) {
     const user = await currentUser(req);
     if (!user) return send(res, 401, { error: "Please sign in to view your wallet." });
     const rows = await db("wallets?user_id=eq." + encodeURIComponent(user.id) + "&select=balance_npr");
-    const transactions = await db("wallet_transactions?user_id=eq." + encodeURIComponent(user.id) + "&select=id,kind,amount_npr,status,reference,created_at&order=created_at.desc&limit=20");
+    const transactions = await db("wallet_transactions?user_id=eq." + encodeURIComponent(user.id) + "&select=id,kind,amount_npr,status,reference,created_at&order=created_at.desc&limit=100");
     return send(res, 200, { balance: rows[0] ? rows[0].balance_npr : 0, transactions });
   } catch (_) {
     return send(res, 502, { error: "Could not load wallet right now." });
