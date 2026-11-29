@@ -50,6 +50,25 @@
   function statusLabel(status) {
     return String(status || "pending").replace(/_/g, " ").toUpperCase();
   }
+  async function loadResellers() {
+    $("reseller-list").innerHTML='<div class="panel muted">Loading reseller applications...</div>';
+    try {
+      const data=await request("/api/admin/resellers");
+      if(!data.applications.length){$("reseller-list").innerHTML='<div class="panel muted">No pending reseller applications.</div>';return;}
+      $("reseller-list").innerHTML=data.applications.map(item=>
+        '<article class="panel review-card" data-reseller-id="'+safe(item.user_id)+'"><div class="review-head"><div><div class="eyebrow">RESELLER APPLICATION</div><h3>'+safe(item.display_name||"BRIZZ Member")+'</h3><p class="muted">'+safe(item.user_id)+'</p><p class="review-date">Applied '+safe(dateLabel(item.reseller_applied_at))+'</p></div><span class="status">PENDING</span></div><div class="review-actions"><button type="button" data-reseller-action="approve">Approve reseller</button><button type="button" data-reseller-action="reject">Reject</button></div></article>'
+      ).join("");
+      document.querySelectorAll("[data-reseller-action]").forEach(button=>button.addEventListener("click",reviewReseller));
+    } catch(error){$("reseller-list").innerHTML='<div class="panel muted">'+safe(error.message)+'</div>';}
+  }
+  async function reviewReseller(event){
+    const card=event.currentTarget.closest("[data-reseller-id]");
+    card.querySelectorAll("button").forEach(b=>b.disabled=true);
+    try{
+      await request("/api/admin/resellers",{user_id:card.dataset.resellerId,approve:event.currentTarget.dataset.resellerAction==="approve"},"POST");
+      showMessage("Reseller application reviewed.",true); await loadResellers();
+    }catch(error){showMessage(error.message);card.querySelectorAll("button").forEach(b=>b.disabled=false);}
+  }
   async function loadOrders() {
     $("orders-list").innerHTML = '<div class="panel muted">Loading customer orders...</div>';
     try {
@@ -100,9 +119,10 @@
     document.querySelectorAll("[data-admin-tab]").forEach((button) => button.classList.toggle("active", button.dataset.adminTab === tab));
     $("orders-section").classList.toggle("hidden", tab !== "orders");
     $("wallet-section").classList.toggle("hidden", tab !== "wallet");
+    $("resellers-section").classList.toggle("hidden", tab !== "resellers");
   }
   async function reloadDashboard() {
-    await Promise.all([loadOrders(), loadRequests()]);
+    await Promise.all([loadOrders(), loadRequests(), loadResellers()]);
   }
   async function reviewRequest(event) {
     const card = event.currentTarget.closest("[data-id]");
