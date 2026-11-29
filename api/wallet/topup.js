@@ -18,7 +18,6 @@ module.exports = async function handler(req, res) {
     if (!proofPath.startsWith(user.id + "/") || proofPath.includes("..") || !/^[a-zA-Z0-9/_-]+\.(jpg|jpeg|png|webp)$/i.test(proofPath)) {
       return send(res, 400, { error: "Upload your payment receipt using the wallet form." });
     }
-    // A signed URL can only be created if the private proof object really exists.
     const signedProof = await signedProofUrl(proofPath);
     if (!signedProof) return send(res, 400, { error: "The receipt upload could not be verified. Please upload it again." });
 
@@ -31,7 +30,11 @@ module.exports = async function handler(req, res) {
         amount_npr: amount,
         status: "pending",
         reference,
-        note: JSON.stringify({ payment_method: method, proof_path: proofPath })
+        note: JSON.stringify({
+          payment_method: method,
+          proof_path: proofPath,
+          customer_email: String(user.email || "")
+        })
       }
     });
     const token = process.env.BOT_TOKEN;
