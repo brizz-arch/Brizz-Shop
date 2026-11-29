@@ -14,3 +14,18 @@
 @media(max-width:850px){.hero{grid-template-columns:1fr .8fr;gap:10px}.hero h1{font-size:58px}.hero-visual{transform:scale(.9)}.product-grid{grid-template-columns:repeat(2,1fr)}.how-inner{gap:35px}.trust-strip{gap:10px}.trust-strip>div{justify-content:flex-start}}
 @media(max-width:620px){.page-shell,.site-header{width:calc(100% - 34px)}.announcement{font-size:8px;letter-spacing:1.3px}.site-header{height:68px}.desktop-nav{display:none}.header-actions{gap:14px}.support-link{font-size:11px}.cart-trigger{padding:8px 11px}.hero{display:block;padding-top:68px;padding-bottom:35px}.hero h1{font-size:clamp(49px,13vw,68px);letter-spacing:-3px;margin-top:22px}.hero-description{font-size:13px}.hero-meta{gap:18px;margin-top:36px}.hero-meta span{font-size:9px}.hero-visual{height:310px;margin-top:10px;transform:scale(.9)}.visual-card{width:290px;height:215px}.visual-symbol{font-size:96px}.orbit-one{width:300px;height:220px}.orbit-two{width:240px;height:300px}.chip-top{right:-3px;top:35px}.chip-bottom{left:-3px;bottom:35px}.floating-chip{padding:9px 11px}.trust-strip{grid-template-columns:1fr;padding:14px 4px;gap:13px}.trust-strip>div{justify-content:flex-start}.trust-icon{width:30px;height:30px}.products-section{padding-top:75px;padding-bottom:75px}.section-heading{display:block}.section-heading h2,.how-intro h2{font-size:36px}.section-heading>p{margin-top:14px}.catalog-toolbar{display:block;margin-top:26px}.search-wrap{width:100%}.filter-tabs{margin-top:10px;overflow:auto}.filter-tab{white-space:nowrap;padding:8px 11px}.product-grid{grid-template-columns:1fr;gap:12px}.product-card{padding:18px}.product-card p{min-height:0}.how-section{padding:65px 0}.how-inner{grid-template-columns:1fr;gap:25px}.steps{margin-top:4px}.faq-section{padding-top:70px;padding-bottom:75px}.faq-heading{margin-bottom:25px}.faq-list summary{font-size:12px}.footer-main{min-height:120px;flex-wrap:wrap;padding-top:20px;padding-bottom:20px}.footer-main p{order:3;width:100%}.footer-bottom{gap:10px;flex-wrap:wrap;font-size:8px}.modal{padding:18px}.cart-items{max-height:38vh}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+/* BRIZZ STORE premium account and storefront refinements */
+.account-link{display:inline-flex;align-items:center;gap:7px;padding:10px 15px;border:1px solid #75404a;border-radius:999px;background:linear-gradient(135deg,#321a21,#17191f);color:#fff;font-size:11px;font-weight:700;white-space:nowrap}
+.account-link span{color:#ff6977}
+.header-signout{border:1px solid #343943;background:#111318;color:#c9cdd5;border-radius:999px;padding:10px 13px;font-size:11px;cursor:pointer}
+.header-signout:hover{border-color:#e13d4c;color:#fff}
+.header-signout[hidden]{display:none}
+.product-card{position:relative;overflow:hidden;background:linear-gradient(145deg,#191d25 0%,#101217 58%,#0c0e12 100%);box-shadow:0 14px 38px #0003}
+.product-card:before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,transparent,#e13d4c,transparent);opacity:.7}
+.product-card-head{position:relative}
+.product-icon{background:linear-gradient(145deg,#333b49,#171b23);border:1px solid #414957;box-shadow:inset 0 1px #ffffff12}
+.product-badge{font-weight:700;letter-spacing:.8px;text-transform:uppercase}
+.add-button{transition:all .2s ease}
+.add-button:hover{box-shadow:0 7px 22px #e13d4c35;transform:translateY(-1px)}
+.account-link:focus-visible,.header-signout:focus-visible,.button:focus-visible,.add-button:focus-visible{outline:2px solid #ff6877;outline-offset:3px}
+@media(max-width:620px){.header-actions{gap:8px}.account-link{padding:8px 10px;font-size:10px}.header-signout{padding:8px 9px;font-size:10px}.support-link{display:none}}
