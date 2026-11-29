@@ -7,6 +7,10 @@
   let activeFilter = "all";
   let toastTimer = null;
   let walletClient = null;
+  let resellerDiscountPercent = 0;
+  function shownPrice(variant) {
+    return resellerDiscountPercent ? Math.max(1,Math.round(variant.price*(100-resellerDiscountPercent)/100)) : variant.price;
+  }
 
   function loadCart() {
     try {
@@ -28,7 +32,7 @@
   function cartTotal() {
     return cart.reduce((sum, item) => {
       const variant = getVariant(item.productId, item.variantId);
-      return sum + (variant ? variant.price * item.quantity : 0);
+      return sum + (variant ? shownPrice(variant) * item.quantity : 0);
     }, 0);
   }
   function showToast(message) {
@@ -53,7 +57,7 @@
     grid.innerHTML = products.map((product) => {
       const first = product.variants[0];
       const options = product.variants.map((variant) =>
-        '<option value="' + variant.id + '">' + variant.label + ' — ' + money(variant.price) + '</option>'
+        '<option value="' + variant.id + '">' + variant.label + ' — ' + money(shownPrice(variant)) + '</option>'
       ).join("");
       return '<article class="product-card" data-product="' + product.id + '">' +
         '<div class="product-card-head"><span class="product-icon">' + (product.platform === "Android" ? "A" : "PC") + '</span><span class="product-badge">' + product.badge + '</span></div>' +
@@ -68,7 +72,7 @@
       const select = byId("variant-" + product.id);
       select.addEventListener("change", () => {
         const variant = product.variants.find((entry) => entry.id === select.value);
-        byId("price-" + product.id).innerHTML = money(variant.price) + "<small>Selected plan</small>";
+        byId("price-" + product.id).innerHTML = money(shownPrice(variant)) + (resellerDiscountPercent ? "<small>Reseller price · "+resellerDiscountPercent+"% off</small>" : "<small>Selected plan</small>");
       });
     });
     grid.querySelectorAll("[data-add]").forEach((button) => {
@@ -95,7 +99,7 @@
         const variant = getVariant(item.productId, item.variantId);
         if (!product || !variant) return "";
         return '<div class="cart-row"><div><strong>' + product.name + '</strong><small>' + variant.label + ' · Qty ' + item.quantity + '</small></div>' +
-          '<div class="cart-row-side"><b>' + money(variant.price * item.quantity) + '</b><button class="remove-item" type="button" data-remove="' + index + '">Remove</button></div></div>';
+          '<div class="cart-row-side"><b>' + money(shownPrice(variant) * item.quantity) + '</b><button class="remove-item" type="button" data-remove="' + index + '">Remove</button></div></div>';
       }).join("");
       container.querySelectorAll("[data-remove]").forEach((button) => {
         button.addEventListener("click", () => {
@@ -183,11 +187,30 @@
   async function init() {
     byId("year").textContent = new Date().getFullYear();
     updateCartCount();
+    document.addEventListener("click",(event)=>{
+      if(!event.target.closest("button,a")) return;
+      if(localStorage.getItem("brizz_sounds")==="off") return;
+      try {
+        const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+        const ctx=new AC(),osc=ctx.createOscillator(),gain=ctx.createGain();
+        osc.type="sine";osc.frequency.setValueAtTime(620,ctx.currentTime);osc.frequency.exponentialRampToValueAtTime(420,ctx.currentTime+.045);
+        gain.gain.setValueAtTime(.04,ctx.currentTime);gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.055);
+        osc.connect(gain);gain.connect(ctx.destination);osc.start();osc.stop(ctx.currentTime+.06);osc.onended=()=>ctx.close();
+      } catch(_) {}
+    });
     try {
       const walletConfigResponse = await fetch("/api/wallet/config", { cache: "no-store" });
       const walletConfig = await walletConfigResponse.json().catch(() => ({}));
       if (walletConfigResponse.ok && walletConfig.supabaseUrl && walletConfig.supabaseAnonKey && window.supabase && window.supabase.createClient) {
         walletClient = window.supabase.createClient(walletConfig.supabaseUrl, walletConfig.supabaseAnonKey);
+        const auth = await walletClient.auth.getSession();
+        if(auth.data && auth.data.session) {
+          const profileResponse=await fetch("/api/wallet/account",{headers:{Authorization:"Bearer "+auth.data.session.access_token}});
+          if(profileResponse.ok) {
+            const profileData=await profileResponse.json();
+            if(profileData.profile && profileData.profile.reseller_status==="approved") resellerDiscountPercent=10;
+          }
+        }
       }
     } catch (_) {}
     try {
