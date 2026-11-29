@@ -38,8 +38,15 @@
 
     <section class="dashboard hidden" id="wallet-dashboard">
       <div class="dashboard-top">
-        <div><div class="eyebrow">YOUR WALLET</div><h2>Wallet overview</h2><p class="muted" id="signed-in-as"></p></div>
+        <div><div class="eyebrow">BRIZZ MEMBER SPACE</div><h2>Your dashboard</h2><p class="muted" id="signed-in-as"></p></div>
+        <div class="member-status"><span class="member-status-dot"></span> MEMBER ACCOUNT</div>
        </div>
+      <section class="member-welcome">
+        <div class="member-welcome-copy"><div class="eyebrow">WELCOME TO YOUR SPACE</div><h2>Everything you need.<br><span>All in one place.</span></h2><p>Manage your funds, track orders, invite friends and unlock reseller access from your BRIZZ account.</p>
+          <div class="member-welcome-actions"><button class="welcome-action-primary" type="button" data-jump-view="wallet">Add funds <span>↗</span></button><button class="welcome-action-secondary" type="button" data-jump-view="profile">Edit profile</button></div>
+        </div>
+        <div class="member-welcome-art"><div class="welcome-orbit welcome-orbit-one"></div><div class="welcome-orbit welcome-orbit-two"></div><div class="welcome-monogram">B<span>.</span></div><div class="welcome-art-caption">BRIZZ / MEMBER ACCESS</div></div>
+      </section>
       <div class="account-layout">
         <aside class="account-sidebar" aria-label="Account menu">
           <div class="sidebar-label">MY ACCOUNT</div>
@@ -55,12 +62,17 @@
         <div class="account-content">
         <section class="account-view" data-view="overview">
           <div class="balance-card">
-            <div><span>AVAILABLE BALANCE</span><strong id="wallet-balance">NPR 0</strong><small>Only approved deposits appear here.</small></div>
+            <div><span>AVAILABLE BALANCE</span><strong id="wallet-balance">NPR 0</strong><small>Ready to use on your next order.</small></div>
             <div class="balance-mark">B<span>.</span></div>
           </div>
           <div class="wallet-stats">
-            <div class="panel"><small>TOTAL ADDED</small><strong id="total-added">NPR 0</strong></div>
-            <div class="panel"><small>TOTAL SPENT</small><strong id="total-spent">NPR 0</strong></div>
+            <div class="panel stat-added"><div class="stat-icon">↙</div><small>TOTAL ADDED</small><strong id="total-added">NPR 0</strong><span class="stat-footnote">Verified deposits</span></div>
+            <div class="panel stat-spent"><div class="stat-icon">↗</div><small>TOTAL SPENT</small><strong id="total-spent">NPR 0</strong><span class="stat-footnote">Store purchases</span></div>
+          </div>
+          <div class="overview-shortcuts">
+            <button type="button" data-jump-view="wallet"><span class="shortcut-icon">＋</span><span><b>Top up wallet</b><small>Add funds securely</small></span><i>↗</i></button>
+            <button type="button" data-jump-view="wallet"><span class="shortcut-icon">▤</span><span><b>View transactions</b><small>See your wallet activity</small></span><i>↗</i></button>
+            <button type="button" data-jump-view="referrals"><span class="shortcut-icon">◎</span><span><b>Invite friends</b><small>Share your referral link</small></span><i>↗</i></button>
           </div>
         </section>
         <section class="account-view hidden" data-view="profile">
