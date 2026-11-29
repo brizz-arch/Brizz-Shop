@@ -31,6 +31,7 @@
     if (user) {
       $("signed-in-as").textContent = user.email || "Signed in";
       loadWallet();
+      loadOrders();
     }
   }
   function paymentInstructions(method) {
@@ -76,6 +77,33 @@
         (item.kind === "purchase" ? "−" : "+") + money(item.amount_npr) +
         '</b><span class="status ' + escapeAttr(item.status) + '">' + escapeHtml(item.status) + "</span></div></div>";
     }).join("");
+  }
+
+  async function loadOrders() {
+    const container = $("customer-orders");
+    if (!container || !user) return;
+    container.innerHTML = "<p class='muted'>Loading your orders...</p>";
+    try {
+      const data = await api("/api/wallet/orders");
+      if (!data.orders || !data.orders.length) {
+        container.innerHTML = "<p class='muted'>No wallet purchases yet. Your completed wallet checkouts will appear here.</p>";
+        return;
+      }
+      container.innerHTML = data.orders.map((order) => {
+        const lines = Array.isArray(order.items) ? order.items.map((item) =>
+          escapeHtml(item.product) + " · " + escapeHtml(item.plan) + " × " + Number(item.quantity)
+        ).join("<br>") : "Order details unavailable";
+        const status = String(order.status || "pending").replace(/_/g, " ");
+        return '<article class="customer-order"><div class="customer-order-top"><div><strong>' +
+          escapeHtml(order.order_id) + '</strong><small>' + new Date(order.created_at).toLocaleString() +
+          '</small></div><span class="status ' + escapeAttr(order.status) + '">' + escapeHtml(status) +
+          '</span></div><div class="customer-order-items">' + lines +
+          '</div><div class="customer-order-total"><span>Order total</span><strong>' +
+          money(order.total_npr) + '</strong></div></article>';
+      }).join("");
+    } catch (error) {
+      container.innerHTML = "<p class='muted'>" + escapeHtml(error.message) + "</p>";
+    }
   }
   async function submitAuth(event) {
     event.preventDefault();
