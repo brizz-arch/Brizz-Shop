@@ -6,6 +6,7 @@
   let cart = loadCart();
   let activeFilter = "all";
   let toastTimer = null;
+  let walletClient = null;
 
   function loadCart() {
     try {
@@ -136,15 +137,31 @@
     message.className = "form-message";
     message.textContent = "";
     try {
-      const response = await fetch("/api/order", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload)
-      });
+      const walletPayment = payload.payment === "Wallet balance";
+      let response;
+      if (walletPayment) {
+        if (!walletClient) throw new Error("Wallet service is not configured. Please contact BRIZZ STORE support.");
+        const auth = await walletClient.auth.getSession();
+        const session = auth.data && auth.data.session;
+        if (!session) throw new Error("Please sign in to your wallet first: open the Wallet page, sign in, then return here.");
+        response = await fetch("/api/wallet/checkout", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Authorization: "Bearer " + session.access_token },
+          body: JSON.stringify({ name: payload.name, contact: payload.contact, note: payload.note, items: payload.items })
+        });
+      } else {
+        response = await fetch("/api/order", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+      }
       const result = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(result.error || "Order could not be sent. Please contact support.");
       message.className = "form-message success";
-      message.textContent = "Order request saved. Reference: " + result.orderId + (result.notificationSent === false ? ". Your request is recorded; support notification is delayed. Contact us on Telegram if needed." : ". The BRIZZ STORE team will contact you.");
+      message.textContent = walletPayment
+        ? "Payment successful. Order " + result.orderId + " is confirmed. Remaining wallet balance: " + money(result.balance) + (result.notificationSent === false ? ". Admin alert is delayed; your order is saved." : ".")
+        : "Order request saved. Reference: " + result.orderId + (result.notificationSent === false ? ". Your request is recorded; support notification is delayed. Contact us on Telegram if needed." : ". The BRIZZ STORE team will contact you.");
       cart = [];
       saveCart();
       renderCart();
@@ -166,6 +183,13 @@
   async function init() {
     byId("year").textContent = new Date().getFullYear();
     updateCartCount();
+    try {
+      const walletConfigResponse = await fetch("/api/wallet/config", { cache: "no-store" });
+      const walletConfig = await walletConfigResponse.json().catch(() => ({}));
+      if (walletConfigResponse.ok && walletConfig.supabaseUrl && walletConfig.supabaseAnonKey && window.supabase && window.supabase.createClient) {
+        walletClient = window.supabase.createClient(walletConfig.supabaseUrl, walletConfig.supabaseAnonKey);
+      }
+    } catch (_) {}
     try {
       const response = await fetch("/catalog.json", { cache: "no-cache" });
       if (!response.ok) throw new Error("Catalog unavailable");
