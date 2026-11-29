@@ -24,12 +24,19 @@
     if (!response.ok) throw new Error(data.error || "Request failed.");
     return data;
   }
+  function activateAccountView(viewName) {
+    const allowed = ["overview","profile","wallet","referrals","leaderboard","reseller"];
+    const target = allowed.includes(viewName) ? viewName : "overview";
+    document.querySelectorAll("[data-account-view]").forEach((button) => button.classList.toggle("active", button.dataset.accountView === target));
+    document.querySelectorAll("[data-view]").forEach((view) => view.classList.toggle("hidden", view.dataset.view !== target));
+  }
   function showAccount(account) {
     user = account || null;
     $("auth-card").classList.toggle("hidden", Boolean(user));
     $("wallet-dashboard").classList.toggle("hidden", !user);
     if (user) {
       $("signed-in-as").textContent = user.email || "Signed in";
+      activateAccountView(new URLSearchParams(location.search).get("view") || "overview");
       loadWallet();
       loadOrders();
       loadAccount();
@@ -263,8 +270,7 @@
       } catch(error) { message("auth-message",error.message || "Google sign-in could not start."); }
     });
     document.querySelectorAll("[data-account-view]").forEach(button=>button.addEventListener("click",()=>{
-      document.querySelectorAll("[data-account-view]").forEach(b=>b.classList.toggle("active",b===button));
-      document.querySelectorAll("[data-view]").forEach(view=>view.classList.toggle("hidden",view.dataset.view!==button.dataset.accountView));
+      activateAccountView(button.dataset.accountView);
     }));
     document.querySelectorAll("[data-jump-view]").forEach(button=>button.addEventListener("click",()=>{
       const target=button.dataset.jumpView;
