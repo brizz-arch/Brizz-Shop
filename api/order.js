@@ -9,6 +9,7 @@ function escapeHtml(value) {
     return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[character];
   });
 }
+
 module.exports = async function handler(req, res) {
   if (req.method !== "POST") return send(res, 405, { error: "Method not allowed." });
   let body = req.body;
@@ -16,6 +17,7 @@ module.exports = async function handler(req, res) {
     try { body = JSON.parse(body); } catch (_) { return send(res, 400, { error: "Invalid order data." }); }
   }
   if (!body || typeof body !== "object") return send(res, 400, { error: "Invalid order data." });
+
   const name = String(body.name || "").trim().slice(0, 60);
   const contact = String(body.contact || "").trim().slice(0, 80);
   const payment = String(body.payment || "").trim().slice(0, 40);
@@ -26,6 +28,7 @@ module.exports = async function handler(req, res) {
   if (!Array.isArray(body.items) || !body.items.length || body.items.length > 12) {
     return send(res, 400, { error: "Your cart is empty or contains too many items." });
   }
+
   const items = [];
   let total = 0;
   for (const requested of body.items) {
@@ -38,15 +41,55 @@ module.exports = async function handler(req, res) {
     total += variant.price * quantity;
     items.push({ product: product.name, plan: variant.label, price: variant.price, quantity: quantity });
   }
+
+  const orderId = "BRZ-" + Date.now().toString(36).toUpperCase() + "-" + crypto.randomBytes(2).toString("hex").toUpperCase();
+  let orderSaved = false;
+  const supabaseUrl = (process.env.SUPABASE_URL || "").replace(/\/$/, "");
+  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY || "";
+
+  // Save first when Supabase is configured. Never expose the service key to the browser.
+  if (supabaseUrl && serviceKey) {
+    try {
+      const saved = await fetch(supabaseUrl + "/rest/v1/store_orders", {
+        method: "POST",
+        headers: {
+          apikey: serviceKey,
+          Authorization: "Bearer " + serviceKey,
+          "Content-Type": "application/json",
+          Prefer: "return=minimal"
+        },
+        body: JSON.stringify({
+          order_id: orderId,
+          customer_name: name,
+          customer_contact: contact,
+          payment_preference: payment,
+          note: note || null,
+          items: items,
+          total_npr: total,
+          status: "pending"
+        })
+      });
+      if (!saved.ok) {
+        const detail = await saved.text();
+        console.error("BRIZZ order database insert failed:", detail.slice(0, 500));
+        return send(res, 503, { error: "Your order could not be saved. Please try again or contact BRIZZ STORE support." });
+      }
+      orderSaved = true;
+    } catch (error) {
+      console.error("BRIZZ order database unavailable:", error && error.message);
+      return send(res, 503, { error: "The order service is temporarily unavailable. Please try again shortly." });
+    }
+  }
+
   const token = process.env.BOT_TOKEN;
   const adminChatId = process.env.ADMIN_CHAT_ID;
   if (!token || !adminChatId) {
     if (orderSaved) return send(res, 200, { ok: true, orderId: orderId, total: total, orderSaved: true, notificationSent: false });
     return send(res, 503, { error: "Order notifications are not configured yet. Please contact BRIZZ STORE on Telegram." });
   }
-  const orderId = "BRZ-" + Date.now().toString(36).toUpperCase() + "-" + crypto.randomBytes(2).toString("hex").toUpperCase();
+
   const lines = items.map((item) => "• " + escapeHtml(item.product) + " — " + escapeHtml(item.plan) + " × " + item.quantity + " = NPR " + (item.price * item.quantity).toLocaleString("en-IN"));
-  const text = [
+  const message = [
     "<b>NEW BRIZZ STORE ORDER</b>",
     "<b>Reference:</b> " + escapeHtml(orderId),
     "<b>Customer:</b> " + escapeHtml(name),
@@ -61,18 +104,21 @@ module.exports = async function handler(req, res) {
     "",
     "<i>Payment is not collected by the website. Confirm details with the customer.</i>"
   ].filter(Boolean).join("\n");
+
   try {
     const telegramResponse = await fetch("https://api.telegram.org/bot" + token + "/sendMessage", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ chat_id: adminChatId, text: text, parse_mode: "HTML", disable_web_page_preview: true })
+      body: JSON.stringify({ chat_id: adminChatId, text: message, parse_mode: "HTML", disable_web_page_preview: true })
     });
     const telegramResult = await telegramResponse.json();
     if (!telegramResponse.ok || !telegramResult.ok) {
+      if (orderSaved) return send(res, 200, { ok: true, orderId: orderId, total: total, orderSaved: true, notificationSent: false });
       return send(res, 502, { error: "The store could not notify its order manager. Please contact support directly." });
     }
-    return send(res, 200, { ok: true, orderId: orderId, total: total });
+    return send(res, 200, { ok: true, orderId: orderId, total: total, orderSaved: orderSaved, notificationSent: true });
   } catch (_) {
+    if (orderSaved) return send(res, 200, { ok: true, orderId: orderId, total: total, orderSaved: true, notificationSent: false });
     return send(res, 502, { error: "The order service is temporarily unavailable. Please contact support directly." });
   }
 };
