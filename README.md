@@ -10,6 +10,7 @@ Premium, mobile-first digital access storefront and Telegram order bot.
 - Checkout form that recalculates prices on the server.
 - Telegram notification to the store owner when an order is submitted.
 - Telegram bot commands: /start, /catalog, /support, /help and /id.
+- GitHub Actions checks JavaScript syntax and validates the catalogue on pushes and pull requests.
 - No payment credentials or bot tokens are stored in the repository.
 
 ## Catalogue
@@ -19,7 +20,7 @@ The current catalogue uses the saved Prince Store product list as requested:
 - ZRAX Non-Root
 - BR MODS PC
 
-Review catalog.json before launch to confirm every price and plan is still current.
+The saved ZRAX prices were approximate (about NPR 124, NPR 233 and NPR 388), so the storefront rounds them to NPR 125, NPR 235 and NPR 390 to match the shop's preferred 0/5 price endings. Confirm those three prices before accepting orders. Review catalog.json for all current plans and prices.
 
 ## Deploy the website
 
@@ -36,7 +37,7 @@ Review catalog.json before launch to confirm every price and plan is still curre
 3. Open your new bot, press Start, then send /id. Put the returned private chat ID into ADMIN_CHAT_ID in Vercel.
 4. Set STORE_URL to the deployed website URL.
 5. Create a long random SETUP_SECRET and add it to Vercel.
-6. Optionally set TELEGRAM_WEBHOOK_SECRET to another random value.
+6. Set TELEGRAM_WEBHOOK_SECRET to another random value.
 7. Redeploy, then visit this URL once in a browser, replacing the values with your own:
    https://YOUR-DOMAIN/api/set-webhook?secret=YOUR-SETUP-SECRET
 8. The response should contain "ok": true. Test /start and /catalog in Telegram.
@@ -47,7 +48,7 @@ Review catalog.json before launch to confirm every price and plan is still curre
 - ADMIN_CHAT_ID
 - STORE_URL
 - SETUP_SECRET
-- TELEGRAM_WEBHOOK_SECRET (recommended)
+- TELEGRAM_WEBHOOK_SECRET
 
 ## How orders work
 
