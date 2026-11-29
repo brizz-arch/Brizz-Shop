@@ -67,27 +67,52 @@ Use any static local server for the storefront. To test the serverless API local
 - Rotate credentials immediately if a bot token or setup secret is exposed.
 - Payment processing is intentionally not implemented; confirm payments manually with the customer.
 
-## Wallet foundation (in progress)
+## Customer wallet
 
-Wallet rules:
-- Minimum top-up: NPR 50.
-- Maximum top-up: NPR 50,000.
-- Preset suggestions: NPR 500, 1,000, 1,500 and 2,000; custom amounts are allowed within the limits.
-- Payment is manual. A top-up remains pending until an admin verifies the payment proof and approves it.
-- No withdrawals.
+The customer wallet pages are available at `/wallet` and the restricted review page at `/admin`.
 
-The first secure wallet backend endpoints and database schema are now in the repository:
-- `supabase/schema.sql`: wallets and transaction tables, row-level security, and an atomic approval function.
-- `api/wallet/balance.js`: authenticated wallet balance and recent transaction history.
-- `api/wallet/topup.js`: creates a pending top-up request and sends an optional Telegram alert.
-- `api/admin/wallet-pending.js`: lists pending top-ups for an authenticated admin.
-- `api/admin/wallet-approve.js`: admin approval or rejection endpoint.
+- Email/password sign-up and sign-in through Supabase Auth.
+- Wallet balance and transaction history.
+- Top-up requests from NPR 50 to NPR 50,000, including preset buttons for NPR 500, 1,000, 1,500 and 2,000.
+- Customer uploads a JPG, PNG or WEBP receipt (up to 5 MB) to private Supabase Storage.
+- Deposits stay pending until the configured admin verifies the payment and approves them.
+- Admin approval credits the wallet through a database function designed to prevent double approval.
+- No withdrawals are offered.
+- Store owner receives a Telegram alert when configured.
 
-### Required setup before wallet use
+### Required setup before using the wallet
 
 1. Create a Supabase project.
-2. Run `supabase/schema.sql` in its SQL Editor.
-3. Add `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, and `ADMIN_EMAILS` to Vercel. Never expose the service-role key in browser code or commit it.
-4. Enable Supabase Auth and create the store admin account. Add its email to `ADMIN_EMAILS`.
+2. In Supabase SQL Editor, run the full `supabase/schema.sql` file. It creates the wallet tables, row-level security, private `wallet-proofs` storage bucket and upload/read policies.
+3. In Supabase Authentication, enable Email and Password sign-in. Create your owner account. Configure email confirmation to suit your launch process.
+4. Add these server-side environment variables in Vercel:
+   - `SUPABASE_URL`
+   - `SUPABASE_ANON_KEY`
+   - `SUPABASE_SERVICE_ROLE_KEY` (private; never expose in browser code)
+   - `ADMIN_EMAILS` (the exact email address used by the store admin account)
+5. Add the payment details you want customers to see:
+   - `ESEWA_ID`, `ESEWA_NAME`
+   - `KHALTI_ID`, `KHALTI_NAME`
+   - `BANK_NAME`, `BANK_ACCOUNT_NAME`, `BANK_ACCOUNT_NUMBER`
+   - `PAYMENT_QR_IMAGE_URL` (a public HTTPS image URL, optional)
+   - `PAYMENT_INSTRUCTIONS` (optional extra guidance)
+6. Keep `BOT_TOKEN` and `ADMIN_CHAT_ID` configured to receive top-up alerts. Redeploy Vercel after adding or changing environment variables.
+7. Sign in at `/admin` with the owner account. Review the receipt and check the payment has actually arrived before approving.
 
-This is backend groundwork, not a live customer wallet yet. The storefront sign-in/top-up screens, secure proof-file upload, admin dashboard UI, QR payment details, and end-to-end tests still need to be completed before launch. The supplier API key-delivery integration is a separate next stage and requires the supplier's API documentation.
+### Current limits / not yet launch-ready
+
+- The wallet backend and customer/admin interfaces are committed, but it is **not live until Supabase and Vercel environment variables are configured and the SQL is run**.
+- Product checkout has not yet been connected to wallet debiting. It will only be enabled together with the supplier fulfilment workflow so customers are not charged without a reliable fulfilment path.
+- Automatic key delivery still requires the supplier's real API documentation, endpoint and authentication details. Do not put supplier secrets in the browser or in GitHub.
+- The payment QR and receiving account values are intentionally left blank until the owner supplies the correct payment details.
+
+## Local development
+
+Use Node.js 18 or later. Install the Vercel CLI and run `npm start` after configuring local environment variables. Never commit a real `.env` file.
+
+## Security
+
+- Never commit bot tokens, Supabase service-role keys, supplier API secrets or payment account credentials.
+- Supabase service-role access is restricted to serverless functions.
+- Customers can read their own wallet and upload/read only their own private receipt files.
+- Verify every payment in the receiving account before approving. A screenshot alone is not proof that funds arrived.
