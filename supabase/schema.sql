@@ -392,3 +392,10 @@ end;
 $$;
 revoke all on function public.review_brizz_reseller(uuid,boolean) from public,anon,authenticated;
 grant execute on function public.review_brizz_reseller(uuid,boolean) to service_role;
+
+
+-- Manual fulfilment: admins paste the key/details after sourcing it themselves.
+-- Customers can read the delivery only through the authenticated order-history API.
+alter table public.store_orders
+  add column if not exists delivered_content text,
+  add column if not exists delivered_at timestamptz;
