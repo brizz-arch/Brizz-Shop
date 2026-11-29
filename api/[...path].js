@@ -17,7 +17,8 @@ const routes = {
 };
 
 module.exports = async function handler(req, res) {
-  const pathname = new URL(req.url, "http://localhost").pathname.replace(/\\/$/, "");
+  const rawPath = new URL(req.url, "http://localhost").pathname;
+  const pathname = rawPath.endsWith("/") ? rawPath.slice(0, -1) : rawPath;
   const route = routes[pathname];
   if (!route) {
     res.status(404).setHeader("Content-Type", "application/json; charset=utf-8");
