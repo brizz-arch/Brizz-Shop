@@ -108,3 +108,29 @@ using (
 -- endpoints and the service role; never expose that service key to the browser.
 grant select on public.wallets, public.wallet_transactions to authenticated;
 revoke insert, update, delete on public.wallets, public.wallet_transactions from anon, authenticated;
+
+
+-- Persistent BRIZZ STORE checkout orders. Only server-side service-role
+-- requests may create or manage orders; no customer-facing table policies.
+create table if not exists public.store_orders (
+  id uuid primary key default gen_random_uuid(),
+  order_id text not null unique,
+  customer_name text not null,
+  customer_contact text not null,
+  payment_preference text not null,
+  note text,
+  items jsonb not null check (jsonb_typeof(items) = 'array'),
+  total_npr bigint not null check (total_npr > 0),
+  status text not null default 'pending'
+    check (status in ('pending','payment_confirmed','processing','delivered','cancelled','refunded')),
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create index if not exists store_orders_created_idx
+  on public.store_orders(created_at desc);
+create index if not exists store_orders_status_created_idx
+  on public.store_orders(status, created_at desc);
+
+alter table public.store_orders enable row level security;
+revoke all on public.store_orders from anon, authenticated;
