@@ -70,10 +70,7 @@
         '<option value="' + variant.id + '">' + variant.label + ' — ' + money(shownPrice(variant)) + '</option>'
       ).join("") : "";
       const platformCode = product.platform === "Android" ? "A" : product.platform === "Windows PC" ? "PC" : "iOS";
-      const artClass = product.platform === "Android" ? "product-art-android" : product.platform === "Windows PC" ? "product-art-pc" : "product-art-ios";
-      const artwork = product.image
-        ? '<img class="product-art-image" src="' + product.image + '" alt="' + product.name + ' original product artwork" loading="lazy">'
-        : '<div class="product-art-fallback">' + product.name + '</div>';
+      const artwork = product.image ? '<img class="product-art-image" src="' + product.image + '" alt="' + product.name + ' artwork" loading="lazy">' : '';
       const isMaintenance = product.status === "maintenance";
       const quoteOnly = !hasPricing && !isMaintenance;
       const quoteLink = 'https://t.me/BrizzXYeager?text=' + encodeURIComponent('Hi BRIZZ STORE, please share current availability and NPR price for ' + product.name + '.');
@@ -84,13 +81,13 @@
           : '<label class="variant-label" for="variant-' + product.id + '">Choose duration</label>' +
             '<select class="variant-select" id="variant-' + product.id + '" aria-label="Choose ' + product.name + ' duration">' + options + '</select>' +
             '<div class="product-purchase"><div class="product-price" id="price-' + product.id + '">' + money(first.price) + '<small>Selected plan</small></div>' +
-            '<button class="add-button" type="button" data-add="' + product.id + '">Add to cart +</button></div>';
-      return '<article class="product-card ' + (isMaintenance ? 'is-maintenance' : '') + (quoteOnly ? ' is-quote' : '') + '" data-product="' + product.id + '">' +
-        '<div class="product-card-head"><span class="product-icon">' + platformCode + '</span><span class="product-badge">' + (isMaintenance ? 'Maintenance' : product.badge) + '</span></div>' +
-        '<div class="product-art ' + artClass + '">' + artwork + '</div>' +
+            '<button class="add-button" type="button" data-add="' + product.id + '">Add to cart</button></div>';
+      return '<article class="product-card reference-product-card ' + (isMaintenance ? 'is-maintenance' : '') + (quoteOnly ? ' is-quote' : '') + '" data-product="' + product.id + '">' +
+        '<div class="product-art ' + (product.platform === "Windows PC" ? "product-art-pc" : product.platform === "iOS" ? "product-art-ios" : "product-art-android") + '">' + artwork + '</div>' +
+        '<div class="product-info"><div class="product-card-head"><span class="product-badge">' + (isMaintenance ? 'Maintenance' : product.platform) + '</span><span class="product-category">' + product.category + '</span></div>' +
         '<h3>' + product.name + '</h3><p>' + product.description + '</p>' +
-        '<div class="product-meta"><span>PLATFORM</span><strong>' + product.platform + '</strong></div>' +
-        purchase + '</article>';
+        '<div class="product-rating"><span>★★★★★</span><small>BRIZZ STORE</small></div>' +
+        purchase + '</div></article>';
     }).join("");
     products.filter((product) => Array.isArray(product.variants) && product.variants.length && product.status !== "maintenance").forEach((product) => {
       const select = byId("variant-" + product.id);
