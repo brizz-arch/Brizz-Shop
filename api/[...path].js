@@ -1,0 +1,27 @@
+const routes = {
+  "/api/order": require("../lib/api/order"),
+  "/api/set-webhook": require("../lib/api/set-webhook"),
+  "/api/telegram": require("../lib/api/telegram"),
+  "/api/admin/orders": require("../lib/api/admin/orders"),
+  "/api/admin/resellers": require("../lib/api/admin/resellers"),
+  "/api/admin/wallet-approve": require("../lib/api/admin/wallet-approve"),
+  "/api/admin/wallet-pending": require("../lib/api/admin/wallet-pending"),
+  "/api/wallet/account": require("../lib/api/wallet/account"),
+  "/api/wallet/balance": require("../lib/api/wallet/balance"),
+  "/api/wallet/checkout": require("../lib/api/wallet/checkout"),
+  "/api/wallet/config": require("../lib/api/wallet/config"),
+  "/api/wallet/orders": require("../lib/api/wallet/orders"),
+  "/api/wallet/referral": require("../lib/api/wallet/referral"),
+  "/api/wallet/reseller": require("../lib/api/wallet/reseller"),
+  "/api/wallet/topup": require("../lib/api/wallet/topup")
+};
+
+module.exports = async function handler(req, res) {
+  const pathname = new URL(req.url, "http://localhost").pathname.replace(/\\/$/, "");
+  const route = routes[pathname];
+  if (!route) {
+    res.status(404).setHeader("Content-Type", "application/json; charset=utf-8");
+    return res.send(JSON.stringify({ error: "API route not found." }));
+  }
+  return route(req, res);
+};
