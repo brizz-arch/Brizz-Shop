@@ -34,7 +34,7 @@
   }
   function getVariant(productId, variantId) {
     const product = catalog.products.find((entry) => entry.id === productId);
-    return product && product.variants.find((entry) => entry.id === variantId);
+    return product && Array.isArray(product.variants) ? product.variants.find((entry) => entry.id === variantId) : null;
   }
   function cartTotal() {
     return cart.reduce((sum, item) => {
@@ -64,31 +64,40 @@
       return;
     }
     grid.innerHTML = products.map((product) => {
-      const first = product.variants[0];
-      const options = product.variants.map((variant) =>
+      const hasPricing = Array.isArray(product.variants) && product.variants.length > 0;
+      const first = hasPricing ? product.variants[0] : null;
+      const options = hasPricing ? product.variants.map((variant) =>
         '<option value="' + variant.id + '">' + variant.label + ' — ' + money(shownPrice(variant)) + '</option>'
-      ).join("");
+      ).join("") : "";
       const platformCode = product.platform === "Android" ? "A" : product.platform === "Windows PC" ? "PC" : "iOS";
       const artClass = product.platform === "Android" ? "product-art-android" : product.platform === "Windows PC" ? "product-art-pc" : "product-art-ios";
-      const artwork = product.image ? '<img class="product-art-image" src="' + product.image + '" alt="' + product.name + ' custom artwork" loading="lazy">' : '';
+      const artwork = product.image
+        ? '<img class="product-art-image" src="' + product.image + '" alt="' + product.name + ' original product artwork" loading="lazy">'
+        : '<div class="product-art-fallback">' + product.name + '</div>';
       const isMaintenance = product.status === "maintenance";
-      return '<article class="product-card ' + (isMaintenance ? 'is-maintenance' : '') + '" data-product="' + product.id + '">' +
+      const quoteOnly = !hasPricing && !isMaintenance;
+      const quoteLink = 'https://t.me/BrizzXYeager?text=' + encodeURIComponent('Hi BRIZZ STORE, please share current availability and NPR price for ' + product.name + '.');
+      const purchase = isMaintenance
+        ? '<div class="maintenance-panel"><strong>UNDER MAINTENANCE</strong><span>Purchases are paused while this product is checked.</span></div><button class="add-button" type="button" disabled>Temporarily unavailable</button>'
+        : quoteOnly
+          ? '<div class="quote-price"><span>PRICE</span><strong>Confirm in NPR</strong></div><a class="add-button quote-button" href="' + quoteLink + '" target="_blank" rel="noreferrer">Ask for price ↗</a>'
+          : '<label class="variant-label" for="variant-' + product.id + '">Choose duration</label>' +
+            '<select class="variant-select" id="variant-' + product.id + '" aria-label="Choose ' + product.name + ' duration">' + options + '</select>' +
+            '<div class="product-purchase"><div class="product-price" id="price-' + product.id + '">' + money(first.price) + '<small>Selected plan</small></div>' +
+            '<button class="add-button" type="button" data-add="' + product.id + '">Add to cart +</button></div>';
+      return '<article class="product-card ' + (isMaintenance ? 'is-maintenance' : '') + (quoteOnly ? ' is-quote' : '') + '" data-product="' + product.id + '">' +
         '<div class="product-card-head"><span class="product-icon">' + platformCode + '</span><span class="product-badge">' + (isMaintenance ? 'Maintenance' : product.badge) + '</span></div>' +
-        '<div class="product-art ' + artClass + '">' + artwork + '<span class="product-art-label">BRIZZ / DIGITAL ACCESS</span><strong>' + product.name + '</strong><small>' + product.category + ' · NEPAL 🇳🇵</small></div>' +
-        (isMaintenance ? '<div class="maintenance-panel"><strong>UNDER MAINTENANCE</strong><span>We are checking this product. Orders are temporarily paused.</span></div>' : '') +
+        '<div class="product-art ' + artClass + '">' + artwork + '</div>' +
         '<h3>' + product.name + '</h3><p>' + product.description + '</p>' +
         '<div class="product-meta"><span>PLATFORM</span><strong>' + product.platform + '</strong></div>' +
-        (isMaintenance ? '<button class="add-button" type="button" disabled>Temporarily unavailable</button>' :
-        '<label class="variant-label" for="variant-' + product.id + '">Choose duration</label>' +
-        '<select class="variant-select" id="variant-' + product.id + '" aria-label="Choose ' + product.name + ' duration">' + options + '</select>' +
-        '<div class="product-purchase"><div class="product-price" id="price-' + product.id + '">' + money(first.price) + '<small>Selected plan</small></div>' +
-        '<button class="add-button" type="button" data-add="' + product.id + '">Add to cart +</button></div>') + '</article>';
+        purchase + '</article>';
     }).join("");
-    products.forEach((product) => {
+    products.filter((product) => Array.isArray(product.variants) && product.variants.length && product.status !== "maintenance").forEach((product) => {
       const select = byId("variant-" + product.id);
+      if (!select) return;
       select.addEventListener("change", () => {
         const variant = product.variants.find((entry) => entry.id === select.value);
-        byId("price-" + product.id).innerHTML = money(shownPrice(variant)) + (resellerDiscountPercent ? "<small>Reseller price · "+resellerDiscountPercent+"% off</small>" : "<small>Selected plan</small>");
+        byId("price-" + product.id).innerHTML = money(shownPrice(variant)) + (resellerDiscountPercent ? "<small>Reseller price · " + resellerDiscountPercent + "% off</small>" : "<small>Selected plan</small>");
       });
     });
     grid.querySelectorAll("[data-add]").forEach((button) => {
