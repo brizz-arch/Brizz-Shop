@@ -144,7 +144,7 @@
       const result = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(result.error || "Order could not be sent. Please contact support.");
       message.className = "form-message success";
-      message.textContent = "Order request sent. Reference: " + result.orderId + ". The BRIZZ STORE team will contact you.";
+      message.textContent = "Order request saved. Reference: " + result.orderId + (result.notificationSent === false ? ". Your request is recorded; support notification is delayed. Contact us on Telegram if needed." : ". The BRIZZ STORE team will contact you.");
       cart = [];
       saveCart();
       renderCart();
