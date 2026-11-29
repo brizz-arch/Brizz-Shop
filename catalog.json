@@ -1,7 +1,11 @@
 {
   "currency": "NPR",
   "supportTelegram": "https://t.me/BrizzXYeager",
-  "platforms": ["Android", "Windows PC", "iOS"],
+  "platforms": [
+    "Android",
+    "Windows PC",
+    "iOS"
+  ],
   "products": [
     {
       "id": "bala-mods",
@@ -11,16 +15,53 @@
       "description": "Choose an access duration that fits your needs.",
       "badge": "Popular",
       "variants": [
-        {"id":"bala-1h","label":"1 Hour","price":70},
-        {"id":"bala-3h","label":"3 Hours","price":130},
-        {"id":"bala-6h","label":"6 Hours","price":250},
-        {"id":"bala-12h","label":"12 Hours","price":420},
-        {"id":"bala-1d","label":"1 Day","price":690},
-        {"id":"bala-2d","label":"2 Days","price":1250},
-        {"id":"bala-3d","label":"3 Days","price":1700},
-        {"id":"bala-5d","label":"5 Days","price":1900},
-        {"id":"bala-7d","label":"7 Days","price":3900}
-      ]
+        {
+          "id": "bala-1h",
+          "label": "1 Hour",
+          "price": 70
+        },
+        {
+          "id": "bala-3h",
+          "label": "3 Hours",
+          "price": 130
+        },
+        {
+          "id": "bala-6h",
+          "label": "6 Hours",
+          "price": 250
+        },
+        {
+          "id": "bala-12h",
+          "label": "12 Hours",
+          "price": 420
+        },
+        {
+          "id": "bala-1d",
+          "label": "1 Day",
+          "price": 690
+        },
+        {
+          "id": "bala-2d",
+          "label": "2 Days",
+          "price": 1250
+        },
+        {
+          "id": "bala-3d",
+          "label": "3 Days",
+          "price": 1700
+        },
+        {
+          "id": "bala-5d",
+          "label": "5 Days",
+          "price": 1900
+        },
+        {
+          "id": "bala-7d",
+          "label": "7 Days",
+          "price": 3900
+        }
+      ],
+      "image": "/assets/products/bala-mods.svg"
     },
     {
       "id": "zrax-nonroot",
@@ -30,10 +71,23 @@
       "description": "Non-root access with flexible durations.",
       "badge": "Non-root",
       "variants": [
-        {"id":"zrax-1d","label":"1 Day","price":125},
-        {"id":"zrax-3d","label":"3 Days","price":235},
-        {"id":"zrax-7d","label":"7 Days","price":390}
-      ]
+        {
+          "id": "zrax-1d",
+          "label": "1 Day",
+          "price": 125
+        },
+        {
+          "id": "zrax-3d",
+          "label": "3 Days",
+          "price": 235
+        },
+        {
+          "id": "zrax-7d",
+          "label": "7 Days",
+          "price": 390
+        }
+      ],
+      "image": "/assets/products/zrax-nonroot.svg"
     },
     {
       "id": "br-mods-pc",
@@ -43,9 +97,58 @@
       "description": "PC access plans with clear duration pricing.",
       "badge": "PC",
       "variants": [
-        {"id":"brpc-1d","label":"1 Day","price":450},
-        {"id":"brpc-10d","label":"10 Days","price":1440},
-        {"id":"brpc-30d","label":"30 Days","price":2520}
+        {
+          "id": "brpc-1d",
+          "label": "1 Day",
+          "price": 450
+        },
+        {
+          "id": "brpc-10d",
+          "label": "10 Days",
+          "price": 1440
+        },
+        {
+          "id": "brpc-30d",
+          "label": "30 Days",
+          "price": 2520
+        }
+      ],
+      "image": "/assets/products/br-mods-pc.svg"
+    },
+    {
+      "id": "drip-wire",
+      "name": "DRIP WIRE",
+      "category": "FF Proxy",
+      "platform": "Android",
+      "description": "Safe Version access plans. Choose a duration that fits your needs.",
+      "badge": "Safe Version",
+      "image": "/assets/products/drip-wire.svg",
+      "variants": [
+        {
+          "id": "drip-6h",
+          "label": "6 Hours",
+          "price": 70
+        },
+        {
+          "id": "drip-12h",
+          "label": "12 Hours",
+          "price": 105
+        },
+        {
+          "id": "drip-1d",
+          "label": "1 Day",
+          "price": 165
+        },
+        {
+          "id": "drip-7d",
+          "label": "7 Days",
+          "price": 605
+        },
+        {
+          "id": "drip-30d",
+          "label": "30 Days",
+          "price": 1370
+        }
       ]
     }
   ]
