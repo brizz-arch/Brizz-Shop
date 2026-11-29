@@ -16,12 +16,8 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Check JavaScript syntax
+      - name: Check all JavaScript syntax
         run: |
-          node --check app.js
-          node --check api/order.js
-          node --check api/telegram.js
-          node --check api/set-webhook.js
-          node --check scripts/validate-catalog.js
+          find . -path './.git' -prune -o -name '*.js' -print0 | xargs -0 -n1 node --check
       - name: Validate product catalogue
         run: node scripts/validate-catalog.js
