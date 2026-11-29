@@ -301,7 +301,9 @@ begin
   end loop;
   return candidate;
 end;
-$$;
+$;
+revoke all on function public.make_brizz_referral_code() from public,anon,authenticated;
+grant execute on function public.make_brizz_referral_code() to service_role;
 
 create or replace function public.create_customer_profile()
 returns trigger language plpgsql security definer set search_path=public as $$
