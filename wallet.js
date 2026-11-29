@@ -92,7 +92,7 @@
     try {
       const data = await api("/api/wallet/orders");
       if (!data.orders || !data.orders.length) {
-        container.innerHTML = "<p class='muted'>No wallet purchases yet. Your completed wallet checkouts will appear here.</p>";
+        container.innerHTML = "<p class='muted'>No orders yet. Your purchases will appear here.</p>";
         return;
       }
       container.innerHTML = data.orders.map((order) => {
