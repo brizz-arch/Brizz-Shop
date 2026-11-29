@@ -66,3 +66,28 @@ Use any static local server for the storefront. To test the serverless API local
 - Do not use a public group as ADMIN_CHAT_ID.
 - Rotate credentials immediately if a bot token or setup secret is exposed.
 - Payment processing is intentionally not implemented; confirm payments manually with the customer.
+
+## Wallet foundation (in progress)
+
+Wallet rules:
+- Minimum top-up: NPR 50.
+- Maximum top-up: NPR 50,000.
+- Preset suggestions: NPR 500, 1,000, 1,500 and 2,000; custom amounts are allowed within the limits.
+- Payment is manual. A top-up remains pending until an admin verifies the payment proof and approves it.
+- No withdrawals.
+
+The first secure wallet backend endpoints and database schema are now in the repository:
+- `supabase/schema.sql`: wallets and transaction tables, row-level security, and an atomic approval function.
+- `api/wallet/balance.js`: authenticated wallet balance and recent transaction history.
+- `api/wallet/topup.js`: creates a pending top-up request and sends an optional Telegram alert.
+- `api/admin/wallet-pending.js`: lists pending top-ups for an authenticated admin.
+- `api/admin/wallet-approve.js`: admin approval or rejection endpoint.
+
+### Required setup before wallet use
+
+1. Create a Supabase project.
+2. Run `supabase/schema.sql` in its SQL Editor.
+3. Add `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, and `ADMIN_EMAILS` to Vercel. Never expose the service-role key in browser code or commit it.
+4. Enable Supabase Auth and create the store admin account. Add its email to `ADMIN_EMAILS`.
+
+This is backend groundwork, not a live customer wallet yet. The storefront sign-in/top-up screens, secure proof-file upload, admin dashboard UI, QR payment details, and end-to-end tests still need to be completed before launch. The supplier API key-delivery integration is a separate next stage and requires the supplier's API documentation.
