@@ -1,5 +1,11 @@
 (function () {
   "use strict";
+  if (location.pathname.replace(/\\/+$/, "") === "/wallet") {
+    const params = new URLSearchParams(location.search);
+    if (!params.has("view")) params.set("view", "wallet");
+    location.replace("/dashboard?" + params.toString());
+    return;
+  }
   const $ = (id) => document.getElementById(id);
   const money = (n) => "NPR " + Number(n || 0).toLocaleString("en-IN");
   let supabase = null;
@@ -25,18 +31,39 @@
     return data;
   }
   function activateAccountView(viewName) {
-    const allowed = ["overview","profile","wallet","referrals","leaderboard","reseller"];
+    const allowed = ["overview","profile","wallet","orders","referrals","leaderboard","reseller"];
     const target = allowed.includes(viewName) ? viewName : "overview";
     document.querySelectorAll("[data-account-view]").forEach((button) => button.classList.toggle("active", button.dataset.accountView === target));
     document.querySelectorAll("[data-view]").forEach((view) => view.classList.toggle("hidden", view.dataset.view !== target));
   }
   function showAccount(account) {
-    user = account || null;
+    const nextUser = account || null;
+    const sameUser = Boolean(user && nextUser && user.id === nextUser.id);
+    user = nextUser;
     $("auth-card").classList.toggle("hidden", Boolean(user));
     $("wallet-dashboard").classList.toggle("hidden", !user);
-    if (user) {
-      $("signed-in-as").textContent = user.email || "Signed in";
-      activateAccountView(new URLSearchParams(location.search).get("view") || "overview");
+    const intro = document.querySelector(".wallet-intro");
+    if (intro) intro.classList.toggle("hidden", Boolean(user));
+    if (!user) return;
+    const metadata = user.user_metadata || {};
+    const displayName = metadata.full_name || metadata.name || user.email?.split("@")[0] || "BRIZZ MEMBER";
+    if ($("signed-in-as")) $("signed-in-as").textContent = user.email || "Signed in";
+    if ($("dashboard-user-name")) $("dashboard-user-name").textContent = displayName;
+    const avatar = metadata.avatar_url || metadata.picture || metadata.photo_url || "";
+    const image = $("dashboard-avatar-image");
+    const initial = $("dashboard-avatar-initial");
+    if (image && initial) {
+      if (/^https:\\/\\//i.test(avatar)) {
+        image.onload = () => { image.hidden = false; initial.hidden = true; };
+        image.onerror = () => { image.hidden = true; initial.hidden = false; };
+        image.src = avatar;
+      } else {
+        image.hidden = true;
+        initial.hidden = false;
+      }
+    }
+    activateAccountView(new URLSearchParams(location.search).get("view") || "overview");
+    if (!sameUser) {
       loadWallet();
       loadOrders();
       loadAccount();
@@ -181,13 +208,19 @@
     message("auth-message", "");
     try {
       if (isSignup) {
-        const result = await supabase.auth.signUp({ email, password, options: { data: { full_name: email.split("@")[0] } } });
+        const result = await supabase.auth.signUp({
+          email, password,
+          options: {
+            data: { full_name: email.split("@")[0], name: email.split("@")[0] },
+            emailRedirectTo: location.origin + "/"
+          }
+        });
         if (result.error) throw result.error;
         if (result.data.session) {
           message("auth-message", "Account created successfully.", true);
           showAccount(result.data.user);
         } else {
-          message("auth-message", "Account created. Check your email to confirm it, then sign in.", true);
+          message("auth-message", "Almost done — check your inbox and confirm your email. Then sign in here; your dashboard will open automatically.", true);
         }
       } else {
         const result = await supabase.auth.signInWithPassword({ email, password });
@@ -250,9 +283,13 @@
       supabase = window.supabase.createClient(config.supabaseUrl, config.supabaseAnonKey);
       $("auth-submit").disabled = false;
       $("google-signin").disabled = false;
+      supabase.auth.onAuthStateChange((_event, newSession) => {
+        const nextUser = newSession && newSession.user;
+        Promise.resolve().then(() => showAccount(nextUser));
+      });
       const session = await supabase.auth.getSession();
-      if (session.data.session) showAccount(session.data.session.user);
-      supabase.auth.onAuthStateChange((_event, newSession) => showAccount(newSession && newSession.user));
+      if (session.error) throw session.error;
+      showAccount(session.data.session && session.data.session.user);
     } catch (error) {
       $("auth-submit").disabled = true;
       $("google-signin").disabled = true;
@@ -265,7 +302,7 @@
         return;
       }
       try {
-        const result = await supabase.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+"/wallet"}});
+        const result = await supabase.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+"/"}});
         if(result.error) throw result.error;
       } catch(error) { message("auth-message",error.message || "Google sign-in could not start."); }
     });
@@ -325,6 +362,8 @@
     }));
     $("submit-topup").addEventListener("click", submitTopup);
     $("refresh-wallet").addEventListener("click", () => { loadWallet(); loadOrders(); });
+    const refreshOrders = $("refresh-orders");
+    if (refreshOrders) refreshOrders.addEventListener("click", loadOrders);
   }
   document.addEventListener("DOMContentLoaded", init);
 })();
