@@ -29,3 +29,13 @@
 .add-button:hover{box-shadow:0 7px 22px #e13d4c35;transform:translateY(-1px)}
 .account-link:focus-visible,.header-signout:focus-visible,.button:focus-visible,.add-button:focus-visible{outline:2px solid #ff6877;outline-offset:3px}
 @media(max-width:620px){.header-actions{gap:8px}.account-link{padding:8px 10px;font-size:10px}.header-signout{padding:8px 9px;font-size:10px}.support-link{display:none}}
+
+.product-art{height:142px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:5px;margin:16px 0 4px;padding:17px;border:1px solid #343b47;border-radius:12px;background:radial-gradient(ellipse at 82% 22%,#59303a 0%,transparent 42%),linear-gradient(125deg,#252b36,#11151c 70%);isolation:isolate}
+.product-art:before,.product-art:after{content:"";position:absolute;z-index:-1;border:1px solid #ffffff18;border-radius:50%;width:190px;height:190px;right:-45px;top:-92px;transform:rotate(-25deg)}
+.product-art:after{width:130px;height:130px;right:-10px;top:-58px;border-color:#e13d4c55}
+.product-art-label{font-size:8px;letter-spacing:2px;color:#c3c8d1}
+.product-art strong{font:700 21px "Space Grotesk";letter-spacing:-.7px;max-width:78%;line-height:1.05}
+.product-art small{font-size:8px;letter-spacing:1px;color:#a4abb6}
+.product-art i{position:absolute;right:16px;top:30px;font:700 76px "Space Grotesk";font-style:normal;letter-spacing:-9px;color:#ffffff12}
+.product-art-pc{background:radial-gradient(ellipse at 82% 22%,#39475a 0%,transparent 44%),linear-gradient(125deg,#252b36,#11151c 70%)}
+@media(max-width:620px){.product-art{height:132px}}
