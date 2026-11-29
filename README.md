@@ -76,6 +76,9 @@ The customer wallet pages are available at `/wallet` and the restricted review p
 - Wallet balance and transaction history.
 - Top-up requests from NPR 50 to NPR 50,000, including preset buttons for NPR 500, 1,000, 1,500 and 2,000.
 - Customer uploads a JPG, PNG or WEBP receipt (up to 5 MB) to private Supabase Storage.
+- Customers can choose Wallet balance at storefront checkout. The authenticated API validates the server-side catalogue, then atomically debits the balance, creates a paid order and records a purchase transaction.
+- Signed-in customers can view their wallet-funded order history.
+- Cancelling a wallet-funded order from the admin dashboard atomically credits a refund and records a refund transaction.
 - Deposits stay pending until the configured admin verifies the payment and approves them.
 - Admin approval credits the wallet through a database function designed to prevent double approval.
 - No withdrawals are offered.
@@ -84,7 +87,7 @@ The customer wallet pages are available at `/wallet` and the restricted review p
 ### Required setup before using the wallet
 
 1. Create a Supabase project.
-2. In Supabase SQL Editor, run the full `supabase/schema.sql` file. It creates the wallet tables, row-level security, private `wallet-proofs` storage bucket and upload/read policies.
+2. In Supabase SQL Editor, run the latest full `supabase/schema.sql` file from this repository. If you ran an earlier version, run the updated file again so the order, wallet-checkout and refund functions are created. It creates the wallet tables, row-level security, private `wallet-proofs` storage bucket and upload/read policies.
 3. In Supabase Authentication, enable Email and Password sign-in. Create your owner account. Configure email confirmation to suit your launch process.
 4. Add these server-side environment variables in Vercel:
    - `SUPABASE_URL`
