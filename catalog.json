@@ -150,6 +150,106 @@
           "price": 1370
         }
       ]
+    },
+    {
+      "id": "br-mod-ff",
+      "name": "BR MOD FF",
+      "platform": "Android",
+      "category": "Android Panel",
+      "description": "BR MOD Free Fire panel. Price confirmation required.",
+      "badge": "BR MOD",
+      "priceStatus": "quote",
+      "image": "/assets/products/br-mod-ff.svg"
+    },
+    {
+      "id": "dripclient-nonroot",
+      "name": "DRIPCLIENT NON-ROOT",
+      "platform": "Android",
+      "category": "Non-Root Panel",
+      "description": "Non-root access listing. Contact support for current pricing.",
+      "badge": "Non-root",
+      "priceStatus": "quote",
+      "image": "/assets/products/dripclient-nonroot.svg"
+    },
+    {
+      "id": "dripclient-root",
+      "name": "DRIPCLIENT ROOT",
+      "platform": "Android",
+      "category": "Root Panel",
+      "description": "Root access listing. Contact support for current pricing.",
+      "badge": "Root",
+      "priceStatus": "quote",
+      "image": "/assets/products/dripclient-root.svg"
+    },
+    {
+      "id": "dripclient-proxy",
+      "name": "DRIPCLIENT PROXY",
+      "platform": "Android",
+      "category": "FF Proxy",
+      "description": "Proxy access listing. Contact support for current pricing.",
+      "badge": "Proxy",
+      "priceStatus": "quote",
+      "image": "/assets/products/dripclient-proxy.svg"
+    },
+    {
+      "id": "hex-blade",
+      "name": "HEX BLADE",
+      "platform": "Android",
+      "category": "Android Panel",
+      "description": "Panel listing. Contact support for current pricing.",
+      "badge": "Panel",
+      "priceStatus": "quote",
+      "image": "/assets/products/hex-blade.svg"
+    },
+    {
+      "id": "hg-cheats",
+      "name": "HG CHEATS",
+      "platform": "Android",
+      "category": "Android Panel",
+      "description": "Panel listing. Contact support for current pricing.",
+      "badge": "Panel",
+      "priceStatus": "quote",
+      "image": "/assets/products/hg-cheats.svg"
+    },
+    {
+      "id": "pato-team",
+      "name": "PATO TEAM",
+      "platform": "Android",
+      "category": "Android Panel",
+      "description": "Panel listing. Contact support for current pricing.",
+      "badge": "Panel",
+      "priceStatus": "quote",
+      "image": "/assets/products/pato-team.svg"
+    },
+    {
+      "id": "prime-hook",
+      "name": "PRIME HOOK",
+      "platform": "Android",
+      "category": "Android Panel",
+      "description": "Panel listing. Contact support for current pricing.",
+      "badge": "Panel",
+      "priceStatus": "quote",
+      "image": "/assets/products/prime-hook.svg"
+    },
+    {
+      "id": "tm-panel-vip",
+      "name": "TM PANEL VIP",
+      "platform": "Android",
+      "category": "Android Panel",
+      "description": "VIP panel listing. Contact support for current pricing.",
+      "badge": "VIP",
+      "priceStatus": "quote",
+      "image": "/assets/products/tm-panel-vip.svg"
+    },
+    {
+      "id": "drip-wire-ios",
+      "name": "DRIP WIRE iOS",
+      "platform": "iOS",
+      "category": "iOS Panel",
+      "description": "iOS edition listing. Contact support to confirm availability and pricing.",
+      "badge": "iOS",
+      "priceStatus": "quote",
+      "image": "/assets/products/drip-wire-ios.svg"
     }
   ]
 }
