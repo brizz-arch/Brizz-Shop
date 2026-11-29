@@ -1,0 +1,180 @@
+(function () {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const money = (n) => "NPR " + Number(n || 0).toLocaleString("en-IN");
+  let supabase = null;
+  let config = null;
+  let user = null;
+  let isSignup = false;
+  const presets = [500, 1000, 1500, 2000];
+
+  function message(id, text, success) {
+    const node = $(id);
+    node.textContent = text || "";
+    node.classList.toggle("success", Boolean(success));
+  }
+  async function api(path, options) {
+    const session = (await supabase.auth.getSession()).data.session;
+    if (!session) throw new Error("Please sign in again.");
+    const response = await fetch(path, {
+      ...options,
+      headers: { "Content-Type": "application/json", Authorization: "Bearer " + session.access_token, ...(options && options.headers || {}) }
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.error || "Request failed.");
+    return data;
+  }
+  function showAccount(account) {
+    user = account || null;
+    $("auth-card").classList.toggle("hidden", Boolean(user));
+    $("wallet-dashboard").classList.toggle("hidden", !user);
+    if (user) {
+      $("signed-in-as").textContent = user.email || "Signed in";
+      loadWallet();
+    }
+  }
+  function paymentInstructions(method) {
+    const box = $("payment-instructions");
+    if (!method) {
+      box.textContent = "Choose a payment method to view the store's payment instructions.";
+      return;
+    }
+    const info = config.payment || {};
+    const keys = method === "eSewa" ? ["esewa_id", "esewa_name"] :
+      method === "Khalti" ? ["khalti_id", "khalti_name"] : ["bank_name", "bank_account_name", "bank_account_number"];
+    const fields = keys.map((key) => info[key] ? "<div><strong>" + key.replace(/_/g, " ") + ":</strong> " + escapeHtml(info[key]) + "</div>" : "").join("");
+    box.innerHTML = (info.qr_image_url ? '<img src="' + escapeAttr(info.qr_image_url) + '" alt="BRIZZ STORE payment QR">' : "") +
+      (fields || (info.instructions ? "<div>" + escapeHtml(info.instructions) + "</div>" : "<span class='muted'>Payment details have not been configured. Contact BRIZZ STORE support before sending money.</span>"));
+  }
+  function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, (c) => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+  }
+  function escapeAttr(value) {
+    return escapeHtml(value).replace(/\s/g, "%20");
+  }
+  async function loadWallet() {
+    try {
+      const data = await api("/api/wallet/balance");
+      $("wallet-balance").textContent = money(data.balance);
+      renderTransactions(data.transactions || []);
+    } catch (error) {
+      $("wallet-balance").textContent = "Unavailable";
+      $("transactions").textContent = error.message;
+    }
+  }
+  function renderTransactions(rows) {
+    const container = $("transactions");
+    if (!rows.length) {
+      container.innerHTML = "<p class='muted'>No wallet activity yet.</p>";
+      return;
+    }
+    container.innerHTML = rows.map((item) => {
+      const kind = item.kind === "topup" ? "Wallet top-up" : item.kind === "purchase" ? "Purchase" : item.kind;
+      return '<div class="transaction"><div><strong>' + escapeHtml(kind) + '</strong><small>' +
+        escapeHtml(item.reference || item.id.slice(0, 8)) + " · " +
+        new Date(item.created_at).toLocaleString() + '</small></div><div class="transaction-side"><b>' +
+        (item.kind === "purchase" ? "−" : "+") + money(item.amount_npr) +
+        '</b><span class="status ' + escapeAttr(item.status) + '">' + escapeHtml(item.status) + "</span></div></div>";
+    }).join("");
+  }
+  async function submitAuth(event) {
+    event.preventDefault();
+    const email = $("auth-email").value.trim();
+    const password = $("auth-password").value;
+    const button = $("auth-submit");
+    button.disabled = true;
+    message("auth-message", "");
+    try {
+      if (isSignup) {
+        const result = await supabase.auth.signUp({ email, password });
+        if (result.error) throw result.error;
+        if (result.data.session) {
+          message("auth-message", "Account created successfully.", true);
+          showAccount(result.data.user);
+        } else {
+          message("auth-message", "Account created. Check your email to confirm it, then sign in.", true);
+        }
+      } else {
+        const result = await supabase.auth.signInWithPassword({ email, password });
+        if (result.error) throw result.error;
+        message("auth-message", "Signed in successfully.", true);
+        showAccount(result.data.user);
+      }
+    } catch (error) {
+      message("auth-message", error.message || "Could not authenticate.");
+    } finally {
+      button.disabled = false;
+    }
+  }
+  async function submitTopup() {
+    if (!user) return;
+    const amount = Number($("topup-amount").value);
+    const method = $("payment-method").value;
+    const file = $("payment-proof").files[0];
+    if (!Number.isSafeInteger(amount) || amount < 50 || amount > 50000) return message("topup-message", "Enter an amount from NPR 50 to NPR 50,000.");
+    if (!method) return message("topup-message", "Choose your payment method.");
+    if (!file || !["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 5 * 1024 * 1024) {
+      return message("topup-message", "Upload a JPG, PNG or WEBP receipt image up to 5 MB.");
+    }
+    const button = $("submit-topup");
+    button.disabled = true;
+    button.textContent = "Uploading receipt...";
+    message("topup-message", "");
+    try {
+      const extension = file.type === "image/png" ? "png" : file.type === "image/webp" ? "webp" : "jpg";
+      const path = user.id + "/" + crypto.randomUUID() + "." + extension;
+      const upload = await supabase.storage.from("wallet-proofs").upload(path, file, { contentType: file.type, upsert: false });
+      if (upload.error) throw upload.error;
+      button.textContent = "Submitting request...";
+      const result = await api("/api/wallet/topup", {
+        method: "POST",
+        body: JSON.stringify({ amount, payment_method: method, proof_path: path })
+      });
+      message("topup-message", "Request " + result.reference + " submitted. Your balance will update after manual verification.", true);
+      $("payment-proof").value = "";
+      $("topup-amount").value = "";
+      document.querySelectorAll("[data-amount]").forEach((b) => b.classList.remove("active"));
+      await loadWallet();
+    } catch (error) {
+      message("topup-message", error.message || "Could not submit the top-up request.");
+    } finally {
+      button.disabled = false;
+      button.innerHTML = "Submit top-up request <span>→</span>";
+    }
+  }
+  async function init() {
+    $("year").textContent = new Date().getFullYear();
+    try {
+      const response = await fetch("/api/wallet/config", { cache: "no-store" });
+      config = await response.json();
+      if (!response.ok || !config.supabaseUrl || !config.supabaseAnonKey) throw new Error("Wallet service is not configured yet. Please contact the store owner.");
+      if (!window.supabase || !window.supabase.createClient) throw new Error("Secure sign-in library could not load.");
+      supabase = window.supabase.createClient(config.supabaseUrl, config.supabaseAnonKey);
+      const session = await supabase.auth.getSession();
+      if (session.data.session) showAccount(session.data.session.user);
+      supabase.auth.onAuthStateChange((_event, newSession) => showAccount(newSession && newSession.user));
+    } catch (error) {
+      $("auth-submit").disabled = true;
+      message("auth-message", error.message);
+    }
+    $("auth-form").addEventListener("submit", submitAuth);
+    $("toggle-auth").addEventListener("click", () => {
+      isSignup = !isSignup;
+      $("auth-title").textContent = isSignup ? "Create your account" : "Welcome back";
+      $("auth-description").textContent = isSignup ? "Use your email to create a BRIZZ STORE account." : "Sign in to manage your wallet.";
+      $("auth-submit").innerHTML = isSignup ? "Create account <span>→</span>" : "Sign in <span>→</span>";
+      $("toggle-auth").textContent = isSignup ? "Already registered? Sign in" : "New here? Create an account";
+      $("auth-password").autocomplete = isSignup ? "new-password" : "current-password";
+      message("auth-message", "");
+    });
+    $("sign-out").addEventListener("click", async () => { await supabase.auth.signOut(); showAccount(null); });
+    $("payment-method").addEventListener("change", (event) => paymentInstructions(event.target.value));
+    document.querySelectorAll("[data-amount]").forEach((button) => button.addEventListener("click", () => {
+      $("topup-amount").value = button.dataset.amount;
+      document.querySelectorAll("[data-amount]").forEach((b) => b.classList.toggle("active", b === button));
+    }));
+    $("submit-topup").addEventListener("click", submitTopup);
+    $("refresh-wallet").addEventListener("click", loadWallet);
+  }
+  document.addEventListener("DOMContentLoaded", init);
+})();
