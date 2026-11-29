@@ -8,6 +8,12 @@
   let toastTimer = null;
   let walletClient = null;
   let resellerDiscountPercent = 0;
+  let accountIsSignup = false;
+  function accountAuthMessage(text, success) {
+    const node = byId("account-auth-message");
+    node.textContent = text || "";
+    node.classList.toggle("success", Boolean(success));
+  }
   function shownPrice(variant) {
     return resellerDiscountPercent ? Math.max(1,Math.round(variant.price*(100-resellerDiscountPercent)/100)) : variant.price;
   }
@@ -51,7 +57,9 @@
     });
     const grid = byId("product-grid");
     if (!products.length) {
-      grid.innerHTML = '<div class="empty-state">No plans match your search. Try another product name.</div>';
+      grid.innerHTML = activeFilter === "iOS"
+        ? '<div class="empty-state ios-empty"><strong>iOS collection is being prepared.</strong><span>We are adding verified iPhone and iPad options. Product names and prices will appear here once confirmed.</span></div>'
+        : '<div class="empty-state">No plans match your search. Try another product name.</div>';
       return;
     }
     grid.innerHTML = products.map((product) => {
@@ -59,9 +67,11 @@
       const options = product.variants.map((variant) =>
         '<option value="' + variant.id + '">' + variant.label + ' — ' + money(shownPrice(variant)) + '</option>'
       ).join("");
+      const platformCode = product.platform === "Android" ? "A" : product.platform === "Windows PC" ? "PC" : "iOS";
+      const artClass = product.platform === "Android" ? "product-art-android" : product.platform === "Windows PC" ? "product-art-pc" : "product-art-ios";
       return '<article class="product-card" data-product="' + product.id + '">' +
-        '<div class="product-card-head"><span class="product-icon">' + (product.platform === "Android" ? "A" : "PC") + '</span><span class="product-badge">' + product.badge + '</span></div>' +
-        '<div class="product-art ' + (product.platform === "Android" ? "product-art-android" : "product-art-pc") + '"><span class="product-art-label">BRIZZ / DIGITAL ACCESS</span><strong>' + product.name + '</strong><small>' + product.category + ' · NEPAL 🇳🇵</small><i>B.</i></div>' +
+        '<div class="product-card-head"><span class="product-icon">' + platformCode + '</span><span class="product-badge">' + product.badge + '</span></div>' +
+        '<div class="product-art ' + artClass + '"><span class="product-art-label">BRIZZ / DIGITAL ACCESS</span><strong>' + product.name + '</strong><small>' + product.category + ' · NEPAL 🇳🇵</small><i>B.</i></div>' +
         '<h3>' + product.name + '</h3><p>' + product.description + '</p>' +
         '<div class="product-meta"><span>PLATFORM</span><strong>' + product.platform + '</strong></div>' +
         '<label class="variant-label" for="variant-' + product.id + '">Choose duration</label>' +
@@ -191,13 +201,96 @@
     const signout = byId("header-signout");
     if (!link || !signout) return;
     link.textContent = session ? "My account ↗" : "Sign in ↗";
-    link.href = "/wallet";
+    link.href = session ? "/wallet?view=overview" : "#account-dialog";
     signout.hidden = !session;
   }
 
   async function init() {
     byId("year").textContent = new Date().getFullYear();
     updateCartCount();
+    const mobileMenu = byId("mobile-menu");
+    const mobileMenuToggle = byId("mobile-menu-toggle");
+    mobileMenuToggle.addEventListener("click", () => {
+      mobileMenu.hidden = !mobileMenu.hidden;
+      mobileMenuToggle.setAttribute("aria-expanded", String(!mobileMenu.hidden));
+    });
+    mobileMenu.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => {
+      mobileMenu.hidden = true;
+      mobileMenuToggle.setAttribute("aria-expanded", "false");
+    }));
+    document.addEventListener("click", (event) => {
+      if (!mobileMenu.hidden && !mobileMenu.contains(event.target) && !mobileMenuToggle.contains(event.target)) {
+        mobileMenu.hidden = true;
+        mobileMenuToggle.setAttribute("aria-expanded", "false");
+      }
+    });
+    byId("account-link").addEventListener("click", (event) => {
+      if (!walletClient || !walletClient.auth) {
+        event.preventDefault();
+        openDialog("account-dialog");
+        return;
+      }
+      walletClient.auth.getSession().then(({ data }) => {
+        if (!data.session) {
+          event.preventDefault();
+          openDialog("account-dialog");
+        }
+      }).catch(() => {
+        event.preventDefault();
+        openDialog("account-dialog");
+      });
+    });
+    byId("account-auth-form").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!walletClient || !walletClient.auth) return accountAuthMessage("Account service is unavailable. Refresh the page and try again.");
+      const button = byId("account-auth-submit");
+      button.disabled = true;
+      accountAuthMessage("");
+      try {
+        const email = byId("account-auth-email").value.trim();
+        const password = byId("account-auth-password").value;
+        if (accountIsSignup) {
+          const result = await walletClient.auth.signUp({ email, password, options: { data: { full_name: email.split("@")[0], name: email.split("@")[0] }, emailRedirectTo: location.origin + "/" } });
+          if (result.error) throw result.error;
+          if (result.data.session) {
+            updateHeaderAccount(result.data.session);
+            byId("account-dialog").close();
+            showToast("Your BRIZZ account is ready.");
+          } else {
+            accountAuthMessage("Account created. Confirm your email, then sign in here.", true);
+          }
+        } else {
+          const result = await walletClient.auth.signInWithPassword({ email, password });
+          if (result.error) throw result.error;
+          updateHeaderAccount(result.data.session);
+          byId("account-dialog").close();
+          showToast("Signed in. Welcome back.");
+        }
+      } catch (error) {
+        accountAuthMessage(error.message || "Could not sign in. Please try again.");
+      } finally {
+        button.disabled = false;
+        button.innerHTML = accountIsSignup ? "Create account <span>→</span>" : "Sign in <span>→</span>";
+      }
+    });
+    byId("account-auth-toggle").addEventListener("click", () => {
+      accountIsSignup = !accountIsSignup;
+      byId("account-auth-title").textContent = accountIsSignup ? "Create your account" : "Sign in to BRIZZ";
+      byId("account-auth-description").textContent = accountIsSignup ? "Create your BRIZZ member account and keep your orders together." : "Sign in or create your account without leaving the store.";
+      byId("account-auth-submit").innerHTML = accountIsSignup ? "Create account <span>→</span>" : "Sign in <span>→</span>";
+      byId("account-auth-toggle").textContent = accountIsSignup ? "Already registered? Sign in" : "New here? Create an account";
+      byId("account-auth-password").autocomplete = accountIsSignup ? "new-password" : "current-password";
+      accountAuthMessage("");
+    });
+    byId("account-google-signin").addEventListener("click", async () => {
+      if (!walletClient || !walletClient.auth) return accountAuthMessage("Account service is not connected. Refresh and try again.");
+      try {
+        const result = await walletClient.auth.signInWithOAuth({ provider: "google", options: { redirectTo: location.origin + "/" } });
+        if (result.error) throw result.error;
+      } catch (error) {
+        accountAuthMessage(error.message || "Google sign-in could not start.");
+      }
+    });
     document.addEventListener("click",(event)=>{
       if(!event.target.closest("button,a")) return;
       if(localStorage.getItem("brizz_sounds")==="off") return;
@@ -218,6 +311,8 @@
         const session = auth.data && auth.data.session;
         updateHeaderAccount(session);
         walletClient.auth.onAuthStateChange((_event, nextSession) => updateHeaderAccount(nextSession));
+        byId("account-auth-submit").disabled = false;
+        byId("account-google-signin").disabled = false;
         if(session) {
           const profileResponse=await fetch("/api/wallet/account",{headers:{Authorization:"Bearer "+session.access_token}});
           if(profileResponse.ok) {
@@ -226,7 +321,9 @@
           }
         }
       }
-    } catch (_) {}
+    } catch (error) {
+      accountAuthMessage("Sign-in connection unavailable: " + (error.message || "Please refresh and try again."));
+    }
     try {
       const response = await fetch("/catalog.json", { cache: "no-cache" });
       if (!response.ok) throw new Error("Catalog unavailable");
