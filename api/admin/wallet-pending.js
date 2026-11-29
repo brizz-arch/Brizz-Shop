@@ -13,6 +13,7 @@ module.exports = async function handler(req, res) {
       return {
         id: row.id,
         user_id: row.user_id,
+        user_email: details.customer_email || "",
         amount_npr: row.amount_npr,
         reference: row.reference,
         created_at: row.created_at,
