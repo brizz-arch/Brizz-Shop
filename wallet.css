@@ -23,3 +23,13 @@
 .status.status-delivered{color:#7dd6a5}
 .status.status-cancelled{color:#f09aa2}
 @media(max-width:520px){.admin-tabs{width:100%}.admin-tab{flex:1;padding:10px 8px;font-size:11px}.order-card{padding:14px}}
+
+.order-history-panel{margin-top:18px}
+.customer-orders{display:grid;gap:10px;margin-top:14px}
+.customer-order{border:1px solid #2b3039;background:#111419;border-radius:10px;padding:14px}
+.customer-order-top,.customer-order-total{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.customer-order-top strong{display:block;font-size:12px;letter-spacing:.04em}
+.customer-order-top small{display:block;color:#89919d;font-size:10px;margin-top:4px}
+.customer-order-items{font-size:11px;line-height:1.8;color:#b7bec8;margin:12px 0;padding:10px 0;border-top:1px solid #292f38;border-bottom:1px solid #292f38}
+.customer-order-total span{font-size:10px;color:#929aa6}
+.customer-order-total strong{font-size:13px;color:#f2f3f5}
