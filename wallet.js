@@ -68,10 +68,9 @@
   function renderTransactions(rows) {
     const container = $("transactions");
     const added = rows.filter((x) => x.kind === "topup" && x.status === "approved").reduce((s,x) => s + Number(x.amount_npr),0);
-    const spent = rows.filter((x) => x.kind === "purchase" && x.status === "approved" && !String(x.note||"").includes("Reseller application fee")).reduce((s,x) => s + Number(x.amount_npr),0);
-    const refunds = rows.filter((x) => x.kind === "refund" && x.status === "approved").reduce((s,x) => s + Number(x.amount_npr),0);
+    const spent = rows.filter((x) => x.kind === "purchase" && x.status === "approved").reduce((s,x) => s + Number(x.amount_npr),0);
     if ($("total-added")) $("total-added").textContent = money(added);
-    if ($("total-spent")) $("total-spent").textContent = money(Math.max(0,spent-refunds));
+    if ($("total-spent")) $("total-spent").textContent = money(spent);
     if (!rows.length) {
       container.innerHTML = "<p class='muted'>No wallet activity yet.</p>";
       return;
