@@ -25,6 +25,19 @@ module.exports = async function handler(req, res) {
     if (!/^[0-9a-f-]{36}$/i.test(id) || !allowed.includes(status)) {
       return send(res, 400, { error: "Invalid order or status." });
     }
+    const existing = await db("store_orders?id=eq." + encodeURIComponent(id) + "&select=id,order_id,payment_preference,status,user_id,total_npr");
+    if (!Array.isArray(existing) || !existing.length) return send(res, 404, { error: "Order not found." });
+    const order = existing[0];
+
+    if (status === "cancelled" && order.payment_preference === "Wallet") {
+      const refund = await db("rpc/cancel_wallet_order", {
+        method: "POST",
+        body: { p_order_uuid: id, p_admin_id: user.id }
+      });
+      const result = Array.isArray(refund) ? refund[0] : refund;
+      return send(res, 200, { ok: true, refunded: true, result });
+    }
+
     const updated = await db("store_orders?id=eq." + encodeURIComponent(id), {
       method: "PATCH",
       body: { status: status, updated_at: new Date().toISOString() }
