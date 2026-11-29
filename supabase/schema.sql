@@ -80,7 +80,6 @@ $$;
 revoke all on function public.approve_wallet_topup(uuid, uuid) from public, anon, authenticated;
 grant execute on function public.approve_wallet_topup(uuid, uuid) to service_role;
 
-
 -- Store customer payment receipts in private Supabase Storage.
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values ('wallet-proofs', 'wallet-proofs', false, 5242880, array['image/jpeg','image/png','image/webp'])
@@ -109,7 +108,6 @@ using (
 grant select on public.wallets, public.wallet_transactions to authenticated;
 revoke insert, update, delete on public.wallets, public.wallet_transactions from anon, authenticated;
 
-
 -- Persistent BRIZZ STORE checkout orders. Only server-side service-role
 -- requests may create or manage orders; no customer-facing table policies.
 create table if not exists public.store_orders (
@@ -134,7 +132,6 @@ create index if not exists store_orders_status_created_idx
 
 alter table public.store_orders enable row level security;
 revoke all on public.store_orders from anon, authenticated;
-
 
 -- Atomic wallet checkout: reserve/debit the balance and create the order and
 -- purchase transaction in one database transaction. The API validates the
@@ -209,7 +206,6 @@ $$;
 revoke all on function public.checkout_with_wallet(uuid, text, text, text, text, jsonb, bigint) from public, anon, authenticated;
 grant execute on function public.checkout_with_wallet(uuid, text, text, text, text, jsonb, bigint) to service_role;
 
-
 -- Refund a wallet-funded order atomically when an admin cancels it.
 create or replace function public.cancel_wallet_order(
   p_order_uuid uuid,
@@ -271,7 +267,6 @@ $$;
 revoke all on function public.cancel_wallet_order(uuid, uuid) from public, anon, authenticated;
 grant execute on function public.cancel_wallet_order(uuid, uuid) to service_role;
 
-
 -- BRIZZ STORE customer profiles, one-time referral codes, leaderboard and reseller access.
 create table if not exists public.customer_profiles (
   user_id uuid primary key references auth.users(id) on delete cascade,
@@ -301,7 +296,7 @@ begin
   end loop;
   return candidate;
 end;
-$;
+$$;
 revoke all on function public.make_brizz_referral_code() from public,anon,authenticated;
 grant execute on function public.make_brizz_referral_code() to service_role;
 
@@ -314,6 +309,8 @@ begin
   return new;
 end;
 $$;
+revoke all on function public.create_customer_profile() from public, anon, authenticated;
+
 drop trigger if exists brizz_create_customer_profile on auth.users;
 create trigger brizz_create_customer_profile after insert on auth.users
 for each row execute procedure public.create_customer_profile();
@@ -392,7 +389,6 @@ end;
 $$;
 revoke all on function public.review_brizz_reseller(uuid,boolean) from public,anon,authenticated;
 grant execute on function public.review_brizz_reseller(uuid,boolean) to service_role;
-
 
 -- Manual fulfilment: admins paste the key/details after sourcing it themselves.
 -- Customers can read the delivery only through the authenticated order-history API.
