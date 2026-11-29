@@ -121,3 +121,15 @@ Use Node.js 18 or later. Install the Vercel CLI and run `npm start` after config
 - Supabase service-role access is restricted to serverless functions.
 - Customers can read their own wallet and upload/read only their own private receipt files.
 - Verify every payment in the receiving account before approving. A screenshot alone is not proof that funds arrived.
+
+
+## Customer accounts, referrals and reseller programme
+
+- The customer account sidebar at `/wallet` includes Overview, Profile, Wallet & History, Referrals, Leaderboard, Become a Reseller, sound toggle and Sign out.
+- Customers can sign in with email/password or Google. To enable Google, open Supabase Authentication → Providers → Google, enable it, enter the Google OAuth Client ID and Secret, and add the Supabase callback URL shown by the dashboard to the Google OAuth authorised redirect URIs. Add your deployed `/wallet` URL to Supabase Authentication → URL Configuration → Redirect URLs.
+- The first time a customer account is created, a random `BRZ` referral code is generated and saved permanently. Referral links open `/wallet?ref=CODE`; the new customer can attach the referring code once.
+- The leaderboard shows display names, verified purchase totals and referral counts. It does not expose customer email addresses.
+- Reseller applications cost NPR 1,000 and are charged from the customer's wallet. The application remains pending until an admin approves it in Admin → Resellers. If rejected, the NPR 1,000 fee is automatically refunded.
+- Approved resellers receive a default 10% discount on wallet checkout. Configure `RESELLER_DISCOUNT_PERCENT` in Vercel to change it (allowed range 1–30%). Reseller discounts require Wallet balance checkout so the server can verify the customer's reseller status and calculate the price.
+- Run the latest full `supabase/schema.sql` in Supabase SQL Editor to create the profile, referral, leaderboard and reseller functions/tables. Existing accounts receive a referral code the first time they open their account after the schema update.
+- Google sign-in requires the Google provider to be enabled in Supabase; the code alone cannot enable Google OAuth in your Supabase project.
