@@ -87,13 +87,14 @@
           : item.status === "payment_confirmed"
             ? '<button type="button" data-order-status="processing">Start processing</button><button type="button" data-order-status="cancelled">Cancel order</button>'
             : item.status === "processing"
-              ? '<button type="button" data-order-status="delivered">Mark delivered</button><button type="button" data-order-status="cancelled">Cancel order</button>'
+              ? '<textarea class="delivery-input" data-delivery-content maxlength="5000" placeholder="Paste the customer\'s key / manual delivery details here. Required before marking delivered."></textarea><button type="button" data-order-status="delivered">Save key & mark delivered</button><button type="button" data-order-status="cancelled">Cancel order</button>'
               : "";
         return '<article class="panel order-card" data-order-id="' + safe(item.id) + '">' +
           '<div class="review-head"><div><div class="eyebrow">' + safe(item.order_id) + '</div><h3>NPR ' + Number(item.total_npr).toLocaleString("en-IN") + '</h3><p class="muted">' + safe(item.customer_name) + ' · ' + safe(item.customer_contact) + '</p></div><span class="status status-' + status + '">' + statusLabel(status) + '</span></div>' +
           '<div class="order-items">' + lines + '</div>' +
           '<div class="order-meta"><span>Payment: ' + safe(item.payment_preference) + '</span><span>Placed: ' + safe(dateLabel(item.created_at)) + '</span></div>' +
           (item.note ? '<p class="muted">Note: ' + safe(item.note) + '</p>' : '') +
+          (item.delivered_content ? '<div class="delivery-saved"><strong>Saved delivery:</strong><pre>' + safe(item.delivered_content) + '</pre></div>' : '') +
           (actions ? '<div class="order-actions">' + actions + '</div>' : '') +
           '</article>';
       }).join("");
@@ -107,7 +108,15 @@
     const buttons = card.querySelectorAll("button");
     buttons.forEach((button) => button.disabled = true);
     try {
-      const result = await request("/api/admin/orders", { order_id: card.dataset.orderId, status: event.currentTarget.dataset.orderStatus }, "PATCH");
+      const nextStatus = event.currentTarget.dataset.orderStatus;
+      const deliveryContent = card.querySelector("[data-delivery-content]");
+      if (nextStatus === "delivered" && (!deliveryContent || !deliveryContent.value.trim())) {
+        showMessage("Paste the key or manual delivery details first.");
+        buttons.forEach((button) => button.disabled = false);
+        if (deliveryContent) deliveryContent.focus();
+        return;
+      }
+      const result = await request("/api/admin/orders", { order_id: card.dataset.orderId, status: nextStatus, delivery_content: deliveryContent ? deliveryContent.value.trim() : "" }, "PATCH");
       showMessage(result.refunded ? "Order cancelled and wallet refund credited." : "Order status updated.", true);
       await loadOrders();
     } catch (error) {
