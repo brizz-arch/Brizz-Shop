@@ -129,3 +129,27 @@
  .member-status{font-size:8px;padding:8px}
 }
 @media(max-width:390px){.member-status{display:none}.member-welcome-copy h2{font-size:29px}}
+
+/* BRIZZ member dashboard navigation and avatar */
+.dashboard-header{width:min(1440px,calc(100% - 48px));height:82px;gap:22px}
+.dashboard-header .brand-mark{width:48px;height:48px;font-size:29px}
+.dashboard-header nav{display:flex;align-items:center;gap:clamp(7px,1.4vw,20px);margin-left:auto}
+.dashboard-header nav a{font-size:11px;color:#c6c9d0;padding:10px 12px;border-radius:24px;white-space:nowrap}
+.dashboard-header nav a.active,.dashboard-header nav a:hover{border:1px solid #a72b3c;background:#25151b;color:#fff}
+.dashboard-top{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.dashboard-user-card{display:flex;align-items:center;gap:10px;padding:8px 12px 8px 8px;background:#11151b;border:1px solid #323944;border-radius:999px}
+.dashboard-user-avatar{position:relative;display:grid;place-items:center;width:42px;height:42px;overflow:hidden;border:2px solid #a63a4a;border-radius:50%;background:#27212a;color:#fff;font:700 18px "Space Grotesk"}
+.dashboard-user-avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dashboard-user-avatar img[hidden]{display:none}
+.dashboard-user-copy strong,.dashboard-user-copy small{display:block}
+.dashboard-user-copy strong{max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px}
+.dashboard-user-copy small{margin-top:3px;color:#8f98a5;font-size:8px;letter-spacing:1px}
+.dashboard-top .dashboard-identity h2{margin-bottom:3px}
+.account-nav[data-account-view="orders"]{position:relative}
+.account-nav[data-account-view="orders"]:after{content:"";position:absolute;right:9px;top:50%;width:5px;height:5px;border-radius:50%;background:#df4657;opacity:.8}
+@media(max-width:860px){.dashboard-header{height:auto;min-height:72px;flex-wrap:wrap;padding:10px 0}.dashboard-header nav{order:3;width:100%;overflow-x:auto;padding:3px 0 8px}.dashboard-header nav a{font-size:10px}.dashboard-top{align-items:flex-start}}
+@media(max-width:520px){.dashboard-header{width:calc(100% - 28px)}.dashboard-header nav{gap:3px}.dashboard-header nav a{padding:8px 10px}.dashboard-user-card{padding:6px}.dashboard-user-copy{display:none}.dashboard-user-avatar{width:36px;height:36px}.dashboard-top h2{font-size:25px}}
+/* Main storefront avatar: no default character or stock portrait */
+.account-avatar{display:grid;place-items:center;position:relative;width:34px;height:34px;overflow:hidden;border-radius:50%;border:1px solid #a6384a;background:linear-gradient(140deg,#34343d,#14151a);color:#fff;font:700 14px "Space Grotesk";flex:0 0 34px}
+.account-avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.account-avatar img[hidden]{display:none}
