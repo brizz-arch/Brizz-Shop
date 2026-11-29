@@ -105,7 +105,7 @@
           '</small></div><span class="status ' + escapeAttr(order.status) + '">' + escapeHtml(status) +
           '</span></div><div class="customer-order-items">' + lines +
           '</div><div class="customer-order-total"><span>Order total</span><strong>' +
-          money(order.total_npr) + '</strong></div></article>';
+          money(order.total_npr) + '</strong></div>' + (order.delivered_content ? '<div class="customer-delivery"><strong>Your manual delivery</strong><pre>' + escapeHtml(order.delivered_content) + '</pre></div>' : '') + '</article>';
       }).join("");
     } catch (error) {
       container.innerHTML = "<p class='muted'>" + escapeHtml(error.message) + "</p>";
