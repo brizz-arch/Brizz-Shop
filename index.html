@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090a0d">
+  <meta name="description" content="BRIZZ STORE — premium digital access and panel subscriptions. Browse plans and place an order securely.">
+  <title>BRIZZ STORE — Digital Access</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="announcement"><span class="pulse"></span> BRIZZ STORE <span class="announcement-divider">/</span> DIGITAL ACCESS, MADE SIMPLE</div>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="BRIZZ STORE home">
+      <span class="brand-mark">B<span>.</span></span>
+      <span class="brand-copy"><strong>BRIZZ</strong><small>STORE</small></span>
+    </a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a href="#products">Store</a>
+      <a href="#how">How it works</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="header-actions">
+      <a class="support-link" href="https://t.me/BrizzXYeager" target="_blank" rel="noreferrer">Support <span>↗</span></a>
+      <button class="cart-trigger" id="open-cart" type="button" aria-label="Open cart">Cart <span id="cart-count">0</span></button>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero page-shell">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span> YOUR DIGITAL ACCESS STORE</div>
+        <h1>Get access.<br><span>Stay in control.</span></h1>
+        <p class="hero-description">A cleaner way to browse plans, choose your duration and send your order. Straightforward pricing, human support.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#products">Explore store <span>↘</span></a>
+          <a class="button button-quiet" href="https://t.me/BrizzXYeager" target="_blank" rel="noreferrer">Talk to support <span>↗</span></a>
+        </div>
+        <div class="hero-meta">
+          <div><strong>01</strong><span>Choose a plan</span></div>
+          <div><strong>02</strong><span>Send your order</span></div>
+          <div><strong>03</strong><span>Confirm with support</span></div>
+        </div>
+      </div>
+      <div class="hero-visual" aria-label="BRIZZ STORE digital access">
+        <div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div>
+        <div class="visual-card">
+          <div class="visual-card-top"><span class="visual-dot"></span><span>BRIZZ / ACCESS</span><span class="visual-live">ONLINE</span></div>
+          <div class="visual-symbol">B<span>.</span></div>
+          <div class="visual-card-bottom"><span>BUILT FOR SIMPLE ORDERS</span><span>🇳🇵</span></div>
+        </div>
+        <div class="floating-chip chip-top"><span class="chip-icon">✳</span><span><b>Clear plans</b><small>Choose your duration</small></span></div>
+        <div class="floating-chip chip-bottom"><span class="chip-icon chip-red">↗</span><span><b>Direct support</b><small>Help when you need it</small></span></div>
+      </div>
+    </section>
+
+    <section class="trust-strip page-shell">
+      <div><span class="trust-icon">◈</span><span><b>Transparent pricing</b><small>See the price before ordering</small></span></div>
+      <div><span class="trust-icon">⌁</span><span><b>Simple checkout</b><small>Send your order in a few steps</small></span></div>
+      <div><span class="trust-icon">↗</span><span><b>Human support</b><small>Confirmation through our team</small></span></div>
+    </section>
+
+    <section class="products-section page-shell" id="products">
+      <div class="section-heading">
+        <div><div class="eyebrow"><span class="eyebrow-line"></span> THE COLLECTION</div><h2>Find your <span>plan.</span></h2></div>
+        <p>Pick a product, select a duration and add it to your cart. All prices are shown in Nepalese rupees.</p>
+      </div>
+      <div class="catalog-toolbar">
+        <label class="search-wrap"><span>⌕</span><input id="product-search" type="search" placeholder="Search products..." aria-label="Search products"></label>
+        <div class="filter-tabs" role="group" aria-label="Filter products">
+          <button class="filter-tab active" data-filter="all" type="button">All plans</button>
+          <button class="filter-tab" data-filter="Android" type="button">Android</button>
+          <button class="filter-tab" data-filter="Windows PC" type="button">PC</button>
+        </div>
+      </div>
+      <div class="product-grid" id="product-grid">
+        <div class="loading-card">Loading the store...</div>
+      </div>
+      <p class="catalog-note"><span>ⓘ</span> Orders are confirmed manually by the BRIZZ STORE team. Payment is not collected automatically on this website.</p>
+    </section>
+
+    <section class="how-section" id="how">
+      <div class="page-shell how-inner">
+        <div class="how-intro"><div class="eyebrow"><span class="eyebrow-line"></span> QUICK & CLEAR</div><h2>Three steps.<br><span>No confusion.</span></h2><p>We keep the ordering process clear so you know what happens next.</p></div>
+        <div class="steps">
+          <article class="step"><span class="step-number">01</span><div><h3>Choose your plan</h3><p>Compare products and durations, then add the option you need to your cart.</p></div><span class="step-arrow">↗</span></article>
+          <article class="step"><span class="step-number">02</span><div><h3>Send your details</h3><p>Share your name and a Telegram or WhatsApp contact so the team can reach you.</p></div><span class="step-arrow">↗</span></article>
+          <article class="step"><span class="step-number">03</span><div><h3>Confirm with support</h3><p>The team checks your order and confirms payment and delivery details with you.</p></div><span class="step-arrow">↗</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq-section page-shell" id="faq">
+      <div class="section-heading faq-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> GOOD TO KNOW</div><h2>Frequently asked <span>questions.</span></h2></div></div>
+      <div class="faq-list">
+        <details><summary>How do I place an order?<span>＋</span></summary><p>Add a plan to your cart, continue to checkout and submit your contact details. The store team will follow up to confirm the order.</p></details>
+        <details><summary>Are payments processed on this website?<span>＋</span></summary><p>No. This version does not collect or process payments. Payment instructions are confirmed directly with the store team.</p></details>
+        <details><summary>How do I get help?<span>＋</span></summary><p>Use the Support link to contact BRIZZ STORE on Telegram.</p></details>
+        <details><summary>Can I change my plan after ordering?<span>＋</span></summary><p>Contact support before payment is confirmed. The team can help check the available options.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="page-shell footer-main">
+      <a class="brand" href="#home"><span class="brand-mark">B<span>.</span></span><span class="brand-copy"><strong>BRIZZ</strong><small>STORE</small></span></a>
+      <p>Digital access, made simple.</p>
+      <a href="https://t.me/BrizzXYeager" target="_blank" rel="noreferrer">Telegram support ↗</a>
+    </div>
+    <div class="page-shell footer-bottom"><span>© <span id="year"></span> BRIZZ STORE. All rights reserved.</span><span>Designed with care in Nepal 🇳🇵</span></div>
+  </footer>
+
+  <dialog class="modal cart-modal" id="cart-dialog">
+    <div class="modal-header"><div><span class="modal-kicker">YOUR SELECTION</span><h2>Your cart</h2></div><button class="icon-button" data-close="cart-dialog" aria-label="Close cart">×</button></div>
+    <div id="cart-items" class="cart-items"></div>
+    <div class="cart-footer"><div class="cart-total"><span>Subtotal</span><strong id="cart-total">NPR 0</strong></div><button class="button button-primary full-button" id="checkout-button" type="button">Continue to checkout <span>→</span></button><p>Final payment details are confirmed by support.</p></div>
+  </dialog>
+
+  <dialog class="modal checkout-modal" id="checkout-dialog">
+    <div class="modal-header"><div><span class="modal-kicker">ALMOST THERE</span><h2>Send your order</h2></div><button class="icon-button" data-close="checkout-dialog" aria-label="Close checkout">×</button></div>
+    <form id="checkout-form">
+      <label class="form-label">Your name<input name="name" required maxlength="60" placeholder="Enter your name"></label>
+      <label class="form-label">Telegram or WhatsApp contact<input name="contact" required maxlength="80" placeholder="@username or phone number"></label>
+      <label class="form-label">Preferred payment method<select name="payment" required><option value="">Select preference</option><option>eSewa</option><option>Khalti</option><option>QR / Bank transfer</option><option>Discuss with support</option></select></label>
+      <label class="form-label">Order note <span class="optional-label">OPTIONAL</span><textarea name="note" maxlength="300" rows="3" placeholder="Anything the team should know?"></textarea></label>
+      <div class="checkout-summary"><span>Order total</span><strong id="checkout-total">NPR 0</strong></div>
+      <button class="button button-primary full-button" id="submit-order" type="submit">Submit order <span>→</span></button>
+      <p class="form-footnote">Submitting sends an order request, not a payment.</p>
+      <div class="form-message" id="form-message" role="status" aria-live="polite"></div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>
