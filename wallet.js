@@ -202,7 +202,7 @@
       document.querySelectorAll("[data-amount]").forEach((b) => b.classList.toggle("active", b === button));
     }));
     $("submit-topup").addEventListener("click", submitTopup);
-    $("refresh-wallet").addEventListener("click", loadWallet);
+    $("refresh-wallet").addEventListener("click", () => { loadWallet(); loadOrders(); });
   }
   document.addEventListener("DOMContentLoaded", init);
 })();
