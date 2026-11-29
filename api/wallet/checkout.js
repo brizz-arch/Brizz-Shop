@@ -18,6 +18,9 @@ module.exports = async function handler(req, res) {
     if (name.length < 2 || contact.length < 3) return send(res, 400, { error: "Enter your name and contact details." });
     if (!Array.isArray(body.items) || !body.items.length || body.items.length > 12) return send(res, 400, { error: "Your cart is empty or invalid." });
 
+    const profileRows = await db("customer_profiles?user_id=eq."+encodeURIComponent(user.id)+"&select=reseller_status");
+    const isReseller = Boolean(profileRows[0] && profileRows[0].reseller_status === "approved");
+    const discountPercent = isReseller ? Math.min(30, Math.max(1, Number(process.env.RESELLER_DISCOUNT_PERCENT || 10))) : 0;
     const items = [];
     let total = 0;
     for (const requested of body.items) {
@@ -27,8 +30,9 @@ module.exports = async function handler(req, res) {
       if (!product || !variant || !Number.isInteger(quantity) || quantity < 1 || quantity > 10) {
         return send(res, 400, { error: "A selected plan is invalid. Refresh your cart and try again." });
       }
-      total += variant.price * quantity;
-      items.push({ product: product.name, plan: variant.label, price: variant.price, quantity });
+      const unitPrice = Math.max(1, Math.round(variant.price * (100 - discountPercent) / 100));
+      total += unitPrice * quantity;
+      items.push({ product: product.name, plan: variant.label, price: unitPrice, regular_price: variant.price, quantity });
     }
 
     const orderId = "BRZ-" + Date.now().toString(36).toUpperCase() + "-" + crypto.randomBytes(2).toString("hex").toUpperCase();
@@ -58,6 +62,7 @@ module.exports = async function handler(req, res) {
         "<b>Contact:</b> " + name.replace(/[&<>"]/g, "") + " · " + contact.replace(/[&<>"]/g, ""),
         "<b>Items:</b>",
         ...lines,
+        (discountPercent ? "<b>Reseller discount:</b> " + discountPercent + "%\\n" : "") +
         "<b>Total:</b> NPR " + total.toLocaleString("en-IN"),
         "<b>Remaining balance:</b> NPR " + Number(saved.balance_npr).toLocaleString("en-IN")
       ].join("\n");
