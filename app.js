@@ -185,6 +185,15 @@
     }
   }
 
+  function updateHeaderAccount(session) {
+    const link = byId("account-link");
+    const signout = byId("header-signout");
+    if (!link || !signout) return;
+    link.textContent = session ? "My account ↗" : "Sign in ↗";
+    link.href = "/wallet";
+    signout.hidden = !session;
+  }
+
   async function init() {
     byId("year").textContent = new Date().getFullYear();
     updateCartCount();
@@ -205,8 +214,11 @@
       if (walletConfigResponse.ok && walletConfig.supabaseUrl && walletConfig.supabaseAnonKey && window.supabase && window.supabase.createClient) {
         walletClient = window.supabase.createClient(walletConfig.supabaseUrl, walletConfig.supabaseAnonKey);
         const auth = await walletClient.auth.getSession();
-        if(auth.data && auth.data.session) {
-          const profileResponse=await fetch("/api/wallet/account",{headers:{Authorization:"Bearer "+auth.data.session.access_token}});
+        const session = auth.data && auth.data.session;
+        updateHeaderAccount(session);
+        walletClient.auth.onAuthStateChange((_event, nextSession) => updateHeaderAccount(nextSession));
+        if(session) {
+          const profileResponse=await fetch("/api/wallet/account",{headers:{Authorization:"Bearer "+session.access_token}});
           if(profileResponse.ok) {
             const profileData=await profileResponse.json();
             if(profileData.profile && profileData.profile.reseller_status==="approved") resellerDiscountPercent=Number(profileData.discountPercent||10);
@@ -230,6 +242,12 @@
         document.querySelectorAll(".filter-tab").forEach((tab) => tab.classList.toggle("active", tab === button));
         renderProducts();
       });
+    });
+    byId("header-signout").addEventListener("click", async () => {
+      if (!walletClient) return;
+      const result = await walletClient.auth.signOut();
+      if (result.error) showToast("Could not sign out. Please try again.");
+      else showToast("Signed out successfully");
     });
     byId("open-cart").addEventListener("click", () => { renderCart(); openDialog("cart-dialog"); });
     byId("checkout-button").addEventListener("click", () => {
