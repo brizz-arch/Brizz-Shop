@@ -7,9 +7,9 @@
     $("admin-message").textContent = text || "";
     $("admin-message").classList.toggle("success", Boolean(success));
   }
-  async function request(path, body) {
+  async function request(path, body, method) {
     const response = await fetch(path, {
-      method: body ? "POST" : "GET",
+      method: method || (body ? "POST" : "GET"),
       headers: { "Content-Type": "application/json", Authorization: "Bearer " + session.access_token },
       body: body ? JSON.stringify(body) : undefined
     });
@@ -45,6 +45,64 @@
     } catch (error) {
       $("pending-list").innerHTML = '<div class="panel muted">' + safe(error.message) + '</div>';
     }
+  }
+
+  function statusLabel(status) {
+    return String(status || "pending").replace(/_/g, " ").toUpperCase();
+  }
+  async function loadOrders() {
+    $("orders-list").innerHTML = '<div class="panel muted">Loading customer orders...</div>';
+    try {
+      const data = await request("/api/admin/orders");
+      if (!data.orders || !data.orders.length) {
+        $("orders-list").innerHTML = '<div class="panel muted">No customer orders yet.</div>';
+        return;
+      }
+      $("orders-list").innerHTML = data.orders.map((item) => {
+        const lines = Array.isArray(item.items) ? item.items.map((line) =>
+          safe(line.product) + " · " + safe(line.plan) + " × " + Number(line.quantity) + " — NPR " + (Number(line.price) * Number(line.quantity)).toLocaleString("en-IN")
+        ).join("<br>") : "Order items unavailable";
+        const status = safe(item.status || "pending");
+        const actions = item.status === "pending"
+          ? '<button type="button" data-order-status="payment_confirmed">Payment received</button><button type="button" data-order-status="cancelled">Cancel order</button>'
+          : item.status === "payment_confirmed"
+            ? '<button type="button" data-order-status="processing">Start processing</button><button type="button" data-order-status="cancelled">Cancel order</button>'
+            : item.status === "processing"
+              ? '<button type="button" data-order-status="delivered">Mark delivered</button><button type="button" data-order-status="cancelled">Cancel order</button>'
+              : "";
+        return '<article class="panel order-card" data-order-id="' + safe(item.id) + '">' +
+          '<div class="review-head"><div><div class="eyebrow">' + safe(item.order_id) + '</div><h3>NPR ' + Number(item.total_npr).toLocaleString("en-IN") + '</h3><p class="muted">' + safe(item.customer_name) + ' · ' + safe(item.customer_contact) + '</p></div><span class="status status-' + status + '">' + statusLabel(status) + '</span></div>' +
+          '<div class="order-items">' + lines + '</div>' +
+          '<div class="order-meta"><span>Payment: ' + safe(item.payment_preference) + '</span><span>Placed: ' + safe(dateLabel(item.created_at)) + '</span></div>' +
+          (item.note ? '<p class="muted">Note: ' + safe(item.note) + '</p>' : '') +
+          (actions ? '<div class="order-actions">' + actions + '</div>' : '') +
+          '</article>';
+      }).join("");
+      document.querySelectorAll("[data-order-status]").forEach((button) => button.addEventListener("click", updateOrderStatus));
+    } catch (error) {
+      $("orders-list").innerHTML = '<div class="panel muted">' + safe(error.message) + '</div>';
+    }
+  }
+  async function updateOrderStatus(event) {
+    const card = event.currentTarget.closest("[data-order-id]");
+    const buttons = card.querySelectorAll("button");
+    buttons.forEach((button) => button.disabled = true);
+    try {
+      await request("/api/admin/orders", { order_id: card.dataset.orderId, status: event.currentTarget.dataset.orderStatus }, "PATCH");
+      showMessage("Order status updated.", true);
+      await loadOrders();
+    } catch (error) {
+      showMessage(error.message);
+      buttons.forEach((button) => button.disabled = false);
+    }
+  }
+  function activateAdminTab(tab) {
+    document.querySelectorAll("[data-admin-tab]").forEach((button) => button.classList.toggle("active", button.dataset.adminTab === tab));
+    $("orders-section").classList.toggle("hidden", tab !== "orders");
+    $("wallet-section").classList.toggle("hidden", tab !== "wallet");
+  }
+  async function reloadDashboard() {
+    await Promise.all([loadOrders(), loadRequests()]);
   }
   async function reviewRequest(event) {
     const card = event.currentTarget.closest("[data-id]");
@@ -92,14 +150,15 @@
         $("admin-auth-message").textContent = error.message || "Sign in failed.";
       } finally { $("login-button").disabled = false; }
     });
-    $("reload-requests").addEventListener("click", loadRequests);
+    $("reload-requests").addEventListener("click", reloadDashboard);
+    document.querySelectorAll("[data-admin-tab]").forEach((button) => button.addEventListener("click", () => activateAdminTab(button.dataset.adminTab)));
     $("admin-signout").addEventListener("click", async () => { await supabase.auth.signOut(); session = null; $("admin-auth").classList.remove("hidden"); $("admin-panel").classList.add("hidden"); });
   }
   async function revealAdmin() {
     $("admin-auth").classList.add("hidden");
     $("admin-panel").classList.remove("hidden");
     $("admin-identity").textContent = session.user.email || "Signed in";
-    await loadRequests();
+    await reloadDashboard();
   }
   document.addEventListener("DOMContentLoaded", init);
 })();
