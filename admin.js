@@ -88,8 +88,8 @@
     const buttons = card.querySelectorAll("button");
     buttons.forEach((button) => button.disabled = true);
     try {
-      await request("/api/admin/orders", { order_id: card.dataset.orderId, status: event.currentTarget.dataset.orderStatus }, "PATCH");
-      showMessage("Order status updated.", true);
+      const result = await request("/api/admin/orders", { order_id: card.dataset.orderId, status: event.currentTarget.dataset.orderStatus }, "PATCH");
+      showMessage(result.refunded ? "Order cancelled and wallet refund credited." : "Order status updated.", true);
       await loadOrders();
     } catch (error) {
       showMessage(error.message);
