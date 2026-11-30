@@ -196,3 +196,136 @@ body{background:#030405;color:#f5f5f7}
 .hero-owner-portrait img[hidden]{display:none}
 .reference-hero-left{margin-left:clamp(60px,9vw,125px)}
 @media(max-width:640px){.hero-owner-portrait{left:0;width:104px;height:84%;opacity:.9}.hero-owner-placeholder{width:85%;height:74%;border-radius:70px 70px 10px 10px}.hero-owner-placeholder span{font-size:47px;letter-spacing:-7px}.hero-owner-placeholder small{font-size:6px;letter-spacing:1px}.reference-hero-left{margin-left:65px}.reference-hero-left strong{font-size:31px}.reference-hero-left p{max-width:80%;font-size:8px}}
+
+/* Final marked-reference storefront: header, owner hero, filters and catalogue */
+.sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+.site-header.reference-header{height:104px;width:min(1480px,calc(100% - 56px));display:flex;align-items:center;gap:24px;border-bottom:1px solid #202027}
+.reference-brand{flex:0 0 305px;min-width:0;gap:15px}
+.reference-brand .brand-mark{width:82px;height:80px;font-size:64px}
+.reference-brand .brand-copy strong{font-size:29px}
+.reference-nav{flex:1;justify-content:center;gap:clamp(8px,1.35vw,23px);font-size:14px}
+.reference-nav a{display:flex;align-items:center;gap:8px;padding:11px 12px;border:1px solid transparent;border-radius:28px;white-space:nowrap}
+.reference-nav a svg{width:20px;height:20px;fill:none;stroke:#f4f4f6;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.reference-nav a.nav-active{background:#100b0e;border-color:#bb1a32;box-shadow:0 0 18px #c40b2a24}
+.reference-nav a:hover{color:#fff;background:#111}
+.reference-actions{display:flex;align-items:center;gap:17px;padding-left:21px;border-left:1px solid #34343b}
+.reference-actions .header-icon-button{position:relative;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:14px;background:transparent;color:#f5f5f7;cursor:pointer}
+.reference-actions .header-icon-button svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.reference-actions .header-icon-button:hover{background:#141419}
+.reference-actions .cart-trigger span{position:absolute;top:0;right:0;min-width:16px;height:16px;padding:0 4px;border-radius:99px;background:#dc1836;color:white;font-size:9px;display:grid;place-items:center}
+.reference-actions .header-separator{width:1px;height:42px;background:#3a3940}
+.reference-actions .notification-button .notification-dot{position:absolute;right:5px;top:6px;width:7px;height:7px;border-radius:50%;background:#e01835;box-shadow:0 0 10px #e0183580}
+.reference-actions .account-link{display:block;width:52px;height:52px;padding:0;border:1.5px solid #6f4c91;border-radius:50%;overflow:hidden;background:#121218;box-shadow:0 0 0 3px #b61d3b12,0 0 18px #9a3bd440}
+.reference-actions .account-avatar{display:block;width:100%;height:100%;border:0;border-radius:50%;overflow:hidden;background:#19151c}
+.reference-actions .account-avatar img{display:block;width:100%;height:100%;object-fit:cover;object-position:54% 38%}
+.reference-actions .account-avatar img[hidden]{display:none}
+.reference-actions .account-avatar b{display:none}
+.reference-actions .header-signout{display:none!important}
+.reference-hero{width:min(1480px,calc(100% - 56px));padding-top:18px}
+.reference-hero-art{height:222px;position:relative;overflow:hidden;border:1px solid #39353c;border-radius:20px;background:radial-gradient(ellipse at 18% 90%,#751226 0,transparent 42%),radial-gradient(ellipse at 68% 8%,#303440 0,transparent 40%),linear-gradient(110deg,#09090c 0%,#1a1b22 46%,#09090d 100%);display:flex;align-items:center;justify-content:center}
+.reference-hero-art:before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 0 30%,#05060980 47%,transparent 75%),repeating-linear-gradient(160deg,transparent 0 38px,#ffffff08 39px 40px);opacity:.9;pointer-events:none}
+.reference-hero-art:after{content:"";position:absolute;left:0;right:0;bottom:-55px;height:120px;background:repeating-linear-gradient(90deg,transparent 0 60px,#d7193625 61px 62px),linear-gradient(0deg,#d7193625,transparent);transform:perspective(220px) rotateX(58deg);pointer-events:none}
+.hero-owner-portrait{position:absolute;z-index:1;left:0;top:0;bottom:0;width:clamp(265px,28%,390px);height:100%;overflow:hidden;pointer-events:none}
+.hero-owner-portrait:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 50%,#09090c88 78%,#09090c 100%),linear-gradient(0deg,#08090d45,transparent 55%);pointer-events:none}
+.hero-owner-portrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:51% 45%;filter:saturate(.9) contrast(1.05);mask-image:linear-gradient(90deg,#000 0%,#000 68%,transparent 100%)}
+.reference-hero-left{position:relative;z-index:2;text-align:center;display:flex;align-items:center;flex-direction:column;gap:2px;transform:translateX(95px);margin:0}
+.hero-script{font-family:cursive;font-size:clamp(24px,3vw,43px);font-style:italic;color:#fff}
+.reference-hero-left strong{font:700 clamp(36px,5vw,72px)/.98 "Space Grotesk";font-style:italic;letter-spacing:-3px}
+.reference-hero-left strong em{font-style:italic;color:#e31634}
+.reference-hero-left p{font-size:clamp(11px,1.5vw,19px);margin:7px 0 0;color:#f4f4f6}
+.reference-hero-left p b{color:#e01835;padding:0 8px}
+.hero-indicators{display:flex;gap:8px;margin-top:14px}
+.hero-indicators i{width:28px;height:5px;border-radius:9px;background:#5a5b62}
+.hero-indicators i:first-child{background:#df1735;width:38px}
+.reference-hero-trust{position:absolute;right:30px;bottom:22px;z-index:2;display:flex;align-items:center;gap:10px;font-size:15px;line-height:1.15}
+.reference-hero-trust>span{font-size:33px;color:#e01835}
+.reference-hero-trust .hero-nepal-flag{font-size:39px;line-height:1;margin-left:5px;font-style:normal}
+.products-section{padding-top:25px;padding-bottom:100px}
+.products-section>.section-heading{display:none}
+.catalog-toolbar{display:grid;grid-template-columns:auto minmax(260px,1fr);align-items:center;gap:22px;margin:0 0 22px}
+.filter-tabs{display:flex;align-items:center;gap:10px;order:0;min-width:0}
+.filter-tab{display:flex;align-items:center;justify-content:center;gap:9px;min-height:54px;padding:0 22px;border:1px solid #29292f;border-radius:30px;color:#f0f0f2;font-size:14px;white-space:nowrap;background:#090a0d}
+.filter-tab.active{background:#d40f2d;border-color:#d40f2d;color:#fff;box-shadow:0 7px 24px #d40f2d35}
+.filter-icon{font-size:20px;line-height:1;color:currentColor}
+.apple-filter-icon{font-size:17px}
+.search-wrap{order:1;width:100%;height:54px;border-radius:30px;border-color:#28282f;background:#08090c;padding:0 22px}
+.search-wrap input{font-size:14px}
+.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 28px}
+.reference-product-card{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(220px,.85fr);gap:18px;align-items:stretch;padding:0;background:linear-gradient(120deg,#090a0d,#08090b);border:1px solid #34343a;border-radius:20px;overflow:hidden;min-height:270px}
+.reference-product-card:hover{border-color:#8d1a2e;box-shadow:0 15px 45px #d20e2b13;transform:translateY(-2px)}
+.reference-product-card .product-art{height:auto;min-height:270px;margin:0;border:0;border-radius:0;background:#0a0b10;position:relative;overflow:hidden}
+.reference-product-card .product-art-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.reference-product-card .product-info{padding:22px 20px 18px 0;min-width:0;display:flex;flex-direction:column}
+.reference-product-card .product-badge{font-size:11px;color:#fff;background:#a90d27;border:0;padding:7px 13px}
+.reference-product-card h3{font-size:23px;line-height:1.15;margin:15px 0 5px;letter-spacing:-.5px}
+.reference-product-card p{font-size:13px;min-height:0;margin:0 0 12px;line-height:1.55}
+.reference-product-card .product-price{font-size:24px;color:#f7f7f8}
+.reference-product-card .add-button{height:42px;padding:0 17px;border-radius:25px;background:transparent;border:1px solid #777780;font-size:11px;white-space:nowrap}
+.reference-product-card .add-button:hover{background:#d40f2d;border-color:#d40f2d}
+@media(max-width:1100px){
+ .site-header.reference-header{height:86px;gap:14px}
+ .reference-brand{flex:0 0 230px;gap:10px}
+ .reference-brand .brand-mark{width:60px;height:60px;font-size:48px}
+ .reference-brand .brand-copy strong{font-size:22px}
+ .reference-brand .brand-copy small{font-size:8px;letter-spacing:2px}
+ .reference-nav{gap:3px}.reference-nav a{padding:9px 7px;font-size:11px}.reference-nav a svg{width:17px;height:17px}
+ .reference-actions{gap:8px;padding-left:12px}
+ .reference-actions .header-icon-button{width:36px;height:36px}
+ .reference-actions .account-link{width:43px;height:43px}
+ .reference-product-card{grid-template-columns:1fr;gap:0}
+ .reference-product-card .product-art{height:180px;min-height:180px}
+ .reference-product-card .product-info{padding:14px}
+ .reference-product-card h3{font-size:18px}
+ .reference-product-card p{font-size:11px}
+ .reference-product-card .product-price{font-size:19px}
+}
+@media(max-width:640px){
+ .site-header.reference-header{width:calc(100% - 28px);height:70px;gap:8px}
+ .reference-brand{flex:1 1 auto;gap:6px;min-width:0}
+ .reference-brand .brand-mark{width:42px;height:46px;font-size:39px}
+ .reference-brand .brand-mark i{left:13px;top:-2px;font-size:12px}
+ .reference-brand .brand-copy strong{font-size:17px;letter-spacing:-.7px}
+ .reference-brand .brand-copy small{font-size:6px;letter-spacing:1.3px;margin-top:5px}
+ .reference-nav{display:none}
+ .reference-actions{display:flex;gap:8px;padding-left:8px;border:0}
+ .reference-actions .cart-trigger,.reference-actions .notification-button{width:31px;height:34px}
+ .reference-actions .cart-trigger svg,.reference-actions .notification-button svg{width:18px;height:18px}
+ .reference-actions .header-separator{display:none}
+ .reference-actions .account-link{width:35px;height:35px}
+ .mobile-menu-toggle{display:inline-flex;align-items:center;gap:4px;padding:8px 7px;font-size:9px;white-space:nowrap}
+ .reference-hero{width:calc(100% - 28px);padding-top:12px}
+ .reference-hero-art{height:155px;border-radius:14px}
+ .hero-owner-portrait{width:36%;height:100%;left:0}
+ .hero-owner-portrait img{object-position:51% 42%}
+ .reference-hero-left{transform:translateX(34px)}
+ .hero-script{font-size:19px}
+ .reference-hero-left strong{font-size:31px;letter-spacing:-1.6px}
+ .reference-hero-left p{font-size:8px;max-width:90%}
+ .reference-hero-trust{right:8px;bottom:7px;font-size:7px;gap:2px}
+ .reference-hero-trust>span{font-size:16px}
+ .reference-hero-trust .hero-nepal-flag{font-size:20px}
+ .products-section{padding-top:22px}
+ .catalog-toolbar{display:flex;flex-direction:column-reverse;align-items:stretch;gap:12px;margin:0 0 14px}
+ .filter-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+ .filter-tab{min-height:40px;padding:0 4px;font-size:9px;gap:4px}
+ .filter-icon{font-size:14px}
+ .search-wrap{height:44px;padding:0 16px}
+ .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .reference-product-card{border-radius:13px;min-height:0}
+ .reference-product-card .product-art{height:112px;min-height:112px}
+ .reference-product-card .product-info{padding:10px}
+ .reference-product-card .product-badge{font-size:8px;padding:4px 7px}
+ .reference-product-card .product-category{display:none}
+ .reference-product-card h3{font-size:13px;margin:8px 0 4px}
+ .reference-product-card p{font-size:9px;line-height:1.4;min-height:36px;margin-bottom:7px}
+ .product-rating{margin-bottom:8px}
+ .product-rating span{font-size:11px}
+ .product-rating small{font-size:7px}
+ .reference-product-card .variant-label{font-size:8px;margin:7px 0 4px}
+ .reference-product-card .variant-select{height:33px;font-size:9px;padding:0 4px}
+ .reference-product-card .product-purchase{display:flex;flex-direction:column;align-items:stretch;gap:7px;margin-top:8px}
+ .reference-product-card .product-price{font-size:16px}
+ .reference-product-card .add-button{width:100%;height:34px;font-size:9px;padding:0 5px}
+ .reference-product-card .quote-price strong{font-size:11px}
+ .mobile-menu{left:14px;right:14px}
+}
