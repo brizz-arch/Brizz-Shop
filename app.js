@@ -217,21 +217,17 @@
     const initial = byId("account-avatar-initial");
     const metadata = session && session.user && session.user.user_metadata || {};
     const photo = metadata.avatar_url || metadata.picture || metadata.photo_url || "";
-    if (label) label.textContent = session ? "Dashboard" : "Sign in";
+    const fallback = "/assets/owner/brizz-owner.webp";
+    if (label) label.textContent = session ? "Your dashboard" : "Sign in";
     link.href = session ? "/dashboard?view=overview" : "#account-dialog";
-    if (avatar && initial) {
-      if (session && (photo.startsWith("https://") || photo.startsWith("http://"))) {
-        avatar.onload = () => { avatar.hidden = false; initial.hidden = true; };
-        avatar.onerror = () => { avatar.hidden = true; initial.hidden = false; };
-        avatar.src = photo;
-      } else {
-        avatar.hidden = true;
-        initial.hidden = false;
-      }
+    if (avatar) {
+      avatar.onerror = () => { avatar.onerror = null; avatar.src = fallback; avatar.hidden = false; };
+      avatar.hidden = false;
+      avatar.src = session && (photo.startsWith("https://") || photo.startsWith("http://")) ? photo : fallback;
     }
+    if (initial) initial.hidden = true;
     signout.hidden = !session;
   }
-
   async function init() {
     byId("year").textContent = new Date().getFullYear();
     updateCartCount();
@@ -363,6 +359,13 @@
       const result = await walletClient.auth.signOut();
       if (result.error) showToast("Could not sign out. Please try again.");
       else showToast("Signed out successfully");
+    });
+    byId("open-notifications").addEventListener("click", () => {
+      if (!currentAuthSession) {
+        openDialog("account-dialog");
+        return;
+      }
+      location.assign("/dashboard?view=orders");
     });
     byId("open-cart").addEventListener("click", () => { renderCart(); openDialog("cart-dialog"); });
     byId("checkout-button").addEventListener("click", () => {
