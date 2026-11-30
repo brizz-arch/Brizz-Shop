@@ -143,3 +143,18 @@ Use Node.js 18 or later. Install the Vercel CLI and run `npm start` after config
 5. Account-linked customers see the saved key in Wallet → Wallet & History. For guest orders, send the key directly to the contact recorded on the order.
 
 There is no supplier API integration or automatic key generation/delivery in this version.
+
+
+## Telegram admin review controls
+
+After the Telegram webhook is configured, the private store-admin chat can use:
+
+- `/orders` or `/pending` — list up to 10 unpaid website orders.
+- `/topups` — list up to 10 pending wallet top-ups.
+- New order alerts include a **I verified the payment** button when the order was saved in Supabase.
+- Top-up alerts include **Approve & credit** and **Reject** buttons. Open the Admin page and inspect the private receipt before approving.
+- These buttons work only in the chat configured by `ADMIN_CHAT_ID`. The webhook rejects updates unless `TELEGRAM_WEBHOOK_SECRET` is configured and matches Telegram's secret header.
+- Approval is a manual action. Never press it based only on a screenshot; first confirm the money arrived in the actual receiving account.
+- Optional `ADMIN_USER_ID` may be set to the store owner's Supabase Auth UUID so Telegram top-up reviews are attributed in `reviewed_by`. If omitted, the review still works but that audit field remains empty.
+
+To reconnect the webhook after changing the token, URL or secret, visit the protected `/api/set-webhook?secret=...` setup endpoint again. Keep the setup secret private and rotate it if exposed.

@@ -11,7 +11,15 @@ for (const product of catalog.products) {
   assert.ok(product.id && product.name, "Every product needs an id and name");
   assert.ok(!productIds.has(product.id), "Duplicate product id: " + product.id);
   productIds.add(product.id);
-  assert.ok(Array.isArray(product.variants) && product.variants.length > 0, product.name + " must have variants");
+
+  if (!Array.isArray(product.variants) || product.variants.length === 0) {
+    assert.equal(
+      product.priceStatus,
+      "quote",
+      product.name + " must have priced variants or explicitly be marked quote-only"
+    );
+    continue;
+  }
 
   for (const variant of product.variants) {
     assert.ok(variant.id && variant.label, product.name + " has an incomplete variant");
@@ -21,4 +29,10 @@ for (const product of catalog.products) {
   }
 }
 
-console.log("Catalogue valid:", productIds.size, "products,", variantIds.size, "plans.");
+console.log(
+  "Catalogue valid:",
+  productIds.size,
+  "products,",
+  variantIds.size,
+  "priced plans."
+);
