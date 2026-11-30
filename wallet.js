@@ -286,9 +286,11 @@
       supabase = accountBoot.client;
       $("auth-submit").disabled = false;
       $("google-signin").disabled = accountBoot.googleEnabled === false;
-      if (accountBoot.googleEnabled === false) {
-        message("auth-message", "Email account creation is ready. Google sign-in still needs to be enabled in Supabase Auth.");
-      }
+      const setupNotes = [];
+      if (accountBoot.googleEnabled === false) setupNotes.push("Google sign-in is not enabled in Supabase Auth yet.");
+      if (accountBoot.walletBackendReady === false) setupNotes.push("Wallet, orders and profile services still need the server-side Supabase key in Vercel.");
+      if (setupNotes.length) message("auth-message", setupNotes.join(" "));
+
       supabase.auth.onAuthStateChange((_event, newSession) => {
         const nextUser = newSession && newSession.user;
         Promise.resolve().then(() => showAccount(nextUser));
