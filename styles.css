@@ -329,3 +329,38 @@ body{background:#030405;color:#f5f5f7}
  .reference-product-card .quote-price strong{font-size:11px}
  .mobile-menu{left:14px;right:14px}
 }
+
+/* Everest composite hero — blends the owner's supplied portrait into the Nepal mountain scene */
+.reference-hero-art{
+  height:252px;
+  background-image:linear-gradient(90deg,#07080a08 0%,#07080a18 33%,#07080a15 70%,#07080a16 100%),url("/assets/owner/brizz-everest-hero.webp");
+  background-size:cover;
+  background-position:center 34%;
+  background-repeat:no-repeat;
+  border-color:#39262d;
+  box-shadow:0 18px 48px #0008,0 0 28px #be1b3211;
+}
+.reference-hero-art:before{
+  background:linear-gradient(90deg,#05060908 0%,#05060925 26%,#05060952 45%,#0506091a 68%,#05060908 100%),linear-gradient(0deg,#0506094d,transparent 36%,#05060914);
+  opacity:1;
+}
+.reference-hero-art:after{opacity:.42}
+.hero-owner-portrait{display:none!important}
+.reference-hero-left{
+  transform:translateX(38px);
+  margin:0;
+  padding:10px 18px;
+  text-shadow:0 3px 22px #000d;
+}
+.reference-hero-left .hero-script{font-size:clamp(25px,3.1vw,44px)}
+.reference-hero-left strong{font-size:clamp(40px,5.3vw,76px);text-shadow:0 4px 24px #000}
+.reference-hero-left p{font-weight:600;text-shadow:0 2px 12px #000}
+.hero-indicators{margin-top:12px}
+@media(max-width:640px){
+ .reference-hero-art{height:158px;background-position:center 34%;border-radius:14px}
+ .reference-hero-left{transform:translateX(24px);padding:4px 7px}
+ .reference-hero-left .hero-script{font-size:18px}
+ .reference-hero-left strong{font-size:29px;letter-spacing:-1.5px}
+ .reference-hero-left p{font-size:8px}
+ .hero-indicators{margin-top:8px}
+}
