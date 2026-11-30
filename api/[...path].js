@@ -10,6 +10,7 @@ const routes = {
   "/api/wallet/balance": require("../lib/api/wallet/balance"),
   "/api/wallet/checkout": require("../lib/api/wallet/checkout"),
   "/api/wallet/config": require("../lib/api/wallet/config"),
+  "/api/wallet/auth-status": require("../lib/api/wallet/auth-status"),
   "/api/wallet/orders": require("../lib/api/wallet/orders"),
   "/api/wallet/referral": require("../lib/api/wallet/referral"),
   "/api/wallet/reseller": require("../lib/api/wallet/reseller"),
