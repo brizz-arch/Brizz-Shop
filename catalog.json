@@ -233,16 +233,6 @@
       "badge": "Panel",
       "priceStatus": "quote",
       "image": "/assets/products/prime-hook.svg"
-    },
-    {
-      "id": "tm-panel-vip",
-      "name": "TM PANEL VIP",
-      "platform": "Android",
-      "category": "Android Panel",
-      "description": "VIP panel listing. Contact support for current pricing.",
-      "badge": "VIP",
-      "priceStatus": "quote",
-      "image": "/assets/products/tm-panel-vip.svg"
     }
   ]
 }
