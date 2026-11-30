@@ -195,6 +195,16 @@
       "image": "/assets/products/dripclient-proxy.svg"
     },
     {
+      "id": "hex-blade",
+      "name": "HEX BLADE",
+      "platform": "Android",
+      "category": "Android Panel",
+      "description": "Panel listing. Contact support for current pricing.",
+      "badge": "Panel",
+      "priceStatus": "quote",
+      "image": "/assets/products/hex-blade.svg"
+    },
+    {
       "id": "hg-cheats",
       "name": "HG CHEATS",
       "platform": "Android",
