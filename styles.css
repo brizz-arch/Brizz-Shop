@@ -421,3 +421,101 @@ body{background:#030405;color:#f5f5f7}
  .reference-hero-left strong{font-size:clamp(24px,7vw,32px)!important;letter-spacing:-1px!important}
  .reference-hero-left p{font-size:8px!important;line-height:1.25!important}
 }
+
+
+/* HERO HOTFIX 3: cache-bust the CSS + image and keep the welcome banner visible. */
+.reference-hero{
+  display:block!important;
+  visibility:visible!important;
+  opacity:1!important;
+  min-height:0!important;
+  padding-top:18px!important;
+}
+.reference-hero-art{
+  display:flex!important;
+  position:relative!important;
+  isolation:isolate!important;
+  visibility:visible!important;
+  opacity:1!important;
+  overflow:hidden!important;
+  width:100%!important;
+  height:clamp(210px,28vw,360px)!important;
+  min-height:210px!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  border:1px solid #4a3038!important;
+  border-radius:18px!important;
+  background-color:#08090d!important;
+  background-image:linear-gradient(90deg,rgba(4,5,8,.08) 0%,rgba(4,5,8,.15) 34%,rgba(4,5,8,.66) 56%,rgba(4,5,8,.16) 100%),url("/assets/owner/brizz-everest-hero.webp?v=3")!important;
+  background-position:center 38%!important;
+  background-size:cover!important;
+  background-repeat:no-repeat!important;
+}
+.reference-hero-art>.hero-composite-image{
+  display:block!important;
+  visibility:visible!important;
+  opacity:1!important;
+  position:absolute!important;
+  inset:0!important;
+  z-index:1!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:none!important;
+  object-fit:cover!important;
+  object-position:center 38%!important;
+}
+.reference-hero-art:before,
+.reference-hero-art:after{
+  display:block!important;
+  position:absolute!important;
+  inset:0!important;
+  z-index:2!important;
+  pointer-events:none!important;
+}
+.reference-hero-art>.reference-hero-left{
+  display:flex!important;
+  visibility:visible!important;
+  opacity:1!important;
+  position:relative!important;
+  z-index:4!important;
+  width:min(66%,760px)!important;
+  margin:0 clamp(12px,5vw,70px) 0 auto!important;
+  padding:16px!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  text-align:center!important;
+  transform:none!important;
+  background:rgba(5,6,9,.34)!important;
+  border:1px solid rgba(255,255,255,.12)!important;
+  border-radius:14px!important;
+  backdrop-filter:blur(3px);
+  -webkit-backdrop-filter:blur(3px);
+}
+.reference-hero-left .hero-script{
+  display:block!important;color:#fff!important;font-size:clamp(22px,3vw,42px)!important;
+  line-height:1.1!important;text-shadow:0 3px 18px #000!important;
+}
+.reference-hero-left strong{
+  display:block!important;color:#fff!important;font-size:clamp(34px,5vw,72px)!important;
+  line-height:1!important;text-shadow:0 4px 24px #000!important;
+}
+.reference-hero-left strong em{color:#ff435c!important;font-style:normal!important}
+.reference-hero-left p{
+  display:block!important;color:#fff!important;font-size:clamp(9px,1.1vw,13px)!important;
+  line-height:1.35!important;margin:8px 0 0!important;text-shadow:0 2px 14px #000!important;
+}
+.reference-hero-left .hero-indicators{display:flex!important;gap:7px!important;margin-top:10px!important}
+@media(max-width:640px){
+  .reference-hero{width:calc(100% - 20px)!important;padding-top:10px!important}
+  .reference-hero-art{height:210px!important;min-height:210px!important;background-position:34% center!important;border-radius:14px!important}
+  .reference-hero-art>.hero-composite-image{object-position:34% center!important}
+  .reference-hero-art>.reference-hero-left{
+    width:66%!important;margin:0 5px 0 auto!important;padding:9px 6px!important;
+    background:rgba(5,6,9,.48)!important;border-radius:10px!important;
+  }
+  .reference-hero-left .hero-script{font-size:17px!important}
+  .reference-hero-left strong{font-size:clamp(23px,7vw,31px)!important;letter-spacing:-1px!important}
+  .reference-hero-left p{font-size:8px!important;line-height:1.25!important;margin-top:5px!important}
+  .reference-hero-left .hero-indicators{margin-top:6px!important}
+}
