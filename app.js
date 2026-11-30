@@ -329,13 +329,12 @@
       byId("account-auth-submit").disabled = false;
       const googleButton = byId("account-google-signin");
       googleButton.disabled = accountBoot.googleEnabled === false;
-      if (accountBoot.googleEnabled === false) {
-        accountAuthMessage("Email account creation is ready. Google sign-in still needs to be enabled in Supabase Auth.");
-      } else if (accountBoot.googleEnabled === null) {
-        accountAuthMessage("Account service connected. Google provider status could not be checked; try Google and read any returned error.");
-      } else {
-        accountAuthMessage("");
-      }
+      const setupNotes = [];
+      if (accountBoot.googleEnabled === false) setupNotes.push("Google sign-in is not enabled in Supabase Auth yet.");
+      if (accountBoot.walletBackendReady === false) setupNotes.push("Wallet, orders and profile services still need the server-side Supabase key in Vercel.");
+      if (accountBoot.googleEnabled === null) setupNotes.push("Google provider status could not be checked; the button remains available to test.");
+      accountAuthMessage(setupNotes.join(" "));
+
       if(session) {
         const profileResponse=await fetch("/api/wallet/account",{headers:{Authorization:"Bearer "+session.access_token}});
         if(profileResponse.ok) {
