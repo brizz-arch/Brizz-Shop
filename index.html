@@ -55,7 +55,7 @@
   <main id="home">
     <section class="reference-hero page-shell" aria-label="Welcome to BRIZZ STORE">
       <div class="reference-hero-art">
-        <img class="hero-composite-image" src="/assets/owner/brizz-everest-welcome.webp?v=1" alt="BRIZZ STORE welcome banner with Nepal flag, Mount Everest and owner portrait" fetchpriority="high">
+        <img class="hero-composite-image" id="brizz-welcome-hero" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="BRIZZ STORE welcome banner with Nepal flag, Mount Everest and owner portrait" fetchpriority="high">
       </div>
     </section>
 
@@ -141,5 +141,31 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="/auth-client.js" defer></script>
   <script src="/app.js" defer></script>
-</body>
+
+  <script>
+  (() => {
+    const hero = document.getElementById('brizz-welcome-hero');
+    if (!hero) return;
+    const parts = [
+      '/assets/owner/hero-parts/part-01.txt',
+      '/assets/owner/hero-parts/part-02.txt',
+      '/assets/owner/hero-parts/part-03.txt',
+      '/assets/owner/hero-parts/part-04.txt',
+      '/assets/owner/hero-parts/part-05.txt',
+      '/assets/owner/hero-parts/part-06.txt'
+    ];
+    Promise.all(parts.map(async (path) => {
+      const response = await fetch(path, { cache: 'force-cache' });
+      if (!response.ok) throw new Error('Banner image part failed: ' + path);
+      return (await response.text()).trim();
+    })).then((chunks) => {
+      const data = 'data:image/webp;base64,' + chunks.join('');
+      const probe = new Image();
+      probe.onload = () => { hero.src = data; hero.classList.add('hero-image-ready'); };
+      probe.onerror = () => console.error('BRIZZ hero image could not be decoded');
+      probe.src = data;
+    }).catch((error) => console.error('BRIZZ hero asset load failed', error));
+  })();
+  </script>
+\n</body>
 </html>
