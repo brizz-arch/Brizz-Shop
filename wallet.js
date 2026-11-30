@@ -278,13 +278,17 @@
     if (referral) sessionStorage.setItem("brizz_pending_referral", referral.toUpperCase());
     document.addEventListener("click",(event)=>{if(event.target.closest("button,a")) playClick();});
     try {
-      const response = await fetch("/api/wallet/config", { cache: "no-store" });
-      config = await response.json();
-      if (!response.ok || !config.supabaseUrl || !config.supabaseAnonKey) throw new Error("Wallet service is not configured yet. Please contact the store owner.");
-      if (!window.supabase || !window.supabase.createClient) throw new Error("Secure sign-in library could not load.");
-      supabase = window.supabase.createClient(config.supabaseUrl, config.supabaseAnonKey);
+      if (!window.brizzAuth || typeof window.brizzAuth.bootstrap !== "function") {
+        throw new Error("The BRIZZ account loader did not load. Refresh the page.");
+      }
+      const accountBoot = await window.brizzAuth.bootstrap();
+      config = accountBoot.config;
+      supabase = accountBoot.client;
       $("auth-submit").disabled = false;
-      $("google-signin").disabled = false;
+      $("google-signin").disabled = accountBoot.googleEnabled === false;
+      if (accountBoot.googleEnabled === false) {
+        message("auth-message", "Email account creation is ready. Google sign-in still needs to be enabled in Supabase Auth.");
+      }
       supabase.auth.onAuthStateChange((_event, newSession) => {
         const nextUser = newSession && newSession.user;
         Promise.resolve().then(() => showAccount(nextUser));
@@ -295,7 +299,7 @@
     } catch (error) {
       $("auth-submit").disabled = true;
       $("google-signin").disabled = true;
-      message("auth-message", error.message);
+      message("auth-message", "Account setup error: " + error.message);
     }
     $("auth-form").addEventListener("submit", submitAuth);
     $("google-signin").addEventListener("click", async () => {
