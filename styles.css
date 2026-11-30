@@ -335,7 +335,7 @@ body{background:#030405;color:#f5f5f7}
   height:252px;
   background-image:linear-gradient(90deg,#07080a08 0%,#07080a18 33%,#07080a15 70%,#07080a16 100%),url("/assets/owner/brizz-everest-hero.webp");
   background-size:cover;
-  background-position:center 34%;
+  background-position:center 18%;
   background-repeat:no-repeat;
   border-color:#39262d;
   box-shadow:0 18px 48px #0008,0 0 28px #be1b3211;
@@ -381,3 +381,8 @@ body{background:#030405;color:#f5f5f7}
  .reference-hero-left p{font-size:8px}
  .hero-indicators{margin-top:8px}
 }
+
+/* Keep the blended portrait + Everest artwork as one hero image. */
+.reference-hero-art{background-position:center 18%;background-size:cover;}
+.hero-owner-portrait{display:none!important;}
+@media(max-width:640px){.reference-hero-art{background-position:center 18%;}}
