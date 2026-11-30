@@ -161,3 +161,9 @@
 .member-owner-portrait img{position:absolute;bottom:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 6px 30px #000)}
 .member-owner-portrait img[hidden]{display:none}
 .member-welcome-art{overflow:hidden}
+
+/* Use the same supplied BRIZZ owner photo in the member profile */
+.dashboard-user-avatar img{display:block;object-fit:cover;object-position:54% 38%}
+.member-owner-portrait{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:flex-start;overflow:hidden;opacity:.95}
+.member-owner-portrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 43%;mask-image:linear-gradient(90deg,#000 0%,#000 67%,transparent 100%);filter:saturate(.9) contrast(1.04)}
+.member-owner-placeholder{display:none}
