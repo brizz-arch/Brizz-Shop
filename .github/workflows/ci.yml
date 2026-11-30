@@ -19,7 +19,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
 
       - name: Check JavaScript syntax
         shell: bash
@@ -31,17 +31,23 @@ jobs:
           node <<'NODE'
           const fs = require('node:fs');
           const catalog = JSON.parse(fs.readFileSync('catalog.json', 'utf8'));
+          if (catalog.currency !== 'NPR') throw new Error('Store currency must be NPR');
           if (!Array.isArray(catalog.products) || catalog.products.length === 0) {
             throw new Error('catalog.json must contain at least one product');
           }
           const productIds = new Set();
+          const variantIds = new Set();
           for (const product of catalog.products) {
-            if (!product.id || productIds.has(product.id)) {
-              throw new Error('Every product must have a unique id');
+            if (!product.id || !product.name || productIds.has(product.id)) {
+              throw new Error('Every product must have a unique id and a name');
             }
             productIds.add(product.id);
-            if (!Array.isArray(product.variants)) continue;
-            const variantIds = new Set();
+            if (!Array.isArray(product.variants) || product.variants.length === 0) {
+              if (product.priceStatus !== 'quote') {
+                throw new Error(product.name + ' must have priced plans or be marked quote-only');
+              }
+              continue;
+            }
             for (const variant of product.variants) {
               if (!variant.id || variantIds.has(variant.id)) {
                 throw new Error('Product ' + product.id + ' has a missing or duplicate variant id');
@@ -52,5 +58,5 @@ jobs:
               variantIds.add(variant.id);
             }
           }
-          console.log('Catalogue valid:', catalog.products.length, 'products');
+          console.log('Catalogue valid:', productIds.size, 'products,', variantIds.size, 'priced plans');
           NODE
