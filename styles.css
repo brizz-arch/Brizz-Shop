@@ -525,3 +525,60 @@ body{background:#030405;color:#f5f5f7}
 .reference-hero-art{position:relative!important;display:block!important;width:100%!important;height:auto!important;min-height:0!important;aspect-ratio:3.28/1!important;overflow:hidden!important;border-radius:0 0 18px 18px!important;background:#08090c!important;box-shadow:0 24px 70px #0008!important}
 .reference-hero-art>.hero-composite-image{display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center center!important;opacity:1!important;visibility:visible!important;z-index:1!important}
 @media(max-width:640px){.reference-hero{width:100%!important}.reference-hero-art{aspect-ratio:2.1/1!important;border-radius:0 0 14px 14px!important}.reference-hero-art>.hero-composite-image{object-position:center center!important}}
+
+
+/* FINAL HERO VISIBILITY FIX — show the complete supplied banner, never crop either side. */
+.reference-hero{
+  width:100%!important;
+  max-width: none!important;
+  padding-inline:clamp(8px,1.5vw,22px)!important;
+  margin-inline:auto!important;
+}
+.reference-hero-art{
+  display:block!important;
+  position:relative!important;
+  isolation:isolate!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  aspect-ratio:1536 / 468!important;
+  overflow:hidden!important;
+  border:1px solid #39262d!important;
+  border-radius:16px!important;
+  background:#08090d!important;
+  background-image:none!important;
+  box-shadow:0 18px 48px #0008!important;
+}
+.reference-hero-art>.hero-composite-image{
+  display:block!important;
+  position:relative!important;
+  inset:auto!important;
+  width:100%!important;
+  height:auto!important;
+  aspect-ratio:1536 / 468!important;
+  max-width:100%!important;
+  object-fit:contain!important;
+  object-position:center center!important;
+  opacity:1!important;
+  visibility:visible!important;
+  z-index:1!important;
+}
+.reference-hero-art:before,
+.reference-hero-art:after{
+  display:none!important;
+}
+@media(max-width:640px){
+  .reference-hero{padding-inline:5px!important}
+  .reference-hero-art{
+    aspect-ratio:1536 / 468!important;
+    height:auto!important;
+    min-height:0!important;
+    border-radius:10px!important;
+  }
+  .reference-hero-art>.hero-composite-image{
+    width:100%!important;
+    height:auto!important;
+    object-fit:contain!important;
+    object-position:center center!important;
+  }
+}
