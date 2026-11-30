@@ -61,7 +61,8 @@
           "price": 3900
         }
       ],
-      "image": "/assets/products/bala-mods.svg"
+      "image": "/assets/products/product-artwork-sheet.webp",
+      "artCell": 0
     },
     {
       "id": "zrax-nonroot",
@@ -87,7 +88,8 @@
           "price": 390
         }
       ],
-      "image": "/assets/products/zrax-nonroot.svg"
+      "image": "/assets/products/product-artwork-sheet.webp",
+      "artCell": 1
     },
     {
       "id": "br-mods-pc",
@@ -113,7 +115,8 @@
           "price": 2520
         }
       ],
-      "image": "/assets/products/br-mods-pc.svg"
+      "image": "/assets/products/product-artwork-sheet.webp",
+      "artCell": 2
     },
     {
       "id": "drip-wire",
@@ -125,7 +128,7 @@
       ],
       "description": "DRIP WIRE access for Android and iOS. Choose a duration that fits your needs.",
       "badge": "Safe Version",
-      "image": "/assets/products/drip-wire.svg",
+      "image": "/assets/products/product-artwork-sheet.webp",
       "variants": [
         {
           "id": "drip-6h",
@@ -152,7 +155,8 @@
           "label": "30 Days",
           "price": 1370
         }
-      ]
+      ],
+      "artCell": 3
     },
     {
       "id": "br-mod-ff",
@@ -162,7 +166,8 @@
       "description": "BR MOD Free Fire panel. Price confirmation required.",
       "badge": "BR MOD",
       "priceStatus": "quote",
-      "image": "/assets/products/br-mod-ff.svg"
+      "image": "/assets/products/product-artwork-sheet.webp",
+      "artCell": 4
     },
     {
       "id": "dripclient-nonroot",
@@ -172,7 +177,8 @@
       "description": "Non-root access listing. Contact support for current pricing.",
       "badge": "Non-root",
       "priceStatus": "quote",
-      "image": "/assets/products/dripclient-nonroot.svg"
+      "image": "/assets/products/product-artwork-sheet.webp",
+      "artCell": 5
     },
     {
       "id": "dripclient-root",
@@ -182,7 +188,8 @@
       "description": "Root access listing. Contact support for current pricing.",
       "badge": "Root",
       "priceStatus": "quote",
-      "image": "/assets/products/dripclient-root.svg"
+      "image": "/assets/products/product-artwork-sheet.webp",
+      "artCell": 6
     },
     {
       "id": "dripclient-proxy",
@@ -192,7 +199,8 @@
       "description": "Proxy access listing. Contact support for current pricing.",
       "badge": "Proxy",
       "priceStatus": "quote",
-      "image": "/assets/products/dripclient-proxy.svg"
+      "image": "/assets/products/product-artwork-sheet.webp",
+      "artCell": 7
     },
     {
       "id": "hex-blade",
@@ -202,7 +210,8 @@
       "description": "Panel listing. Contact support for current pricing.",
       "badge": "Panel",
       "priceStatus": "quote",
-      "image": "/assets/products/hex-blade.svg"
+      "image": "/assets/products/product-artwork-sheet.webp",
+      "artCell": 8
     },
     {
       "id": "hg-cheats",
@@ -212,7 +221,8 @@
       "description": "Panel listing. Contact support for current pricing.",
       "badge": "Panel",
       "priceStatus": "quote",
-      "image": "/assets/products/hg-cheats.svg"
+      "image": "/assets/products/product-artwork-sheet.webp",
+      "artCell": 9
     },
     {
       "id": "pato-team",
@@ -222,7 +232,8 @@
       "description": "Panel listing. Contact support for current pricing.",
       "badge": "Panel",
       "priceStatus": "quote",
-      "image": "/assets/products/pato-team.svg"
+      "image": "/assets/products/product-artwork-sheet.webp",
+      "artCell": 10
     },
     {
       "id": "prime-hook",
@@ -232,7 +243,8 @@
       "description": "Panel listing. Contact support for current pricing.",
       "badge": "Panel",
       "priceStatus": "quote",
-      "image": "/assets/products/prime-hook.svg"
+      "image": "/assets/products/product-artwork-sheet.webp",
+      "artCell": 11
     }
   ]
 }

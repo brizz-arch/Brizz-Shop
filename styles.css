@@ -582,3 +582,34 @@ body{background:#030405;color:#f5f5f7}
     object-position:center center!important;
   }
 }
+
+
+/* Product artwork sprite: each product receives its own unique 3x4 tile. */
+.product-art{
+  position:relative!important;
+  isolation:isolate!important;
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  aspect-ratio:2 / 1!important;
+  padding:0!important;
+  overflow:hidden!important;
+  border-radius:14px!important;
+  background:#08090d!important;
+}
+.product-art-image{
+  display:block!important;
+  position:absolute!important;
+  inset:auto!important;
+  left:var(--art-left,0%)!important;
+  top:var(--art-top,0%)!important;
+  width:300%!important;
+  height:400%!important;
+  max-width:none!important;
+  object-fit:fill!important;
+  object-position:center!important;
+  opacity:1!important;
+  visibility:visible!important;
+  z-index:0!important;
+}

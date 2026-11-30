@@ -72,7 +72,10 @@
       ).join("") : "";
       const productPlatforms = Array.isArray(product.platform) ? product.platform : [product.platform];
       const platformLabel = productPlatforms.join(" · ");
-      const artwork = product.image ? '<img class="product-art-image" src="' + product.image + '" alt="' + product.name + ' artwork" loading="lazy">' : '';
+      const artCell = Number.isInteger(product.artCell) ? Math.min(11, Math.max(0, product.artCell)) : 0;
+      const artLeft = -(artCell % 3) * 100;
+      const artTop = -Math.floor(artCell / 3) * 100;
+      const artwork = product.image ? '<img class="product-art-image" style="--art-left:' + artLeft + '%;--art-top:' + artTop + '%" src="' + product.image + '" alt="' + product.name + ' artwork" loading="lazy" decoding="async">' : '';
       const isMaintenance = product.status === "maintenance";
       const quoteOnly = !hasPricing && !isMaintenance;
       const quoteLink = 'https://t.me/BrizzXYeager?text=' + encodeURIComponent('Hi BRIZZ STORE, please share current availability and NPR price for ' + product.name + '.');
