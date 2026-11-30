@@ -75,12 +75,16 @@
         auth: { autoRefreshToken: true, persistSession: true, detectSessionInUrl: true }
       });
       let googleEnabled = null;
+      let walletBackendReady = null;
       try {
         const statusResponse = await fetch("/api/wallet/auth-status", { cache: "no-store" });
         const status = await statusResponse.json().catch(() => ({}));
-        if (statusResponse.ok && status.googleEnabled !== undefined) googleEnabled = status.googleEnabled;
+        if (statusResponse.ok) {
+          if (status.googleEnabled !== undefined) googleEnabled = status.googleEnabled;
+          if (status.walletBackendReady !== undefined) walletBackendReady = status.walletBackendReady;
+        }
       } catch (_) {}
-      return { client, config, googleEnabled };
+      return { client, config, googleEnabled, walletBackendReady };
     })().catch((error) => {
       bootstrapPromise = null;
       throw error;
