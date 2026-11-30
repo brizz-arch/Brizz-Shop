@@ -13,77 +13,64 @@
 </head>
 <body>
   <header class="site-header reference-header">
-    <a class="brand reference-brand" href="#home" aria-label="BRIZZ STORE home">
-      <span class="brand-mark"><b>B</b><i>♛</i></span>
-      <span class="brand-copy"><strong>BRIZZ <em>STORE</em></strong><small>PLAY · ENHANCE · DOMINATE</small></span>
+  <a class="brand reference-brand" href="#home" aria-label="BRIZZ STORE home">
+    <span class="brand-mark"><b>B</b><i>♛</i></span>
+    <span class="brand-copy"><strong>BRIZZ <em>STORE</em></strong><small>PLAY · ENHANCE · DOMINATE</small></span>
+  </a>
+  <nav class="desktop-nav reference-nav" aria-label="Main navigation">
+    <a class="nav-active" href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a>
+    <a href="#products"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.4L22 8H6"/><circle cx="10" cy="20" r="1.2"/><circle cx="18" cy="20" r="1.2"/></svg><span>Store</span></a>
+    <a href="/dashboard?view=wallet"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="15" rx="2"/><path d="M3 9h18M16 14h2M7 6V4a1 1 0 0 1 1-1h11"/></svg><span>Wallet</span></a>
+    <a href="/dashboard?view=leaderboard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v4a4 4 0 0 1-8 0zM8 6H4v2a4 4 0 0 0 4 4M16 6h4v2a4 4 0 0 1-4 4M12 12v5m-5 4h10m-8-4h6v4H9z"/></svg><span>Leaderboard</span></a>
+    <a href="/dashboard?view=referrals"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1M16 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5v1"/></svg><span>Referrals</span></a>
+    <a href="https://t.me/BrizzXYeager" target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13v-2a8 8 0 0 1 16 0v2M4 13H3a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h2v-8H4zm16 0h1a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-2v-8h1zM12 21h3"/></svg><span>Support</span></a>
+  </nav>
+  <div class="header-actions reference-actions">
+    <button class="cart-trigger header-icon-button" id="open-cart" type="button" aria-label="Open cart" title="Cart">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.4L22 8H6"/><circle cx="10" cy="20" r="1.2"/><circle cx="18" cy="20" r="1.2"/></svg><span id="cart-count">0</span>
+    </button>
+    <span class="header-separator" aria-hidden="true"></span>
+    <button class="notification-button header-icon-button" id="open-notifications" type="button" aria-label="Notifications and order updates" title="Notifications">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><i class="notification-dot"></i>
+    </button>
+    <a class="account-link" id="account-link" href="#account-dialog" aria-label="Your account">
+      <span class="account-avatar" id="account-avatar"><b id="account-avatar-initial" hidden>B</b><img id="account-avatar-image" src="/assets/owner/brizz-owner.webp" alt="BRIZZ member profile"></span>
+      <span id="account-label" class="sr-only">Sign in</span>
     </a>
-    <nav class="desktop-nav reference-nav" aria-label="Main navigation">
-      <a class="nav-active" href="#home">⌂ <span>Home</span></a>
-      <a href="#products">🛒 <span>Store</span></a>
-      <a href="/dashboard?view=wallet">▣ <span>Wallet</span></a>
-      <a href="/dashboard?view=leaderboard">♜ <span>Leaderboard</span></a>
-      <a href="/dashboard?view=referrals">♧ <span>Referrals</span></a>
-      <a href="https://t.me/BrizzXYeager" target="_blank" rel="noreferrer">♧ <span>Support</span></a>
-    </nav>
-    <div class="header-actions reference-actions">
-      <a class="account-link" id="account-link" href="#account-dialog"><span class="account-avatar" id="account-avatar"><b id="account-avatar-initial">B</b><img id="account-avatar-image" alt="" hidden></span><span id="account-label">Sign in</span><span>↗</span></a>
-      <button class="header-signout" id="header-signout" type="button" hidden>Sign out</button>
-      <button class="cart-trigger" id="open-cart" type="button" aria-label="Open cart">Cart <span id="cart-count">0</span></button>
-    </div>
-    <button class="mobile-menu-toggle" id="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu"><span>☰</span> Menu</button>
-    <nav class="mobile-menu" id="mobile-menu" hidden aria-label="Mobile navigation">
-      <a href="#home">Home <span>↘</span></a>
-      <a href="#products">Browse store <span>↘</span></a>
-      <a href="/dashboard?view=overview">My dashboard <span>↗</span></a>
-      <a href="/dashboard?view=wallet">Wallet & history <span>↗</span></a>
-      <a href="/dashboard?view=referrals">Referral program <span>↗</span></a>
-      <a href="/dashboard?view=leaderboard">Leaderboard <span>↗</span></a>
-      <a href="/dashboard?view=reseller">Become a reseller <span>↗</span></a>
-      <a href="https://t.me/BrizzXYeager" target="_blank" rel="noreferrer">Telegram support <span>↗</span></a>
-    </nav>
-  </header>
+    <button class="header-signout" id="header-signout" type="button" hidden>Sign out</button>
+  </div>
+  <button class="mobile-menu-toggle" id="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu"><span>☰</span> Menu</button>
+  <nav class="mobile-menu" id="mobile-menu" hidden aria-label="Mobile navigation">
+    <a href="#home">Home <span>↘</span></a>
+    <a href="#products">Browse store <span>↘</span></a>
+    <a href="/dashboard?view=overview">My dashboard <span>↗</span></a>
+    <a href="/dashboard?view=wallet">Wallet & history <span>↗</span></a>
+    <a href="/dashboard?view=referrals">Referral program <span>↗</span></a>
+    <a href="/dashboard?view=leaderboard">Leaderboard <span>↗</span></a>
+    <a href="/dashboard?view=reseller">Become a reseller <span>↗</span></a>
+    <a href="https://t.me/BrizzXYeager" target="_blank" rel="noreferrer">Telegram support <span>↗</span></a>
+  </nav>
+</header>
 
   <main id="home">
     <section class="reference-hero page-shell">
       <div class="reference-hero-art">
         <div class="hero-owner-portrait" id="hero-owner-portrait">
-          <div class="hero-owner-placeholder" id="hero-owner-placeholder"><span>B.</span><small>BRIZZ / OWNER</small></div>
-          <img id="owner-hero-photo" alt="BRIZZ STORE owner" hidden>
+          <img id="owner-hero-photo" src="/assets/owner/brizz-owner.webp" alt="BRIZZ STORE owner">
         </div>
         <div class="reference-hero-left"><span class="hero-script">Welcome to</span><strong>BRIZZ <em>STORE</em></strong><p>Premium Panels <b>·</b> Best Prices <b>·</b> Instant Service</p><div class="hero-indicators"><i></i><i></i><i></i></div></div>
-        <div class="reference-hero-trust"><span>♛</span><b>NEPAL<br>🇳🇵</b></div>
+        <div class="reference-hero-trust"><span>♛</span><b>Trusted by<br>Thousands</b><strong class="hero-nepal-flag">🇳🇵</strong></div>
       </div>
-    </section>
-
-    <section class="trust-strip page-shell">
-      <div><span class="trust-icon">◈</span><span><b>Transparent pricing</b><small>See the price before ordering</small></span></div>
-      <div><span class="trust-icon">⌁</span><span><b>Simple checkout</b><small>Send your order in a few steps</small></span></div>
-      <div><span class="trust-icon">↗</span><span><b>Human support</b><small>Confirmation through our team</small></span></div>
-    </section>
-
-    <section class="member-tools page-shell" id="member-tools">
-      <div class="eyebrow"><span class="eyebrow-line"></span> MORE INSIDE BRIZZ</div>
-      <div class="member-tools-heading"><h2>Your account.<br><span>More than a wallet.</span></h2><p>Everything customers need after joining BRIZZ STORE, in one member space.</p></div>
-      <div class="member-tools-grid">
-        <a href="/dashboard?view=wallet"><span>01 / WALLET</span><strong>Balance & history</strong><small>Top up manually, track spending and follow your orders.</small><i>↗</i></a>
-        <a href="/wallet?view=referrals"><span>02 / COMMUNITY</span><strong>Referrals & leaderboard</strong><small>Get your personal referral link and see the rankings.</small><i>↗</i></a>
-        <a href="/dashboard?view=reseller"><span>03 / RESELLER</span><strong>Become a reseller</strong><small>Apply for reseller access and unlock member pricing after approval.</small><i>↗</i></a>
-      </div>
-    </section>
-
-    <section class="products-section page-shell" id="products">
-      <div class="section-heading">
-        <div><div class="eyebrow"><span class="eyebrow-line"></span> THE COLLECTION</div><h2>Find your <span>plan.</span></h2></div>
-        <p>Pick a product, select a duration and add it to your cart. All prices are shown in Nepalese rupees.</p>
-      </div>
+    </section>\n\n    <section class="products-section page-shell" id="products">
+      <h2 class="sr-only">BRIZZ STORE product collection</h2>
       <div class="catalog-toolbar">
-        <label class="search-wrap"><span>⌕</span><input id="product-search" type="search" placeholder="Search products..." aria-label="Search products"></label>
         <div class="filter-tabs" role="group" aria-label="Filter products">
-          <button class="filter-tab active" data-filter="all" type="button">All plans</button>
-          <button class="filter-tab" data-filter="Android" type="button">Android</button>
-          <button class="filter-tab" data-filter="Windows PC" type="button">PC</button>
-          <button class="filter-tab" data-filter="iOS" type="button">iOS</button>
+          <button class="filter-tab active" data-filter="all" type="button"><span class="filter-icon">▦</span> All Products</button>
+          <button class="filter-tab" data-filter="Android" type="button"><span class="filter-icon">♟</span> Android</button>
+          <button class="filter-tab" data-filter="Windows PC" type="button"><span class="filter-icon">▣</span> PC</button>
+          <button class="filter-tab" data-filter="iOS" type="button"><span class="filter-icon apple-filter-icon">●</span> iOS</button>
         </div>
+        <label class="search-wrap"><span>⌕</span><input id="product-search" type="search" placeholder="Search products..." aria-label="Search products"></label>
       </div>
       <div class="product-grid" id="product-grid">
         <div class="loading-card">Loading the store...</div>
