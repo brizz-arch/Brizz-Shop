@@ -52,7 +52,8 @@
   function renderProducts() {
     const query = byId("product-search").value.trim().toLowerCase();
     const products = catalog.products.filter((product) => {
-      const matchesFilter = activeFilter === "all" || product.platform === activeFilter;
+      const productPlatforms = Array.isArray(product.platform) ? product.platform : [product.platform];
+      const matchesFilter = activeFilter === "all" || productPlatforms.includes(activeFilter);
       const text = (product.name + " " + product.description + " " + product.category).toLowerCase();
       return matchesFilter && text.includes(query);
     });
@@ -69,7 +70,8 @@
       const options = hasPricing ? product.variants.map((variant) =>
         '<option value="' + variant.id + '">' + variant.label + ' — ' + money(shownPrice(variant)) + '</option>'
       ).join("") : "";
-      const platformCode = product.platform === "Android" ? "A" : product.platform === "Windows PC" ? "PC" : "iOS";
+      const productPlatforms = Array.isArray(product.platform) ? product.platform : [product.platform];
+      const platformLabel = productPlatforms.join(" · ");
       const artwork = product.image ? '<img class="product-art-image" src="' + product.image + '" alt="' + product.name + ' artwork" loading="lazy">' : '';
       const isMaintenance = product.status === "maintenance";
       const quoteOnly = !hasPricing && !isMaintenance;
@@ -83,8 +85,8 @@
             '<div class="product-purchase"><div class="product-price" id="price-' + product.id + '">' + money(first.price) + '<small>Selected plan</small></div>' +
             '<button class="add-button" type="button" data-add="' + product.id + '">Add to cart</button></div>';
       return '<article class="product-card reference-product-card ' + (isMaintenance ? 'is-maintenance' : '') + (quoteOnly ? ' is-quote' : '') + '" data-product="' + product.id + '">' +
-        '<div class="product-art ' + (product.platform === "Windows PC" ? "product-art-pc" : product.platform === "iOS" ? "product-art-ios" : "product-art-android") + '">' + artwork + '</div>' +
-        '<div class="product-info"><div class="product-card-head"><span class="product-badge">' + (isMaintenance ? 'Maintenance' : product.platform) + '</span><span class="product-category">' + product.category + '</span></div>' +
+        '<div class="product-art ' + (productPlatforms.includes("Windows PC") ? "product-art-pc" : productPlatforms.includes("Android") ? "product-art-android" : "product-art-ios") + '">' + artwork + '</div>' +
+        '<div class="product-info"><div class="product-card-head"><span class="product-badge">' + (isMaintenance ? 'Maintenance' : platformLabel) + '</span><span class="product-category">' + product.category + '</span></div>' +
         '<h3>' + product.name + '</h3><p>' + product.description + '</p>' +
         '<div class="product-rating"><span>★★★★★</span><small>BRIZZ STORE</small></div>' +
         purchase + '</div></article>';
