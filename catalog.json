@@ -119,8 +119,11 @@
       "id": "drip-wire",
       "name": "DRIP WIRE",
       "category": "FF Proxy",
-      "platform": "Android",
-      "description": "Safe Version access plans. Choose a duration that fits your needs.",
+      "platform": [
+        "Android",
+        "iOS"
+      ],
+      "description": "DRIP WIRE access for Android and iOS. Choose a duration that fits your needs.",
       "badge": "Safe Version",
       "image": "/assets/products/drip-wire.svg",
       "variants": [
@@ -192,16 +195,6 @@
       "image": "/assets/products/dripclient-proxy.svg"
     },
     {
-      "id": "hex-blade",
-      "name": "HEX BLADE",
-      "platform": "Android",
-      "category": "Android Panel",
-      "description": "Panel listing. Contact support for current pricing.",
-      "badge": "Panel",
-      "priceStatus": "quote",
-      "image": "/assets/products/hex-blade.svg"
-    },
-    {
       "id": "hg-cheats",
       "name": "HG CHEATS",
       "platform": "Android",
@@ -240,16 +233,6 @@
       "badge": "VIP",
       "priceStatus": "quote",
       "image": "/assets/products/tm-panel-vip.svg"
-    },
-    {
-      "id": "drip-wire-ios",
-      "name": "DRIP WIRE iOS",
-      "platform": "iOS",
-      "category": "iOS Panel",
-      "description": "iOS edition listing. Contact support to confirm availability and pricing.",
-      "badge": "iOS",
-      "priceStatus": "quote",
-      "image": "/assets/products/drip-wire-ios.svg"
     }
   ]
 }
