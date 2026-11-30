@@ -55,18 +55,15 @@
     if ($("signed-in-as")) $("signed-in-as").textContent = user.email || "Signed in";
     if ($("dashboard-user-name")) $("dashboard-user-name").textContent = displayName;
     const avatar = metadata.avatar_url || metadata.picture || metadata.photo_url || "";
+    const fallback = "/assets/owner/brizz-owner.webp";
     const image = $("dashboard-avatar-image");
     const initial = $("dashboard-avatar-initial");
-    if (image && initial) {
-      if (avatar.startsWith("https://") || avatar.startsWith("http://")) {
-        image.onload = () => { image.hidden = false; initial.hidden = true; };
-        image.onerror = () => { image.hidden = true; initial.hidden = false; };
-        image.src = avatar;
-      } else {
-        image.hidden = true;
-        initial.hidden = false;
-      }
+    if (image) {
+      image.onerror = () => { image.onerror = null; image.src = fallback; image.hidden = false; };
+      image.hidden = false;
+      image.src = avatar.startsWith("https://") || avatar.startsWith("http://") ? avatar : fallback;
     }
+    if (initial) initial.hidden = true;
     activateAccountView(new URLSearchParams(location.search).get("view") || "overview");
     if (!sameUser) {
       loadWallet();
