@@ -316,26 +316,37 @@
       } catch(_) {}
     });
     try {
-      const walletConfigResponse = await fetch("/api/wallet/config", { cache: "no-store" });
-      const walletConfig = await walletConfigResponse.json().catch(() => ({}));
-      if (walletConfigResponse.ok && walletConfig.supabaseUrl && walletConfig.supabaseAnonKey && window.supabase && window.supabase.createClient) {
-        walletClient = window.supabase.createClient(walletConfig.supabaseUrl, walletConfig.supabaseAnonKey);
-        const auth = await walletClient.auth.getSession();
-        const session = auth.data && auth.data.session;
-        updateHeaderAccount(session);
-        walletClient.auth.onAuthStateChange((_event, nextSession) => updateHeaderAccount(nextSession));
-        byId("account-auth-submit").disabled = false;
-        byId("account-google-signin").disabled = false;
-        if(session) {
-          const profileResponse=await fetch("/api/wallet/account",{headers:{Authorization:"Bearer "+session.access_token}});
-          if(profileResponse.ok) {
-            const profileData=await profileResponse.json();
-            if(profileData.profile && profileData.profile.reseller_status==="approved") resellerDiscountPercent=Number(profileData.discountPercent||10);
-          }
+      if (!window.brizzAuth || typeof window.brizzAuth.bootstrap !== "function") {
+        throw new Error("The BRIZZ account loader did not load. Refresh the page.");
+      }
+      const accountBoot = await window.brizzAuth.bootstrap();
+      walletClient = accountBoot.client;
+      const auth = await walletClient.auth.getSession();
+      if (auth.error) throw auth.error;
+      const session = auth.data && auth.data.session;
+      updateHeaderAccount(session);
+      walletClient.auth.onAuthStateChange((_event, nextSession) => updateHeaderAccount(nextSession));
+      byId("account-auth-submit").disabled = false;
+      const googleButton = byId("account-google-signin");
+      googleButton.disabled = accountBoot.googleEnabled === false;
+      if (accountBoot.googleEnabled === false) {
+        accountAuthMessage("Email account creation is ready. Google sign-in still needs to be enabled in Supabase Auth.");
+      } else if (accountBoot.googleEnabled === null) {
+        accountAuthMessage("Account service connected. Google provider status could not be checked; try Google and read any returned error.");
+      } else {
+        accountAuthMessage("");
+      }
+      if(session) {
+        const profileResponse=await fetch("/api/wallet/account",{headers:{Authorization:"Bearer "+session.access_token}});
+        if(profileResponse.ok) {
+          const profileData=await profileResponse.json();
+          if(profileData.profile && profileData.profile.reseller_status==="approved") resellerDiscountPercent=Number(profileData.discountPercent||10);
         }
       }
     } catch (error) {
-      accountAuthMessage("Sign-in connection unavailable: " + (error.message || "Please refresh and try again."));
+      byId("account-auth-submit").disabled = true;
+      byId("account-google-signin").disabled = true;
+      accountAuthMessage("Account setup error: " + (error.message || "Please refresh and try again."));
     }
     try {
       const response = await fetch("/catalog.json", { cache: "no-cache" });
