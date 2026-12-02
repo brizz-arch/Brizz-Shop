@@ -29,10 +29,12 @@
       <form id="auth-form">
         <label>Email address<input id="auth-email" type="email" autocomplete="email" required maxlength="180" placeholder="you@example.com"></label>
         <label>Password<input id="auth-password" type="password" autocomplete="current-password" required minlength="8" maxlength="128" placeholder="At least 8 characters"></label>
+        <div class="captcha-container" id="wallet-captcha"></div>
         <button class="primary-button" id="auth-submit" type="submit">Sign in <span>→</span></button>
       </form>
       <button class="google-button" id="google-signin" type="button">Continue with Google</button>
       <button class="text-button" id="toggle-auth" type="button">New here? Create an account</button>
+      <button class="text-button" id="resend-verification" type="button" hidden>Resend verification email</button>
       <p class="message" id="auth-message" role="status" aria-live="polite"></p>
     </section>
 
