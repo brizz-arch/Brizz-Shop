@@ -319,7 +319,17 @@
         }, 1000);
       } catch (error) {
         accountAuthMessage(authBoot && authBoot.friendlyAuthError ? authBoot.friendlyAuthError(error) : (error.message || "Could not resend verification email."));
-        button.disabled = false;
+        if (/rate limit|too many requests/i.test(error.message || "")) {
+          let remaining = 60;
+          button.disabled = true;
+          button.textContent = "Resend available in 60s";
+          clearInterval(accountResendTimer);
+          accountResendTimer = setInterval(() => {
+            remaining -= 1;
+            if (remaining <= 0) { clearInterval(accountResendTimer); button.disabled = false; button.textContent = "Resend verification email"; }
+            else button.textContent = "Resend available in " + remaining + "s";
+          }, 1000);
+        } else button.disabled = false;
       }
     });
     byId("account-auth-toggle").addEventListener("click", () => {
