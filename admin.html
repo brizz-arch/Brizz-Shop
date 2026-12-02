@@ -28,10 +28,21 @@
     </section>
     <section id="admin-panel" class="hidden">
       <div class="dashboard-top"><div><div class="eyebrow">STORE MANAGEMENT</div><h2>Dashboard</h2><p class="muted" id="admin-identity"></p></div><div><button class="ghost-button" id="reload-requests" type="button">Refresh</button> <button class="ghost-button" id="admin-signout" type="button">Sign out</button></div></div>
+      <div class="admin-overview" aria-label="Store overview">
+        <article class="admin-metric"><span>ORDERS</span><strong id="metric-orders">—</strong><small>All recent orders</small></article>
+        <article class="admin-metric"><span>AWAITING PAYMENT</span><strong id="metric-pending">—</strong><small>Need review</small></article>
+        <article class="admin-metric"><span>COMPLETED</span><strong id="metric-completed">—</strong><small>Delivered orders</small></article>
+        <article class="admin-metric"><span>TOP-UPS TO REVIEW</span><strong id="metric-topups">—</strong><small>Manual verification</small></article>
+      </div>
       <div class="admin-tabs" role="tablist" aria-label="Admin sections">
         <button class="admin-tab active" type="button" data-admin-tab="orders">Customer orders</button>
         <button class="admin-tab" type="button" data-admin-tab="wallet">Wallet top-ups</button>
         <button class="admin-tab" type="button" data-admin-tab="resellers">Resellers</button>
+      </div>
+      <div class="admin-tools">
+        <label class="admin-search-label" for="admin-search">Search current section</label>
+        <input id="admin-search" type="search" placeholder="Search orders, customers, references…" autocomplete="off">
+        <span id="admin-result-count" class="muted">Showing latest records</span>
       </div>
       <section class="admin-section" id="orders-section"><div class="section-subhead"><h3>Recent orders</h3><span>Latest 100</span></div><div id="orders-list" class="admin-list"><div class="panel muted">Loading orders...</div></div></section>
       <section class="admin-section hidden" id="wallet-section"><div class="section-subhead"><h3>Pending top-ups</h3><span>Verify before approving</span></div><div id="pending-list" class="admin-list"><div class="panel muted">Loading requests...</div></div></section>
