@@ -116,8 +116,25 @@
           </div>
           <label>Top-up amount (NPR)<input id="topup-amount" type="number" inputmode="numeric" min="50" max="50000" step="1" placeholder="Enter 50–50,000" required></label>
           <div class="limits">Minimum NPR 50 <span>·</span> Maximum NPR 50,000</div>
-          <label>Payment method<select id="payment-method"><option value="">Choose method</option><option>eSewa</option><option>Khalti</option><option>QR / Bank transfer</option></select></label>
-          <div class="payment-instructions" id="payment-instructions"><span class="muted">Choose a payment method to view the store's payment instructions.</span></div>
+          <label for="payment-method">Payment method</label>
+          <select id="payment-method" required>
+            <option value="">Choose a payment method</option>
+            <option value="eSewa">eSewa QR</option>
+            <option value="QR / Bank transfer">Prime Bank QR</option>
+          </select>
+          <div class="payment-qr-grid" id="payment-qr-grid" aria-label="Official BRIZZ STORE payment QR codes">
+            <article class="payment-qr-card" data-payment-qr="eSewa">
+              <div class="payment-qr-title">eSewa</div>
+              <img src="/assets/payments/esewa-qr.png?v=20261202" alt="eSewa payment QR code" width="630" height="630" loading="eager" decoding="async">
+              <p class="payment-qr-error" hidden>QR image could not load. Refresh the page or contact support.</p>
+            </article>
+            <article class="payment-qr-card" data-payment-qr="QR / Bank transfer">
+              <div class="payment-qr-title">Prime Bank</div>
+              <img src="/assets/payments/prime-bank-qr.png?v=20261202" alt="Prime Bank payment QR code" width="625" height="625" loading="eager" decoding="async">
+              <p class="payment-qr-error" hidden>QR image could not load. Refresh the page or contact support.</p>
+            </article>
+          </div>
+          <div class="payment-instructions" id="payment-instructions" aria-live="polite">Both official QR codes are displayed above. Choose the payment method you used, then upload your receipt.</div>
           <label>Payment screenshot / receipt<input id="payment-proof" type="file" accept="image/png,image/jpeg,image/webp" required></label>
           <p class="limits">Image only · Maximum 5 MB · Do not upload passwords or private account details.</p>
           <button class="primary-button" id="submit-topup" type="button">Submit top-up request <span>→</span></button>
