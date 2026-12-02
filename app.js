@@ -284,8 +284,14 @@
             accountAuthMessage("Account created. Check your inbox and confirm your email before signing in. You can request another email below if needed.", true);
           }
         } else {
-          const result = await walletClient.auth.signInWithPassword({ email, password });
+          const captchaToken = authBoot && authBoot.getCaptchaToken ? authBoot.getCaptchaToken("account-captcha") : null;
+          const result = await walletClient.auth.signInWithPassword({
+            email,
+            password,
+            options: { ...(captchaToken ? { captchaToken } : {}) }
+          });
           if (result.error) throw result.error;
+          if (authBoot && authBoot.resetCaptcha) authBoot.resetCaptcha("account-captcha");
           updateHeaderAccount(result.data.session);
           byId("account-dialog").close();
           location.assign("/dashboard?view=overview");
