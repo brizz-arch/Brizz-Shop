@@ -50,14 +50,16 @@
   function exportOrders() {
     const rows = [["Order ID","Customer","Contact","Total NPR","Payment","Status","Created"]];
     adminData.orders.forEach(item => rows.push([item.order_id,item.customer_name,item.customer_contact,item.total_npr,item.payment_preference,item.status,item.created_at]));
-    const csv = rows.map(row => row.map(value => '"' + String(value ?? "").replace(/"/g,'""') + '"').join(",")).join("\\r\\n");
+    const csv = rows.map(row => row.map(value => '"' + String(value ?? "").replace(/"/g,'""') + '"').join(",")).join("\\r\
+");
     const url = URL.createObjectURL(new Blob([csv], {type:"text/csv;charset=utf-8"}));
     const link = document.createElement("a"); link.href=url; link.download="brizz-store-orders.csv"; link.click(); URL.revokeObjectURL(url);
   }
   async function loadRequests() {
     $("pending-list").innerHTML = '<div class="panel muted">Loading pending deposits...</div>';
     try {
-      const data = await request("/api/admin/wallet-pending");\n      adminData.topups = data.requests || []; updateMetrics();
+      const data = await request("/api/admin/wallet-pending");
+      adminData.topups = data.requests || []; updateMetrics();
       if (!data.requests.length) {
         $("pending-list").innerHTML = '<div class="panel muted">No pending wallet top-ups. You are all caught up.</div>';
         return;
@@ -71,7 +73,8 @@
           '<div class="review-actions"><button type="button" class="approve-button" data-action="approve" ' + (!item.proof_url ? "disabled" : "") + '>Approve & credit wallet</button><button type="button" class="reject-button" data-action="reject">Reject</button></div>' +
           '</article>';
       }).join("");
-      document.querySelectorAll("[data-action]").forEach((button) => button.addEventListener("click", reviewRequest));\n      applyAdminSearch();
+      document.querySelectorAll("[data-action]").forEach((button) => button.addEventListener("click", reviewRequest));
+      applyAdminSearch();
     } catch (error) {
       $("pending-list").innerHTML = '<div class="panel muted">' + safe(error.message) + '</div>';
     }
@@ -83,12 +86,14 @@
   async function loadResellers() {
     $("reseller-list").innerHTML='<div class="panel muted">Loading reseller applications...</div>';
     try {
-      const data=await request("/api/admin/resellers");\n      adminData.resellers = data.applications || [];
+      const data=await request("/api/admin/resellers");
+      adminData.resellers = data.applications || [];
       if(!data.applications.length){$("reseller-list").innerHTML='<div class="panel muted">No pending reseller applications.</div>';return;}
       $("reseller-list").innerHTML=data.applications.map(item=>
         '<article class="panel review-card" data-reseller-id="'+safe(item.user_id)+'"><div class="review-head"><div><div class="eyebrow">RESELLER APPLICATION</div><h3>'+safe(item.display_name||"BRIZZ Member")+'</h3><p class="muted">'+safe(item.user_id)+'</p><p class="review-date">Applied '+safe(dateLabel(item.reseller_applied_at))+'</p></div><span class="status">PENDING</span></div><div class="review-actions"><button type="button" data-reseller-action="approve">Approve reseller</button><button type="button" data-reseller-action="reject">Reject</button></div></article>'
       ).join("");
-      document.querySelectorAll("[data-reseller-action]").forEach(button=>button.addEventListener("click",reviewReseller));\n      applyAdminSearch();
+      document.querySelectorAll("[data-reseller-action]").forEach(button=>button.addEventListener("click",reviewReseller));
+      applyAdminSearch();
     } catch(error){$("reseller-list").innerHTML='<div class="panel muted">'+safe(error.message)+'</div>';}
   }
   async function reviewReseller(event){
@@ -102,7 +107,8 @@
   async function loadOrders() {
     $("orders-list").innerHTML = '<div class="panel muted">Loading customer orders...</div>';
     try {
-      const data = await request("/api/admin/orders");\n      adminData.orders = data.orders || []; updateMetrics();
+      const data = await request("/api/admin/orders");
+      adminData.orders = data.orders || []; updateMetrics();
       if (!data.orders || !data.orders.length) {
         $("orders-list").innerHTML = '<div class="panel muted">No customer orders yet.</div>';
         return;
@@ -128,7 +134,8 @@
           (actions ? '<div class="order-actions">' + actions + '</div>' : '') +
           '</article>';
       }).join("");
-      document.querySelectorAll("[data-order-status]").forEach((button) => button.addEventListener("click", updateOrderStatus));\n      applyAdminSearch();
+      document.querySelectorAll("[data-order-status]").forEach((button) => button.addEventListener("click", updateOrderStatus));
+      applyAdminSearch();
     } catch (error) {
       $("orders-list").innerHTML = '<div class="panel muted">' + safe(error.message) + '</div>';
     }
@@ -155,10 +162,13 @@
     }
   }
   function activateAdminTab(tab) {
-    activeTab = tab;\n    document.querySelectorAll("[data-admin-tab]").forEach((button) => button.classList.toggle("active", button.dataset.adminTab === tab));
+    activeTab = tab;
+    document.querySelectorAll("[data-admin-tab]").forEach((button) => button.classList.toggle("active", button.dataset.adminTab === tab));
     $("orders-section").classList.toggle("hidden", tab !== "orders");
     $("wallet-section").classList.toggle("hidden", tab !== "wallet");
-    $("resellers-section").classList.toggle("hidden", tab !== "resellers");\n    if ($("admin-search")) $("admin-search").value = "";\n    applyAdminSearch();
+    $("resellers-section").classList.toggle("hidden", tab !== "resellers");
+    if ($("admin-search")) $("admin-search").value = "";
+    applyAdminSearch();
   }
   async function reloadDashboard() {
     await Promise.all([loadOrders(), loadRequests(), loadResellers()]);
@@ -209,7 +219,9 @@
         $("admin-auth-message").textContent = error.message || "Sign in failed.";
       } finally { $("login-button").disabled = false; }
     });
-    $("reload-requests").addEventListener("click", reloadDashboard);\n    $("admin-search").addEventListener("input", applyAdminSearch);\n    $("export-orders").addEventListener("click", exportOrders);
+    $("reload-requests").addEventListener("click", reloadDashboard);
+    $("admin-search").addEventListener("input", applyAdminSearch);
+    $("export-orders").addEventListener("click", exportOrders);
     document.querySelectorAll("[data-admin-tab]").forEach((button) => button.addEventListener("click", () => activateAdminTab(button.dataset.adminTab)));
     $("admin-signout").addEventListener("click", async () => { await supabase.auth.signOut(); session = null; $("admin-auth").classList.remove("hidden"); $("admin-panel").classList.add("hidden"); });
   }
