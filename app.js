@@ -143,6 +143,9 @@
   function openDialog(id) {
     const dialog = byId(id);
     if (dialog && !dialog.open) dialog.showModal();
+    if (id === "account-dialog" && authBoot && authBoot.mountCaptcha) {
+      authBoot.mountCaptcha("account-captcha").catch(() => accountAuthMessage("Security check could not load. Refresh and try again."));
+    }
   }
   function closeDialog(id) {
     const dialog = byId(id);
@@ -289,6 +292,7 @@
         }
       } catch (error) {
         if (authBoot && authBoot.resetCaptcha) authBoot.resetCaptcha("account-captcha");
+        if (accountIsSignup || /email not confirmed|rate limit|already registered/i.test(error.message || "")) byId("account-resend-verification").hidden = false;
         accountAuthMessage(authBoot && authBoot.friendlyAuthError ? authBoot.friendlyAuthError(error) : (error.message || "Could not sign in. Please try again."));
       } finally {
         button.disabled = false;
