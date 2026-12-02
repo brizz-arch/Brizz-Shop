@@ -236,3 +236,13 @@
  .leaderboard-row b{font-size:10px}
  .referral-code{font-size:22px;letter-spacing:1.5px;padding:15px 9px}
 }
+
+/* Always-visible wallet payment QR codes */
+.payment-qr-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:15px 0}
+.payment-qr-card{min-width:0;padding:13px;border:1px solid #343b46;border-radius:12px;background:linear-gradient(160deg,#181c24,#0d1015);text-align:center;transition:border-color .18s,box-shadow .18s}
+.payment-qr-card.is-selected{border-color:#e13d4c;box-shadow:0 0 0 1px #e13d4c33,0 10px 28px #0005}
+.payment-qr-title{color:#f4f5f7;font:700 13px "Space Grotesk";letter-spacing:.5px;margin-bottom:10px}
+.payment-qr-card img{display:block;width:100%;max-width:260px;aspect-ratio:1/1;object-fit:contain;margin:0 auto;border:7px solid #fff;border-radius:8px;background:#fff}
+.payment-qr-error{color:#f09aa2;font-size:10px}
+.payment-instructions{margin-top:12px}
+@media(max-width:520px){.payment-qr-grid{grid-template-columns:1fr}.payment-qr-card img{max-width:285px}}
