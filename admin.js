@@ -205,11 +205,29 @@
         session = next;
         $("admin-auth").classList.toggle("hidden", Boolean(session));
         $("admin-panel").classList.toggle("hidden", !session);
+        if (_event === "SIGNED_IN" && session) {
+          Promise.resolve().then(() => revealAdmin());
+        }
       });
     } catch (error) {
       $("admin-auth-message").textContent = error.message;
       $("login-button").disabled = true;
     }
+    $("admin-google-signin").addEventListener("click", async () => {
+      const button = $("admin-google-signin");
+      button.disabled = true;
+      $("admin-auth-message").textContent = "Opening Google sign-in...";
+      try {
+        const result = await supabase.auth.signInWithOAuth({
+          provider: "google",
+          options: { redirectTo: location.origin + "/admin" }
+        });
+        if (result.error) throw result.error;
+      } catch (error) {
+        $("admin-auth-message").textContent = error.message || "Google sign-in failed.";
+        button.disabled = false;
+      }
+    });
     $("admin-login").addEventListener("submit", async (event) => {
       event.preventDefault();
       $("login-button").disabled = true;
