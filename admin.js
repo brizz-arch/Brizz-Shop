@@ -209,7 +209,7 @@
         $("admin-auth-message").textContent = error.message || "Sign in failed.";
       } finally { $("login-button").disabled = false; }
     });
-    $("reload-requests").addEventListener("click", reloadDashboard);\n    $("admin-search").addEventListener("input", applyAdminSearch);
+    $("reload-requests").addEventListener("click", reloadDashboard);\n    $("admin-search").addEventListener("input", applyAdminSearch);\n    $("export-orders").addEventListener("click", exportOrders);
     document.querySelectorAll("[data-admin-tab]").forEach((button) => button.addEventListener("click", () => activateAdminTab(button.dataset.adminTab)));
     $("admin-signout").addEventListener("click", async () => { await supabase.auth.signOut(); session = null; $("admin-auth").classList.remove("hidden"); $("admin-panel").classList.add("hidden"); });
   }
