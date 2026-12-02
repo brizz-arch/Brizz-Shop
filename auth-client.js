@@ -145,7 +145,7 @@
           if (status.walletBackendReady !== undefined) walletBackendReady = status.walletBackendReady;
         }
       } catch (_) {}
-      const captchaMounts = ["wallet-captcha", "account-captcha"];
+      const captchaMounts = ["wallet-captcha"];
       await Promise.all(captchaMounts.map((id) => mountCaptcha(id).catch((error) => {
         const node = document.getElementById(id);
         if (node) node.textContent = "Security check unavailable. Refresh the page and try again.";
@@ -154,6 +154,7 @@
         client, config, googleEnabled, walletBackendReady,
         getCaptchaToken: takeCaptchaToken,
         resetCaptcha,
+        mountCaptcha,
         friendlyAuthError
       };
     })().catch((error) => {
