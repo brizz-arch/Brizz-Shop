@@ -358,6 +358,10 @@
       const setupNotes = [];
       if (accountBoot.googleEnabled === false) setupNotes.push("Google sign-in is not enabled in Supabase Auth yet.");
       if (accountBoot.walletBackendReady === false) setupNotes.push("Wallet, orders and profile services still need the server-side Supabase key in Vercel.");
+      if (config.payment && config.payment.topup_enabled === false) {
+        $("submit-topup").disabled = true;
+        message("topup-message", "Deposits are temporarily paused until the official eSewa and bank QR images are added. Please do not send money using any QR shown elsewhere.");
+      }
       if (setupNotes.length) message("auth-message", setupNotes.join(" "));
 
       supabase.auth.onAuthStateChange((_event, newSession) => {
