@@ -77,15 +77,16 @@
   function paymentInstructions(method) {
     const box = $("payment-instructions");
     if (!method) {
-      box.textContent = "Choose a payment method to view the store's payment instructions.";
+      box.textContent = "Choose a payment method to view the store's payment QR.";
       return;
     }
     const info = config.payment || {};
-    const keys = method === "eSewa" ? ["esewa_id", "esewa_name"] :
-      method === "Khalti" ? ["khalti_id", "khalti_name"] : ["bank_name", "bank_account_name", "bank_account_number"];
-    const fields = keys.map((key) => info[key] ? "<div><strong>" + key.replace(/_/g, " ") + ":</strong> " + escapeHtml(info[key]) + "</div>" : "").join("");
-    box.innerHTML = (info.qr_image_url ? '<img src="' + escapeAttr(info.qr_image_url) + '" alt="BRIZZ STORE payment QR">' : "") +
-      (fields || (info.instructions ? "<div>" + escapeHtml(info.instructions) + "</div>" : "<span class='muted'>Payment details have not been configured. Contact BRIZZ STORE support before sending money.</span>"));
+    const imageUrl = method === "eSewa" ? info.esewa_qr_image_url : info.bank_qr_image_url;
+    const alt = method === "eSewa" ? "eSewa payment QR" : "Bank payment QR";
+    box.innerHTML = imageUrl
+      ? '<img src="' + escapeAttr(imageUrl) + '" alt="' + alt + '">' +
+        '<div class="muted payment-qr-note">Scan the QR code and upload your payment receipt. Wallet credit is added after manual verification.</div>'
+      : "<span class='muted'>This payment QR is not configured yet. Contact BRIZZ STORE support before sending money.</span>";
   }
   function escapeHtml(value) {
     return String(value).replace(/[&<>"']/g, (c) => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
