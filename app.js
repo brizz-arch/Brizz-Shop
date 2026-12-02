@@ -305,8 +305,17 @@
       const button = byId("account-resend-verification");
       button.disabled = true;
       try {
-        const result = await walletClient.auth.resend({ type: "signup", email, options: { emailRedirectTo: location.origin + "/dashboard" } });
+        const captchaToken = authBoot && authBoot.getCaptchaToken ? authBoot.getCaptchaToken("account-captcha") : null;
+        const result = await walletClient.auth.resend({
+          type: "signup",
+          email,
+          options: {
+            emailRedirectTo: location.origin + "/dashboard",
+            ...(captchaToken ? { captchaToken } : {})
+          }
+        });
         if (result.error) throw result.error;
+        if (authBoot && authBoot.resetCaptcha) authBoot.resetCaptcha("account-captcha");
         sessionStorage.setItem("brizz_pending_verification_email", email);
         accountAuthMessage("If this address has a pending account, a fresh confirmation email has been requested. Check your inbox and spam folder.", true);
         let remaining = 60;
@@ -318,6 +327,7 @@
           else button.textContent = "Resend available in " + remaining + "s";
         }, 1000);
       } catch (error) {
+        if (authBoot && authBoot.resetCaptcha) authBoot.resetCaptcha("account-captcha");
         accountAuthMessage(authBoot && authBoot.friendlyAuthError ? authBoot.friendlyAuthError(error) : (error.message || "Could not resend verification email."));
         if (/rate limit|too many requests/i.test(error.message || "")) {
           let remaining = 60;
