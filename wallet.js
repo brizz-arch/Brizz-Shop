@@ -228,12 +228,22 @@
     const button = $("resend-verification");
     button.disabled = true;
     try {
-      const result = await supabase.auth.resend({ type: "signup", email, options: { emailRedirectTo: location.origin + "/dashboard" } });
+      const captchaToken = authBoot && authBoot.getCaptchaToken ? authBoot.getCaptchaToken("wallet-captcha") : null;
+      const result = await supabase.auth.resend({
+        type: "signup",
+        email,
+        options: {
+          emailRedirectTo: location.origin + "/dashboard",
+          ...(captchaToken ? { captchaToken } : {})
+        }
+      });
       if (result.error) throw result.error;
+      if (authBoot && authBoot.resetCaptcha) authBoot.resetCaptcha("wallet-captcha");
       sessionStorage.setItem("brizz_pending_verification_email", email);
       message("auth-message", "If this address has a pending account, a fresh confirmation email has been requested. Check your inbox and spam folder.", true);
       startResendCooldown(60);
     } catch (error) {
+      if (authBoot && authBoot.resetCaptcha) authBoot.resetCaptcha("wallet-captcha");
       message("auth-message", authErrorText(error));
       if (/rate limit|too many requests/i.test(error.message || "")) startResendCooldown(60);
       else button.disabled = false;
