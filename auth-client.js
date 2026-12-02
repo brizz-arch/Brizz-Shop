@@ -2,6 +2,66 @@
   "use strict";
 
   let bootstrapPromise = null;
+  let authConfig = null;
+  const captchaWidgets = new Map();
+  const captchaTokens = new Map();
+  let turnstilePromise = null;
+
+  function loadTurnstile() {
+    if (window.turnstile) return Promise.resolve();
+    if (turnstilePromise) return turnstilePromise;
+    turnstilePromise = new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+      script.async = true;
+      script.defer = true;
+      script.onload = () => window.turnstile ? resolve() : reject(new Error("Cloudflare security check did not initialize."));
+      script.onerror = () => reject(new Error("Could not load the Cloudflare security check. Check your connection."));
+      document.head.appendChild(script);
+    }).catch((error) => { turnstilePromise = null; throw error; });
+    return turnstilePromise;
+  }
+
+  async function mountCaptcha(containerId) {
+    if (!authConfig || !authConfig.turnstileSiteKey) return;
+    const container = document.getElementById(containerId);
+    if (!container || captchaWidgets.has(containerId)) return;
+    await loadTurnstile();
+    const id = window.turnstile.render(container, {
+      sitekey: authConfig.turnstileSiteKey,
+      theme: "dark",
+      callback: (token) => captchaTokens.set(containerId, token),
+      "expired-callback": () => captchaTokens.delete(containerId),
+      "error-callback": () => captchaTokens.delete(containerId)
+    });
+    captchaWidgets.set(containerId, id);
+  }
+
+  function takeCaptchaToken(containerId) {
+    if (!authConfig || !authConfig.turnstileSiteKey) return null;
+    const token = captchaTokens.get(containerId);
+    if (!token) throw new Error("Complete the Cloudflare security check before creating your account.");
+    captchaTokens.delete(containerId);
+    const widget = captchaWidgets.get(containerId);
+    if (widget && window.turnstile) window.turnstile.reset(widget);
+    return token;
+  }
+
+  function resetCaptcha(containerId) {
+    captchaTokens.delete(containerId);
+    const widget = captchaWidgets.get(containerId);
+    if (widget && window.turnstile) window.turnstile.reset(widget);
+  }
+
+  function friendlyAuthError(error) {
+    const raw = String(error && (error.message || error.code) || "Authentication failed.");
+    const lower = raw.toLowerCase();
+    if (lower.includes("email rate limit") || lower.includes("over_email_send_rate_limit")) return "Email sending is temporarily rate-limited. Please wait before requesting another verification email. We are setting up higher-capacity email delivery.";
+    if (lower.includes("email not confirmed")) return "Your email is not verified yet. Open the confirmation link sent to your inbox, then sign in again.";
+    if (lower.includes("otp_expired") || lower.includes("token has expired") || lower.includes("expired")) return "That confirmation link has expired. Request a fresh verification email below.";
+    if (lower.includes("captcha") || lower.includes("challenge")) return "The security check could not be verified. Complete it again and retry.";
+    return raw;
+  }
 
   function hasClient() {
     return Boolean(window.supabase && typeof window.supabase.createClient === "function");
@@ -70,6 +130,7 @@
       if (!config.supabaseUrl || !config.supabaseAnonKey) {
         throw new Error("Supabase URL or publishable key is missing from the production configuration.");
       }
+      authConfig = config;
       await loadSdk();
       const client = window.supabase.createClient(config.supabaseUrl, config.supabaseAnonKey, {
         auth: { autoRefreshToken: true, persistSession: true, detectSessionInUrl: true }
@@ -84,7 +145,17 @@
           if (status.walletBackendReady !== undefined) walletBackendReady = status.walletBackendReady;
         }
       } catch (_) {}
-      return { client, config, googleEnabled, walletBackendReady };
+      const captchaMounts = ["wallet-captcha", "account-captcha"];
+      await Promise.all(captchaMounts.map((id) => mountCaptcha(id).catch((error) => {
+        const node = document.getElementById(id);
+        if (node) node.textContent = "Security check unavailable. Refresh the page and try again.";
+      })));
+      return {
+        client, config, googleEnabled, walletBackendReady,
+        getCaptchaToken: takeCaptchaToken,
+        resetCaptcha,
+        friendlyAuthError
+      };
     })().catch((error) => {
       bootstrapPromise = null;
       throw error;
@@ -92,5 +163,5 @@
     return bootstrapPromise;
   }
 
-  window.brizzAuth = { bootstrap };
+  window.brizzAuth = { bootstrap, friendlyAuthError };
 })();
