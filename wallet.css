@@ -167,3 +167,25 @@
 .member-owner-portrait{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:flex-start;overflow:hidden;opacity:.95}
 .member-owner-portrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 43%;mask-image:linear-gradient(90deg,#000 0%,#000 67%,transparent 100%);filter:saturate(.9) contrast(1.04)}
 .member-owner-placeholder{display:none}
+
+
+/* BRIZZ STORE admin command centre */
+.admin-overview{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0 20px}
+.admin-metric{min-width:0;padding:17px 18px;border:1px solid #303743;border-radius:15px;background:radial-gradient(circle at 100% 0,#63253233,transparent 48%),linear-gradient(145deg,#191e26,#11151b);box-shadow:0 12px 30px #0003}
+.admin-metric span,.admin-metric small{display:block;color:#929aa6;font-size:9px;letter-spacing:1px}
+.admin-metric strong{display:block;margin:9px 0 4px;color:#fff;font:700 29px "Space Grotesk";letter-spacing:-1px}
+.admin-metric small{font-size:9px;letter-spacing:0;color:#707b89}
+.admin-tools{display:grid;grid-template-columns:auto minmax(180px,1fr) auto;align-items:center;gap:12px;margin:18px 0 15px;padding:12px 14px;border:1px solid #303743;border-radius:13px;background:#11151b}
+.admin-search-label{color:#aeb5c0;font-size:10px;font-weight:700;white-space:nowrap}
+.admin-tools input{width:100%;height:40px;padding:0 13px;border:1px solid #353d49;border-radius:9px;background:#090c11;color:#f4f5f7;font:500 11px "DM Sans";outline:none}
+.admin-tools input:focus{border-color:#a33b4c;box-shadow:0 0 0 3px #a33b4c22}
+.admin-tools #admin-result-count{font-size:9px;white-space:nowrap}
+.admin-tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:3px}
+.admin-tab{border:1px solid #343b46!important;border-radius:9px!important;background:#151a21!important;color:#aeb5c0!important;padding:11px 15px!important;font-size:10px!important;font-weight:700!important;white-space:nowrap}
+.admin-tab.active{border-color:#7d3441!important;background:linear-gradient(110deg,#3b2029,#1d2028)!important;color:#fff!important;box-shadow:inset 0 -2px #e34b5a}
+.admin-section .panel{border-radius:14px;border-color:#303743;background:linear-gradient(145deg,#171b22,#111419)}
+.admin-section .status{border-radius:99px;letter-spacing:.8px}
+.admin-section button:disabled{opacity:.48;cursor:not-allowed}
+.admin-section [hidden]{display:none!important}
+@media(max-width:760px){.admin-overview{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.admin-metric{padding:14px}.admin-metric strong{font-size:25px}.admin-tools{grid-template-columns:1fr;gap:7px}.admin-tools #admin-result-count{white-space:normal}}
+@media(max-width:420px){.admin-overview{gap:7px}.admin-metric{padding:12px}.admin-metric span{font-size:8px}.admin-metric strong{font-size:22px}.admin-metric small{font-size:8px}}
