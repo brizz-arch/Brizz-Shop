@@ -7,7 +7,7 @@
     new URLSearchParams(location.search).has("token_hash");
   if (currentPath === "/wallet" && !authCallback) {
     const params = new URLSearchParams(location.search);
-    if (!params.has("view")) params.set("view", "overview");
+    if (!params.has("view")) params.set("view", "wallet");
     location.replace("/dashboard?" + params.toString());
     return;
   }
