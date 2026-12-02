@@ -50,10 +50,13 @@
   function exportOrders() {
     const rows = [["Order ID","Customer","Contact","Total NPR","Payment","Status","Created"]];
     adminData.orders.forEach(item => rows.push([item.order_id,item.customer_name,item.customer_contact,item.total_npr,item.payment_preference,item.status,item.created_at]));
-    const csv = rows.map(row => row.map(value => '"' + String(value ?? "").replace(/"/g,'""') + '"').join(",")).join("\\r\
-");
+    const csv = rows.map(row => row.map(value => '"' + String(value ?? "").replace(/"/g,'""') + '"').join(",")).join(String.fromCharCode(13, 10));
     const url = URL.createObjectURL(new Blob([csv], {type:"text/csv;charset=utf-8"}));
-    const link = document.createElement("a"); link.href=url; link.download="brizz-store-orders.csv"; link.click(); URL.revokeObjectURL(url);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "brizz-store-orders.csv";
+    link.click();
+    URL.revokeObjectURL(url);
   }
   async function loadRequests() {
     $("pending-list").innerHTML = '<div class="panel muted">Loading pending deposits...</div>';
