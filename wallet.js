@@ -280,6 +280,7 @@
       }
     } catch (error) {
       if (authBoot && authBoot.resetCaptcha) authBoot.resetCaptcha("wallet-captcha");
+      if (isSignup || /email not confirmed|rate limit|already registered/i.test(error.message || "")) setResendVisible(true);
       message("auth-message", authErrorText(error));
     } finally {
       button.disabled = false;
