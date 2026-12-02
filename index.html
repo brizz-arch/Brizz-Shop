@@ -132,10 +132,12 @@
     <form id="account-auth-form">
       <label class="form-label">Email address<input id="account-auth-email" type="email" autocomplete="email" required maxlength="180" placeholder="you@example.com"></label>
       <label class="form-label">Password<input id="account-auth-password" type="password" autocomplete="current-password" required minlength="8" maxlength="128" placeholder="At least 8 characters"></label>
+      <div class="captcha-container" id="account-captcha"></div>
       <button class="button button-primary full-button" id="account-auth-submit" type="submit" disabled>Sign in <span>→</span></button>
     </form>
     <button class="google-button account-google-button" id="account-google-signin" type="button" disabled>Continue with Google</button>
     <button class="account-auth-toggle" id="account-auth-toggle" type="button">New here? Create an account</button>
+    <button class="account-auth-toggle" id="account-resend-verification" type="button" hidden>Resend verification email</button>
     <p class="form-message" id="account-auth-message" role="status" aria-live="polite"></p>
   </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
