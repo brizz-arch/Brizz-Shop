@@ -17,6 +17,8 @@
   let config = null;
   let user = null;
   let isSignup = false;
+  let authBoot = null;
+  let resendTimer = null;
   const presets = [500, 1000, 1500, 2000];
 
   function message(id, text, success) {
@@ -197,6 +199,47 @@
       osc.onended=()=>ctx.close();
     } catch(_) {}
   }
+  function setResendVisible(visible) {
+    const button = $("resend-verification");
+    if (button) button.hidden = !visible;
+  }
+  function startResendCooldown(seconds) {
+    const button = $("resend-verification");
+    if (!button) return;
+    clearInterval(resendTimer);
+    let remaining = seconds;
+    button.disabled = true;
+    button.textContent = "Resend available in " + remaining + "s";
+    resendTimer = setInterval(() => {
+      remaining -= 1;
+      if (remaining <= 0) {
+        clearInterval(resendTimer);
+        button.disabled = false;
+        button.textContent = "Resend verification email";
+      } else button.textContent = "Resend available in " + remaining + "s";
+    }, 1000);
+  }
+  function authErrorText(error) {
+    return authBoot && authBoot.friendlyAuthError ? authBoot.friendlyAuthError(error) : (error.message || "Could not authenticate.");
+  }
+  async function resendVerification() {
+    const email = $("auth-email").value.trim() || sessionStorage.getItem("brizz_pending_verification_email") || "";
+    if (!email) return message("auth-message", "Enter the email address you used to register first.");
+    const button = $("resend-verification");
+    button.disabled = true;
+    try {
+      const result = await supabase.auth.resend({ type: "signup", email, options: { emailRedirectTo: location.origin + "/dashboard" } });
+      if (result.error) throw result.error;
+      sessionStorage.setItem("brizz_pending_verification_email", email);
+      message("auth-message", "If this address has a pending account, a fresh confirmation email has been requested. Check your inbox and spam folder.", true);
+      startResendCooldown(60);
+    } catch (error) {
+      message("auth-message", authErrorText(error));
+      if (/rate limit|too many requests/i.test(error.message || "")) startResendCooldown(60);
+      else button.disabled = false;
+    }
+  }
+
   async function submitAuth(event) {
     event.preventDefault();
     if (!supabase || !supabase.auth) {
@@ -210,19 +253,24 @@
     message("auth-message", "");
     try {
       if (isSignup) {
+        const captchaToken = authBoot && authBoot.getCaptchaToken ? authBoot.getCaptchaToken("wallet-captcha") : null;
         const result = await supabase.auth.signUp({
           email, password,
           options: {
             data: { full_name: email.split("@")[0], name: email.split("@")[0] },
-            emailRedirectTo: location.origin + "/dashboard"
+            emailRedirectTo: location.origin + "/dashboard",
+            ...(captchaToken ? { captchaToken } : {})
           }
         });
+        if (authBoot && authBoot.resetCaptcha) authBoot.resetCaptcha("wallet-captcha");
         if (result.error) throw result.error;
         if (result.data.session) {
           message("auth-message", "Account created successfully.", true);
           showAccount(result.data.user);
         } else {
-          message("auth-message", "Almost done — check your inbox and confirm your email. Then sign in here; your dashboard will open automatically.", true);
+          sessionStorage.setItem("brizz_pending_verification_email", email);
+          setResendVisible(true);
+          message("auth-message", "Almost done — check your inbox and confirm your email. Once verified, sign in here. If the email does not arrive, you can request another below.", true);
         }
       } else {
         const result = await supabase.auth.signInWithPassword({ email, password });
@@ -231,7 +279,8 @@
         showAccount(result.data.user);
       }
     } catch (error) {
-      message("auth-message", error.message || "Could not authenticate.");
+      if (authBoot && authBoot.resetCaptcha) authBoot.resetCaptcha("wallet-captcha");
+      message("auth-message", authErrorText(error));
     } finally {
       button.disabled = false;
     }
@@ -282,6 +331,7 @@
         throw new Error("The BRIZZ account loader did not load. Refresh the page.");
       }
       const accountBoot = await window.brizzAuth.bootstrap();
+      authBoot = accountBoot;
       config = accountBoot.config;
       supabase = accountBoot.client;
       $("auth-submit").disabled = false;
@@ -304,6 +354,16 @@
       message("auth-message", "Account setup error: " + error.message);
     }
     $("auth-form").addEventListener("submit", submitAuth);
+    $("resend-verification").addEventListener("click", resendVerification);
+    const callbackParams = new URLSearchParams(location.search);
+    const callbackError = callbackParams.get("error_description") || callbackParams.get("error_code") || callbackParams.get("error");
+    if (callbackError) {
+      const decoded = callbackError.replace(/\+/g, " ");
+      message("auth-message", authErrorText({ message: decoded }), false);
+      if (/expired|otp/i.test(decoded)) setResendVisible(true);
+    } else if (sessionStorage.getItem("brizz_pending_verification_email")) {
+      setResendVisible(true);
+    }
     $("google-signin").addEventListener("click", async () => {
       if (!supabase || !supabase.auth) {
         message("auth-message", "Google sign-in is not ready because the account service is not configured.");
@@ -354,6 +414,7 @@
       $("auth-description").textContent = isSignup ? "Use your email to create a BRIZZ STORE account." : "Sign in to manage your wallet.";
       $("auth-submit").innerHTML = isSignup ? "Create account <span>→</span>" : "Sign in <span>→</span>";
       $("toggle-auth").textContent = isSignup ? "Already registered? Sign in" : "New here? Create an account";
+      $("resend-verification").hidden = true;
       $("auth-password").autocomplete = isSignup ? "new-password" : "current-password";
       message("auth-message", "");
     });
