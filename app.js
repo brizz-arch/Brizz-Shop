@@ -265,7 +265,7 @@
         const email = byId("account-auth-email").value.trim();
         const password = byId("account-auth-password").value;
         if (accountIsSignup) {
-          const result = await walletClient.auth.signUp({ email, password, options: { data: { full_name: email.split("@")[0], name: email.split("@")[0] }, emailRedirectTo: location.origin + "/dashboard" } });
+          const result = await walletClient.auth.signUp({ email, password, options: { data: { full_name: email.split("@")[0], name: email.split("@")[0] }, emailRedirectTo: "https://brizz-store.vercel.app/dashboard" } });
           if (result.error) throw result.error;
           if (result.data.session) {
             updateHeaderAccount(result.data.session);
@@ -300,7 +300,7 @@
     byId("account-google-signin").addEventListener("click", async () => {
       if (!walletClient || !walletClient.auth) return accountAuthMessage("Account service is not connected. Refresh and try again.");
       try {
-        const result = await walletClient.auth.signInWithOAuth({ provider: "google", options: { redirectTo: location.origin + "/dashboard" } });
+        const result = await walletClient.auth.signInWithOAuth({ provider: "google", options: { redirectTo: "https://brizz-store.vercel.app/dashboard" } });
         if (result.error) throw result.error;
       } catch (error) {
         accountAuthMessage(error.message || "Google sign-in could not start.");
