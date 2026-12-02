@@ -281,6 +281,7 @@
     } catch (error) {
       if (authBoot && authBoot.resetCaptcha) authBoot.resetCaptcha("wallet-captcha");
       if (isSignup || /email not confirmed|rate limit|already registered/i.test(error.message || "")) setResendVisible(true);
+      if (/rate limit|too many requests/i.test(error.message || "")) startResendCooldown(60);
       message("auth-message", authErrorText(error));
     } finally {
       button.disabled = false;
@@ -357,7 +358,8 @@
     $("auth-form").addEventListener("submit", submitAuth);
     $("resend-verification").addEventListener("click", resendVerification);
     const callbackParams = new URLSearchParams(location.search);
-    const callbackError = callbackParams.get("error_description") || callbackParams.get("error_code") || callbackParams.get("error");
+    const hashParams = new URLSearchParams(location.hash.replace(/^#/, ""));
+    const callbackError = callbackParams.get("error_description") || callbackParams.get("error_code") || callbackParams.get("error") || hashParams.get("error_description") || hashParams.get("error_code") || hashParams.get("error");
     if (callbackError) {
       const decoded = callbackError.replace(/\+/g, " ");
       message("auth-message", authErrorText({ message: decoded }), false);
