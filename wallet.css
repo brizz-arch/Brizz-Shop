@@ -189,3 +189,50 @@
 .admin-section [hidden]{display:none!important}
 @media(max-width:760px){.admin-overview{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.admin-metric{padding:14px}.admin-metric strong{font-size:25px}.admin-tools{grid-template-columns:1fr;gap:7px}.admin-tools #admin-result-count{white-space:normal}}
 @media(max-width:420px){.admin-overview{gap:7px}.admin-metric{padding:12px}.admin-metric span{font-size:8px}.admin-metric strong{font-size:22px}.admin-metric small{font-size:8px}}
+
+
+/* BRIZZ member sections — consistent premium surfaces and mobile polish */
+.account-view .eyebrow{color:#d47a86;letter-spacing:1.5px}
+.account-view h3{font:600 22px/1.2 "Space Grotesk";margin:9px 0 8px;color:#f4f5f7}
+.account-view .muted{line-height:1.65}
+.account-view label{display:block;margin:14px 0 7px;color:#c5cad2;font-size:10px;font-weight:700;letter-spacing:.25px}
+.account-view input,.account-view select,.account-view textarea{
+ width:100%;min-height:43px;margin-top:7px;padding:11px 13px;
+ border:1px solid #353d49;border-radius:9px;background:#0b0e13;color:#f4f5f7;
+ font:500 11px "DM Sans";outline:none;transition:border-color .18s,box-shadow .18s;
+}
+.account-view input:focus,.account-view select:focus,.account-view textarea:focus{border-color:#a94455;box-shadow:0 0 0 3px #a9445522}
+.account-view button{transition:transform .16s,border-color .16s,background .16s}
+.account-view button:active{transform:scale(.985)}
+.account-view .primary-button{min-height:43px;padding:0 17px}
+.account-view .ghost-button{border:1px solid #454d59;border-radius:9px;background:#171c24;color:#e7e9ed;padding:10px 13px;font:700 10px "DM Sans"}
+.account-view .ghost-button:hover{border-color:#a94455;background:#25181e}
+.account-view .message{min-height:18px;margin-top:10px;font-size:10px}
+.order-history-panel,.account-view [class*="referral"],.account-view .leaderboard-list{min-width:0}
+.customer-order{padding:16px;border:1px solid #303743;border-radius:13px;background:#11161d;margin-top:10px}
+.customer-order-top{gap:12px}
+.customer-order-top strong{font:700 12px "Space Grotesk";letter-spacing:.3px}
+.customer-order-items{padding:12px 0;color:#b5bdc8;font-size:10px;line-height:1.8}
+.customer-order-total{display:flex;align-items:center;justify-content:space-between;padding-top:10px;border-top:1px solid #2b333e}
+.customer-order-total strong{font:700 14px "Space Grotesk"}
+.customer-delivery{border-color:#3b5a49;background:#101d18}
+.customer-delivery strong{color:#8de0ad;font-size:10px}
+.referral-code{border-color:#70404a;background:radial-gradient(circle at 50% 0,#4a202a55,transparent 70%),#0b0e13}
+#referral-link{font-size:10px}
+.leaderboard-row{grid-template-columns:42px minmax(0,1fr) auto;padding:15px 8px;border-radius:9px}
+.leaderboard-row:first-child{background:linear-gradient(90deg,#35252a55,transparent)}
+.leaderboard-rank{display:grid;place-items:center;width:30px;height:30px;border:1px solid #58323b;border-radius:9px;background:#24171d}
+.leaderboard-row b{white-space:nowrap}
+.reseller-fee{padding:18px 20px;border:1px solid #5c3942;border-radius:13px;background:radial-gradient(circle at 90% 0,#5b263333,transparent 55%),#11151b;color:#fff}
+.reseller-fee small{color:#9ca5b2}
+#reseller-status{padding:11px 13px;border:1px solid #343c47;border-radius:9px;background:#10151b}
+#profile-message,#referral-message,#reseller-message{min-height:18px}
+@media(max-width:720px){
+ .account-view .panel{padding:17px!important}
+ .account-view h3{font-size:20px}
+ .customer-order{padding:13px}
+ .leaderboard-row{grid-template-columns:34px minmax(0,1fr) auto;gap:8px;padding:12px 3px}
+ .leaderboard-rank{width:27px;height:27px}
+ .leaderboard-row b{font-size:10px}
+ .referral-code{font-size:22px;letter-spacing:1.5px;padding:15px 9px}
+}
