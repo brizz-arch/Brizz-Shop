@@ -10,6 +10,8 @@
   let currentAuthSession = null;
   let resellerDiscountPercent = 0;
   let accountIsSignup = false;
+  let authBoot = null;
+  let accountResendTimer = null;
   function accountAuthMessage(text, success) {
     const node = byId("account-auth-message");
     node.textContent = text || "";
@@ -265,14 +267,18 @@
         const email = byId("account-auth-email").value.trim();
         const password = byId("account-auth-password").value;
         if (accountIsSignup) {
-          const result = await walletClient.auth.signUp({ email, password, options: { data: { full_name: email.split("@")[0], name: email.split("@")[0] }, emailRedirectTo: "https://brizz-store.vercel.app/dashboard" } });
+          const captchaToken = authBoot && authBoot.getCaptchaToken ? authBoot.getCaptchaToken("account-captcha") : null;
+          const result = await walletClient.auth.signUp({ email, password, options: { data: { full_name: email.split("@")[0], name: email.split("@")[0] }, emailRedirectTo: location.origin + "/dashboard", ...(captchaToken ? { captchaToken } : {}) } });
+          if (authBoot && authBoot.resetCaptcha) authBoot.resetCaptcha("account-captcha");
           if (result.error) throw result.error;
           if (result.data.session) {
             updateHeaderAccount(result.data.session);
             byId("account-dialog").close();
             location.assign("/dashboard?view=overview");
           } else {
-            accountAuthMessage("Account created. Confirm your email, then sign in here.", true);
+            sessionStorage.setItem("brizz_pending_verification_email", email);
+            byId("account-resend-verification").hidden = false;
+            accountAuthMessage("Account created. Check your inbox and confirm your email before signing in. You can request another email below if needed.", true);
           }
         } else {
           const result = await walletClient.auth.signInWithPassword({ email, password });
@@ -282,10 +288,34 @@
           location.assign("/dashboard?view=overview");
         }
       } catch (error) {
-        accountAuthMessage(error.message || "Could not sign in. Please try again.");
+        if (authBoot && authBoot.resetCaptcha) authBoot.resetCaptcha("account-captcha");
+        accountAuthMessage(authBoot && authBoot.friendlyAuthError ? authBoot.friendlyAuthError(error) : (error.message || "Could not sign in. Please try again."));
       } finally {
         button.disabled = false;
         button.innerHTML = accountIsSignup ? "Create account <span>→</span>" : "Sign in <span>→</span>";
+      }
+    });
+    byId("account-resend-verification").addEventListener("click", async () => {
+      const email = byId("account-auth-email").value.trim() || sessionStorage.getItem("brizz_pending_verification_email") || "";
+      if (!email) return accountAuthMessage("Enter the email address you registered with first.");
+      const button = byId("account-resend-verification");
+      button.disabled = true;
+      try {
+        const result = await walletClient.auth.resend({ type: "signup", email, options: { emailRedirectTo: location.origin + "/dashboard" } });
+        if (result.error) throw result.error;
+        sessionStorage.setItem("brizz_pending_verification_email", email);
+        accountAuthMessage("If this address has a pending account, a fresh confirmation email has been requested. Check your inbox and spam folder.", true);
+        let remaining = 60;
+        button.textContent = "Resend available in 60s";
+        clearInterval(accountResendTimer);
+        accountResendTimer = setInterval(() => {
+          remaining -= 1;
+          if (remaining <= 0) { clearInterval(accountResendTimer); button.disabled = false; button.textContent = "Resend verification email"; }
+          else button.textContent = "Resend available in " + remaining + "s";
+        }, 1000);
+      } catch (error) {
+        accountAuthMessage(authBoot && authBoot.friendlyAuthError ? authBoot.friendlyAuthError(error) : (error.message || "Could not resend verification email."));
+        button.disabled = false;
       }
     });
     byId("account-auth-toggle").addEventListener("click", () => {
@@ -295,6 +325,7 @@
       byId("account-auth-submit").innerHTML = accountIsSignup ? "Create account <span>→</span>" : "Sign in <span>→</span>";
       byId("account-auth-toggle").textContent = accountIsSignup ? "Already registered? Sign in" : "New here? Create an account";
       byId("account-auth-password").autocomplete = accountIsSignup ? "new-password" : "current-password";
+      byId("account-resend-verification").hidden = true;
       accountAuthMessage("");
     });
     byId("account-google-signin").addEventListener("click", async () => {
@@ -322,6 +353,7 @@
         throw new Error("The BRIZZ account loader did not load. Refresh the page.");
       }
       const accountBoot = await window.brizzAuth.bootstrap();
+      authBoot = accountBoot;
       walletClient = accountBoot.client;
       const auth = await walletClient.auth.getSession();
       if (auth.error) throw auth.error;
