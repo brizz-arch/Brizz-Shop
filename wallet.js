@@ -76,17 +76,15 @@
   }
   function paymentInstructions(method) {
     const box = $("payment-instructions");
+    document.querySelectorAll("[data-payment-qr]").forEach((card) => {
+      card.classList.toggle("is-selected", Boolean(method) && card.dataset.paymentQr === method);
+    });
+    if (!box) return;
     if (!method) {
-      box.textContent = "Choose a payment method to view the store's payment QR.";
+      box.textContent = "Both official QR codes are displayed above. Choose the payment method you used, then upload your receipt.";
       return;
     }
-    const info = config.payment || {};
-    const imageUrl = method === "eSewa" ? info.esewa_qr_image_url : info.bank_qr_image_url;
-    const alt = method === "eSewa" ? "eSewa payment QR" : "Bank payment QR";
-    box.innerHTML = imageUrl
-      ? '<img src="' + escapeAttr(imageUrl) + '" alt="' + alt + '">' +
-        '<div class="muted payment-qr-note">Scan the QR code and upload your payment receipt. Wallet credit is added after manual verification.</div>'
-      : "<span class='muted'>This payment QR is not configured yet. Contact BRIZZ STORE support before sending money.</span>";
+    box.textContent = "Scan the " + (method === "eSewa" ? "eSewa" : "Prime Bank") + " QR above, complete the payment, then upload your receipt. Wallet credit is added after manual verification.";
   }
   function escapeHtml(value) {
     return String(value).replace(/[&<>"']/g, (c) => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
@@ -448,7 +446,15 @@
       if (result.error) return message("profile-message", result.error.message);
       showAccount(null);
     });
+    document.querySelectorAll(".payment-qr-card img").forEach((img) => {
+      img.addEventListener("error", () => {
+        const error = img.parentElement.querySelector(".payment-qr-error");
+        if (error) error.hidden = false;
+        img.hidden = true;
+      }, { once: true });
+    });
     $("payment-method").addEventListener("change", (event) => paymentInstructions(event.target.value));
+    paymentInstructions($("payment-method").value);
     document.querySelectorAll("[data-amount]").forEach((button) => button.addEventListener("click", () => {
       $("topup-amount").value = button.dataset.amount;
       document.querySelectorAll("[data-amount]").forEach((b) => b.classList.toggle("active", b === button));
