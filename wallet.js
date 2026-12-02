@@ -283,8 +283,14 @@
           message("auth-message", "Almost done — check your inbox and confirm your email. Once verified, sign in here. If the email does not arrive, you can request another below.", true);
         }
       } else {
-        const result = await supabase.auth.signInWithPassword({ email, password });
+        const captchaToken = authBoot && authBoot.getCaptchaToken ? authBoot.getCaptchaToken("wallet-captcha") : null;
+        const result = await supabase.auth.signInWithPassword({
+          email,
+          password,
+          options: { ...(captchaToken ? { captchaToken } : {}) }
+        });
         if (result.error) throw result.error;
+        if (authBoot && authBoot.resetCaptcha) authBoot.resetCaptcha("wallet-captcha");
         message("auth-message", "Signed in successfully.", true);
         showAccount(result.data.user);
       }
