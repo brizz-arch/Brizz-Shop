@@ -35,13 +35,13 @@ The saved ZRAX prices were approximate (about NPR 124, NPR 233 and NPR 388), so 
 
 1. In Telegram, open @BotFather, create a bot and copy its token.
 2. Add BOT_TOKEN to Vercel. Do not paste the token into source code or public chats.
-3. Open your new bot, press Start, then send /id. Put the returned private chat ID into ADMIN_CHAT_ID in Vercel.
-4. Set STORE_URL to the deployed website URL.
-5. Create a long random SETUP_SECRET and add it to Vercel.
-6. Set TELEGRAM_WEBHOOK_SECRET to another random value.
-7. Redeploy, then visit this URL once in a browser, replacing the values with your own:
-   https://YOUR-DOMAIN/api/set-webhook?secret=YOUR-SETUP-SECRET
-8. The response should contain "ok": true. Test /start and /catalog in Telegram.
+3. Set STORE_URL to https://brizz-store.vercel.app.
+4. Create a long random SETUP_SECRET and add it to Vercel.
+5. Set TELEGRAM_WEBHOOK_SECRET to another random value (16–256 letters, numbers, underscores or hyphens).
+6. Redeploy, then visit https://brizz-store.vercel.app/api/set-webhook?secret=YOUR-SETUP-SECRET once in a browser.
+7. The response should confirm both the webhook and command menu are configured.
+8. Open your bot, press Start and send /id. Add the returned private chat ID as ADMIN_CHAT_ID in Vercel, then redeploy.
+9. Test /start, /catalog, /orders and /topups. Admin commands work only in the configured private admin chat.
 
 ## Required Vercel environment variables
 
@@ -126,7 +126,7 @@ Use Node.js 18 or later. Install the Vercel CLI and run `npm start` after config
 
 - The customer account sidebar at `/wallet` includes Overview, Profile, Wallet & History, Referrals, Leaderboard, Become a Reseller, sound toggle and Sign out.
 - Customers can sign in with email/password or Google. To enable Google, open Supabase Authentication → Providers → Google, enable it, enter the Google OAuth Client ID and Secret, and add the Supabase callback URL shown by the dashboard to the Google OAuth authorised redirect URIs. Add your deployed `/wallet` URL to Supabase Authentication → URL Configuration → Redirect URLs.
-- The first time a customer account is created, a random `BRZ` referral code is generated and saved permanently. Referral links open `/wallet?ref=CODE`; the new customer can attach the referring code once.
+- The first time a customer account is created, a random `BRZ` referral code is generated and saved permanently. Referral links carry a signed signup intent; a referral is recorded only when a genuinely new email or Google account is created, never when an existing account logs in.
 - The leaderboard shows display names, verified purchase totals and referral counts. It does not expose customer email addresses.
 - Reseller applications cost NPR 1,000 and are charged from the customer's wallet. The application remains pending until an admin approves it in Admin → Resellers. If rejected, the NPR 1,000 fee is automatically refunded.
 - Approved resellers receive a default 10% discount on wallet checkout. Configure `RESELLER_DISCOUNT_PERCENT` in Vercel to change it (allowed range 1–30%). Reseller discounts require Wallet balance checkout so the server can verify the customer's reseller status and calculate the price.
