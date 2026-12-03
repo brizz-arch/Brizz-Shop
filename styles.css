@@ -617,3 +617,30 @@ body{background:#030405;color:#f5f5f7}
 /* Product images are individual SVGs embedded per catalog entry. */
 .product-art{position:relative!important;width:100%!important;height:auto!important;min-height:0!important;aspect-ratio:2/1!important;padding:0!important;overflow:hidden!important;border-radius:14px!important;background:#08090d!important}
 .product-art-image{display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:100%!important;object-fit:cover!important;object-position:center!important;opacity:1!important;visibility:visible!important;z-index:2!important}
+
+/* Public BRIZZ referral leaderboard */
+.public-referral-section{padding-top:clamp(42px,6vw,78px)!important;padding-bottom:clamp(48px,6vw,86px)!important}
+.public-referral-heading{max-width:720px;margin:0 0 24px}
+.public-referral-heading h2{font:700 clamp(30px,4.5vw,48px)/1.05 "Space Grotesk",sans-serif;letter-spacing:-1.8px;margin:12px 0}
+.public-referral-heading h2 span{color:#e34b5a}
+.public-referral-heading p{color:#9ba1ad;max-width:560px;line-height:1.7;margin:0}
+.public-referral-panel{border:1px solid #292d36;border-radius:18px;background:linear-gradient(145deg,#151820,#0b0d12);padding:clamp(16px,3vw,28px);box-shadow:0 20px 55px #0005}
+.public-referral-stats{display:grid;grid-template-columns:1fr 1fr auto;gap:16px;align-items:center;padding-bottom:20px;border-bottom:1px solid #292d36}
+.public-referral-stats>div{display:grid;gap:5px}
+.public-referral-stats small{font-size:9px;letter-spacing:1.2px;color:#858c99;font-weight:700}
+.public-referral-stats strong{font:700 27px "Space Grotesk";color:#f5f6f8}
+.public-referral-stats a{color:#f3a0a8;text-decoration:none;font-size:12px;font-weight:700;padding:11px 14px;border:1px solid #57303a;border-radius:10px}
+.public-referral-list{display:grid;margin-top:8px}
+.public-referral-row{display:grid;grid-template-columns:34px 38px minmax(0,1fr) auto;align-items:center;gap:12px;min-height:67px;border-bottom:1px solid #242831}
+.public-referral-rank{font:700 13px "Space Grotesk";color:#8e96a4;text-align:center}
+.public-referral-row:nth-child(1) .public-referral-rank{color:#f3c96b}
+.public-referral-avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#252a34;border:1px solid #454b58;color:#fff;font-weight:800}
+.public-referral-name{font-size:13px;color:#f1f2f5;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.public-referral-count{text-align:right;color:#fff;font:700 16px "Space Grotesk";white-space:nowrap}
+.public-referral-count small{display:block;color:#8d94a1;font:700 8px "DM Sans";letter-spacing:1px;margin-top:2px}
+.public-referral-empty,.public-referral-unavailable{padding:26px 8px;color:#a8afbb;text-align:center}
+.public-referral-empty{display:grid;gap:6px}
+.public-referral-empty strong{color:#f4f5f7}
+.public-referral-empty span{font-size:12px}
+.public-referral-footnote{font-size:10px;color:#7d8490;line-height:1.6;margin:18px 0 0}
+@media(max-width:580px){.public-referral-stats{grid-template-columns:1fr 1fr}.public-referral-stats a{grid-column:1/-1;text-align:center}.public-referral-row{grid-template-columns:26px 34px minmax(0,1fr) auto;gap:8px;min-height:60px}.public-referral-count{font-size:14px}.public-referral-name{font-size:12px}}
