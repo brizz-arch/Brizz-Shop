@@ -18,6 +18,81 @@
     node.textContent = text || "";
     node.classList.toggle("success", Boolean(success));
   }
+
+  const REFERRAL_INTENT_KEY = "brizz_pending_referral_intent";
+  const REFERRAL_WINDOW_MS = 7 * 24 * 60 * 60 * 1000;
+  function pendingReferralIntent() {
+    try { return localStorage.getItem(REFERRAL_INTENT_KEY) || ""; } catch (_) { return ""; }
+  }
+  function decodeReferralIntent(intent) {
+    try {
+      const part = String(intent || "").split(".")[0];
+      if (!part) return null;
+      const base64 = part.replace(/-/g, "+").replace(/_/g, "/") + "=".repeat((4 - part.length % 4) % 4);
+      return JSON.parse(atob(base64));
+    } catch (_) { return null; }
+  }
+  function referralIntentMatchesUser(intent, user) {
+    const payload = decodeReferralIntent(intent);
+    const createdAt = Date.parse(user && user.created_at || "");
+    return Boolean(payload && payload.v === 1 &&
+      /^BRZ[A-F0-9]{8}$/.test(String(payload.code || "")) &&
+      Number.isFinite(payload.issuedAt) && Number.isFinite(createdAt) &&
+      createdAt >= payload.issuedAt - 60000 &&
+      createdAt <= payload.issuedAt + REFERRAL_WINDOW_MS);
+  }
+  async function createReferralIntent(code) {
+    const response = await fetch("/api/wallet/referral", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "create-intent", code: String(code || "").trim().toUpperCase() })
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok || !data.intent) throw new Error(data.error || "That referral link is unavailable.");
+    localStorage.setItem(REFERRAL_INTENT_KEY, data.intent);
+    return data.intent;
+  }
+  async function captureReferralIntentFromUrl() {
+    const params = new URLSearchParams(location.search);
+    const intent = params.get("referral_intent");
+    if (intent) localStorage.setItem(REFERRAL_INTENT_KEY, intent);
+    const code = params.get("ref");
+    if (code) {
+      try { await createReferralIntent(code); }
+      catch (error) { console.warn("BRIZZ referral link could not be prepared:", error.message); }
+    }
+  }
+  function referralCallbackUrl() {
+    const url = new URL("/dashboard", location.origin);
+    const intent = pendingReferralIntent();
+    if (intent) url.searchParams.set("referral_intent", intent);
+    return url.toString();
+  }
+
+  let referralAttachInFlight = "";
+  async function attachReferralIntent(session) {
+    const intent = pendingReferralIntent();
+    const user = session && session.user;
+    if (!intent || !user || !referralIntentMatchesUser(intent, user) || referralAttachInFlight === user.id) return;
+    referralAttachInFlight = user.id;
+    try {
+      const response = await fetch("/api/wallet/referral", {
+        method: "POST",
+        headers: { "Content-Type":"application/json", Authorization:"Bearer " + session.access_token },
+        body: JSON.stringify({ intent })
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.error || "Referral could not be recorded.");
+      localStorage.removeItem(REFERRAL_INTENT_KEY);
+      showToast("Referral linked to your new account");
+    } catch (error) {
+      if (/already attached|own referral|invalid referral intent|referral link is invalid|only counted for accounts created|referral code not found/i.test(error.message)) {
+        localStorage.removeItem(REFERRAL_INTENT_KEY);
+      }
+    } finally {
+      referralAttachInFlight = "";
+    }
+  }
   function shownPrice(variant, product) {
     const eligibleForResellerDiscount = product && product.category !== "Game Top-Up";
     return resellerDiscountPercent && eligibleForResellerDiscount ? Math.max(1,Math.round(variant.price*(100-resellerDiscountPercent)/100)) : variant.price;
@@ -291,6 +366,7 @@
   }
   async function init() {
     byId("year").textContent = new Date().getFullYear();
+    await captureReferralIntentFromUrl();
     loadPublicReferrals();
     updateCartCount();
     const mobileMenu = byId("mobile-menu");
@@ -339,10 +415,11 @@
         const password = byId("account-auth-password").value;
         if (accountIsSignup) {
           const captchaToken = authBoot && authBoot.getCaptchaToken ? authBoot.getCaptchaToken("account-captcha") : null;
-          const result = await walletClient.auth.signUp({ email, password, options: { data: { full_name: email.split("@")[0], name: email.split("@")[0] }, emailRedirectTo: location.origin + "/dashboard", ...(captchaToken ? { captchaToken } : {}) } });
+          const result = await walletClient.auth.signUp({ email, password, options: { data: { full_name: email.split("@")[0], name: email.split("@")[0] }, emailRedirectTo: referralCallbackUrl(), ...(captchaToken ? { captchaToken } : {}) } });
           if (authBoot && authBoot.resetCaptcha) authBoot.resetCaptcha("account-captcha");
           if (result.error) throw result.error;
           if (result.data.session) {
+            await attachReferralIntent(result.data.session);
             updateHeaderAccount(result.data.session);
             byId("account-dialog").close();
             location.assign("/dashboard?view=overview");
@@ -384,7 +461,7 @@
           type: "signup",
           email,
           options: {
-            emailRedirectTo: location.origin + "/dashboard",
+            emailRedirectTo: referralCallbackUrl(),
             ...(captchaToken ? { captchaToken } : {})
           }
         });
@@ -429,7 +506,7 @@
     byId("account-google-signin").addEventListener("click", async () => {
       if (!walletClient || !walletClient.auth) return accountAuthMessage("Account service is not connected. Refresh and try again.");
       try {
-        const result = await walletClient.auth.signInWithOAuth({ provider: "google", options: { redirectTo: "https://brizz-store.vercel.app/dashboard" } });
+        const result = await walletClient.auth.signInWithOAuth({ provider: "google", options: { redirectTo: referralCallbackUrl() } });
         if (result.error) throw result.error;
       } catch (error) {
         accountAuthMessage(error.message || "Google sign-in could not start.");
@@ -457,6 +534,7 @@
       walletClient.auth.onAuthStateChange((_event, nextSession) => {
         authEventVersion += 1;
         updateHeaderAccount(nextSession);
+        if (nextSession) void attachReferralIntent(nextSession);
         if (!nextSession) resellerDiscountPercent = 0;
       });
       const auth = await walletClient.auth.getSession();
@@ -465,6 +543,7 @@
       // An auth event may arrive while getSession() is resolving. Do not let
       // an older initial-session result overwrite a newer sign-in/sign-out.
       if (authEventVersion === initialAuthEventVersion) updateHeaderAccount(session);
+      if (session) void attachReferralIntent(session);
       byId("account-auth-submit").disabled = false;
       const googleButton = byId("account-google-signin");
       googleButton.disabled = accountBoot.googleEnabled === false;
