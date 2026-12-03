@@ -239,7 +239,7 @@
       "name": "FREE FIRE TOP-UP",
       "category": "Game Top-Up",
       "platform": "Android",
-      "description": "Diamonds and memberships for Free Fire. Enter your Player UID and Server ID at checkout.",
+      "description": "Diamonds and memberships for Free Fire. Enter your Player ID at checkout.",
       "badge": "Popular",
       "orderDetailsRequired": true,
       "variants": [
