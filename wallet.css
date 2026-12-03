@@ -256,3 +256,14 @@
 .dashboard-user-card[role="button"]{cursor:pointer;transition:border-color .18s,background .18s,transform .18s}
 .dashboard-user-card[role="button"]:hover{border-color:#a94455;background:#171b22}
 .dashboard-user-card[role="button"]:focus-visible{outline:2px solid #e34b5a;outline-offset:3px}
+
+/* Private member referral history */
+.referral-history-title{font:700 14px "Space Grotesk";color:#f3f4f6;margin:22px 0 10px}
+.referral-history{display:grid;gap:0;border-top:1px solid #2a303a;margin-top:12px}
+.referral-history-row{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:11px;padding:12px 2px;border-bottom:1px solid #252a33}
+.referral-history-avatar{height:32px;width:32px;border-radius:50%;display:grid;place-items:center;background:#252a34;border:1px solid #414957;color:#fff;font-size:12px;font-weight:800}
+.referral-history-person{display:grid;gap:3px;min-width:0}
+.referral-history-person strong{font-size:12px;color:#f3f4f6;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.referral-history-person small{font-size:10px;color:#8f98a7}
+.referral-history-status{font-size:8px;font-weight:800;letter-spacing:.9px;color:#8fd7ae}
+.referral-history-empty{padding:14px 0;font-size:12px;line-height:1.6}
