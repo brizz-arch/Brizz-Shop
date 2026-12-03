@@ -22,6 +22,57 @@
   let resendTimer = null;
   const presets = [500, 1000, 1500, 2000];
 
+  const REFERRAL_INTENT_KEY = "brizz_pending_referral_intent";
+  const REFERRAL_WINDOW_MS = 7 * 24 * 60 * 60 * 1000;
+  function pendingReferralIntent() {
+    try { return localStorage.getItem(REFERRAL_INTENT_KEY) || ""; } catch (_) { return ""; }
+  }
+  function decodeReferralIntent(intent) {
+    try {
+      const part = String(intent || "").split(".")[0];
+      if (!part) return null;
+      const base64 = part.replace(/-/g, "+").replace(/_/g, "/") + "=".repeat((4 - part.length % 4) % 4);
+      return JSON.parse(atob(base64));
+    } catch (_) { return null; }
+  }
+  function referralIntentMatchesUser(intent, user) {
+    const payload = decodeReferralIntent(intent);
+    const createdAt = Date.parse(user && user.created_at || "");
+    return Boolean(payload && payload.v === 1 &&
+      /^BRZ[A-F0-9]{8}$/.test(String(payload.code || "")) &&
+      Number.isFinite(payload.issuedAt) && Number.isFinite(createdAt) &&
+      createdAt >= payload.issuedAt - 60000 &&
+      createdAt <= payload.issuedAt + REFERRAL_WINDOW_MS);
+  }
+  async function createReferralIntent(code) {
+    const response = await fetch("/api/wallet/referral", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "create-intent", code: String(code || "").trim().toUpperCase() })
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok || !data.intent) throw new Error(data.error || "That referral link is unavailable.");
+    localStorage.setItem(REFERRAL_INTENT_KEY, data.intent);
+    return data.intent;
+  }
+  async function captureReferralIntentFromUrl() {
+    const params = new URLSearchParams(location.search);
+    const intent = params.get("referral_intent");
+    if (intent) localStorage.setItem(REFERRAL_INTENT_KEY, intent);
+    const code = params.get("ref");
+    if (code) {
+      try { await createReferralIntent(code); }
+      catch (error) { console.warn("BRIZZ referral link could not be prepared:", error.message); }
+    }
+  }
+  function referralCallbackUrl() {
+    const url = new URL("/dashboard", location.origin);
+    const intent = pendingReferralIntent();
+    if (intent) url.searchParams.set("referral_intent", intent);
+    return url.toString();
+  }
+
+
   function message(id, text, success) {
     const node = $(id);
     node.textContent = text || "";
@@ -201,16 +252,18 @@
     }
   }
   async function attachPendingReferral() {
-    const code = sessionStorage.getItem("brizz_pending_referral");
-    if (!code || !user) return;
+    const intent = pendingReferralIntent();
+    if (!intent || !user || !referralIntentMatchesUser(intent, user)) return;
     try {
-      await api("/api/wallet/referral",{method:"POST",body:JSON.stringify({code})});
-      sessionStorage.removeItem("brizz_pending_referral");
-      message("referral-message","Referral code attached successfully.",true);
+      await api("/api/wallet/referral", { method:"POST", body:JSON.stringify({ intent }) });
+      localStorage.removeItem(REFERRAL_INTENT_KEY);
+      message("referral-message", "Referral recorded for your new account.", true);
       loadAccount();
     } catch(error) {
-      if (/already attached|own referral/i.test(error.message)) sessionStorage.removeItem("brizz_pending_referral");
-      message("referral-message",error.message);
+      if (/already attached|own referral|invalid referral intent|referral link is invalid|only counted for accounts created|referral code not found/i.test(error.message)) {
+        localStorage.removeItem(REFERRAL_INTENT_KEY);
+      }
+      message("referral-message", error.message);
     }
   }
   function playClick() {
@@ -261,7 +314,7 @@
         type: "signup",
         email,
         options: {
-          emailRedirectTo: location.origin + "/dashboard",
+          emailRedirectTo: referralCallbackUrl(),
           ...(captchaToken ? { captchaToken } : {})
         }
       });
@@ -296,7 +349,7 @@
           email, password,
           options: {
             data: { full_name: email.split("@")[0], name: email.split("@")[0] },
-            emailRedirectTo: location.origin + "/dashboard",
+            emailRedirectTo: referralCallbackUrl(),
             ...(captchaToken ? { captchaToken } : {})
           }
         });
@@ -369,8 +422,7 @@
   }
   async function init() {
     $("year").textContent = new Date().getFullYear();
-    const referral = new URLSearchParams(location.search).get("ref");
-    if (referral) sessionStorage.setItem("brizz_pending_referral", referral.toUpperCase());
+    await captureReferralIntentFromUrl();
     document.addEventListener("click",(event)=>{if(event.target.closest("button,a")) playClick();});
     try {
       if (!window.brizzAuth || typeof window.brizzAuth.bootstrap !== "function") {
@@ -426,7 +478,7 @@
         return;
       }
       try {
-        const result = await supabase.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+"/dashboard"}});
+        const result = await supabase.auth.signInWithOAuth({ provider:"google", options:{ redirectTo:referralCallbackUrl() } });
         if(result.error) throw result.error;
       } catch(error) { message("auth-message",error.message || "Google sign-in could not start."); }
     });
@@ -470,10 +522,6 @@
     $("copy-referral").addEventListener("click",async()=>{
       try { await navigator.clipboard.writeText($("referral-link").value); message("referral-message","Referral link copied.",true); }
       catch(_){ $("referral-link").select(); message("referral-message","Select and copy your link."); }
-    });
-    $("attach-referral").addEventListener("click",async()=>{
-      try { await api("/api/wallet/referral",{method:"POST",body:JSON.stringify({code:$("use-referral-code").value})}); message("referral-message","Referral code attached.",true); $("use-referral-code").value=""; loadAccount(); }
-      catch(error){message("referral-message",error.message);}
     });
     $("apply-reseller").addEventListener("click",async()=>{
       if(!confirm("Apply for reseller access for NPR 1,000? This fee will be deducted from your wallet.")) return;
