@@ -434,7 +434,7 @@ as $$
   from referral_totals totals
   cross join summary
   order by totals.referral_count desc, lower(totals.display_name) asc
-  limit 50;
+  
 $$;
 
 create or replace function public.brizz_referral_summary(p_user_id uuid)
