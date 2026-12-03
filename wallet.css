@@ -251,3 +251,8 @@
 .payment-qr-grid[hidden],.payment-qr-card[hidden]{display:none!important}
 .payment-qr-grid{grid-template-columns:minmax(0,1fr)}
 .payment-qr-card{max-width:360px;width:100%;margin:0 auto}
+
+/* Make the member identity card a clear, accessible profile shortcut */
+.dashboard-user-card[role="button"]{cursor:pointer;transition:border-color .18s,background .18s,transform .18s}
+.dashboard-user-card[role="button"]:hover{border-color:#a94455;background:#171b22}
+.dashboard-user-card[role="button"]:focus-visible{outline:2px solid #e34b5a;outline-offset:3px}
