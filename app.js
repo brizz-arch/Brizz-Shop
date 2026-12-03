@@ -141,6 +141,20 @@
     byId("checkout-button").disabled = !cart.length;
     byId("checkout-button").style.opacity = cart.length ? "1" : ".45";
   }
+  function configureOrderDetails() {
+    const items = cart.map((item) => catalog.products.find((product) => product.id === item.productId)).filter(Boolean);
+    const needsPlayerId = items.some((product) => product.orderDetailsRequired);
+    const label = byId("order-note-label");
+    const field = byId("order-note");
+    if (!label || !field) return;
+    label.innerHTML = needsPlayerId
+      ? 'Free Fire Player UID + Server ID <span class="optional-label">REQUIRED</span>'
+      : 'Order note <span class="optional-label">OPTIONAL</span>';
+    field.required = needsPlayerId;
+    field.placeholder = needsPlayerId
+      ? "Enter your Free Fire Player UID and Server ID (required for top-up)"
+      : "Anything the team should know?";
+  }
   function openDialog(id) {
     const dialog = byId(id);
     if (dialog && !dialog.open) dialog.showModal();
@@ -201,6 +215,7 @@
       saveCart();
       renderCart();
       form.reset();
+      configureOrderDetails();
       button.textContent = "Order sent ✓";
       setTimeout(() => {
         closeDialog("checkout-dialog");
@@ -478,6 +493,7 @@
     byId("checkout-button").addEventListener("click", () => {
       if (!cart.length) return;
       byId("checkout-total").textContent = money(cartTotal());
+      configureOrderDetails();
       closeDialog("cart-dialog");
       openDialog("checkout-dialog");
     });
