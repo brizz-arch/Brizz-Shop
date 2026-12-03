@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=full-banner-v2">
+  <link rel="stylesheet" href="/styles.css?v=public-referrals-20261203">
 </head>
 <body>
   <header class="site-header reference-header">
@@ -23,6 +23,7 @@
     <a href="/dashboard?view=wallet"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="15" rx="2"/><path d="M3 9h18M16 14h2M7 6V4a1 1 0 0 1 1-1h11"/></svg><span>Wallet</span></a>
     <a href="/dashboard?view=leaderboard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v4a4 4 0 0 1-8 0zM8 6H4v2a4 4 0 0 0 4 4M16 6h4v2a4 4 0 0 1-4 4M12 12v5m-5 4h10m-8-4h6v4H9z"/></svg><span>Leaderboard</span></a>
     <a href="/dashboard?view=referrals"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1M16 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5v1"/></svg><span>Referrals</span></a>
+    <a href="#public-referrals"><span>Top Referrers</span></a>
     <a href="https://t.me/BrizzXYeager" target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13v-2a8 8 0 0 1 16 0v2M4 13H3a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h2v-8H4zm16 0h1a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-2v-8h1zM12 21h3"/></svg><span>Support</span></a>
   </nav>
   <div class="header-actions reference-actions">
@@ -46,6 +47,7 @@
     <a href="/dashboard?view=overview">My dashboard <span>↗</span></a>
     <a href="/dashboard?view=wallet">Wallet & history <span>↗</span></a>
     <a href="/dashboard?view=referrals">Referral program <span>↗</span></a>
+    <a href="#public-referrals">Public referral ranking <span>↘</span></a>
     <a href="/dashboard?view=leaderboard">Leaderboard <span>↗</span></a>
     <a href="/dashboard?view=reseller">Become a reseller <span>↗</span></a>
     <a href="https://t.me/BrizzXYeager" target="_blank" rel="noreferrer">Telegram support <span>↗</span></a>
@@ -75,6 +77,25 @@
         <div class="loading-card">Loading the store...</div>
       </div>
       <p class="catalog-note"><span>ⓘ</span> Wallet top-ups are paid manually and credited only after BRIZZ STORE verifies the receipt.</p>
+    </section>
+
+    <section class="public-referral-section page-shell" id="public-referrals" aria-labelledby="public-referral-title">
+      <div class="public-referral-heading">
+        <div class="eyebrow"><span class="eyebrow-line"></span> BRIZZ COMMUNITY / TOP REFERRERS</div>
+        <h2 id="public-referral-title">Referral <span>champions.</span></h2>
+        <p>Meet the community members bringing more people into BRIZZ STORE.</p>
+      </div>
+      <div class="public-referral-panel">
+        <div class="public-referral-stats">
+          <div><small>MEMBERS WITH REFERRALS</small><strong id="public-referrer-count">—</strong></div>
+          <div><small>PEOPLE INVITED</small><strong id="public-referral-total">—</strong></div>
+          <a href="/dashboard?view=referrals">Invite your friends <span>↗</span></a>
+        </div>
+        <div class="public-referral-list" id="public-referral-list" aria-live="polite">
+          <p class="muted">Loading referral rankings...</p>
+        </div>
+        <p class="public-referral-footnote">Counts show accounts that joined through a referral link. Only member display names and referral totals are public.</p>
+      </div>
     </section>
 
     <section class="how-section" id="how">
@@ -143,7 +164,7 @@
   </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="/auth-client.js?v=auth-session-fix-20261203" defer></script>
-  <script src="/app.js?v=free-fire-topup-20261203" defer></script>
+  <script src="/app.js?v=public-referrals-20261203" defer></script>
 
   <script>
   (() => {
