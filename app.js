@@ -54,6 +54,41 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => node.classList.remove("show"), 2200);
   }
+  function renderPublicReferrals(data) {
+    const list = byId("public-referral-list");
+    if (!list) return;
+    const rows = Array.isArray(data.leaderboard) ? data.leaderboard : [];
+    byId("public-referrer-count").textContent = Number(data.totalReferrers || 0).toLocaleString("en-IN");
+    byId("public-referral-total").textContent = Number(data.totalReferrals || 0).toLocaleString("en-IN");
+    if (!rows.length) {
+      list.innerHTML = '<div class="public-referral-empty"><strong>The leaderboard starts here.</strong><span>Share your referral link and be the first member on the board.</span></div>';
+      return;
+    }
+    const escape = (value) => String(value == null ? "" : value).replace(/[&<>"']/g, (character) =>
+      ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[character])
+    );
+    list.innerHTML = rows.slice(0,10).map((row,index) =>
+      '<div class="public-referral-row">' +
+        '<span class="public-referral-rank">' + (index+1) + '</span>' +
+        '<span class="public-referral-avatar">' + escape((row.display_name || "B").trim().charAt(0).toUpperCase() || "B") + '</span>' +
+        '<strong class="public-referral-name">' + escape(row.display_name || "BRIZZ Member") + '</strong>' +
+        '<span class="public-referral-count">' + Number(row.referral_count || 0).toLocaleString("en-IN") +
+          '<small>' + (Number(row.referral_count) === 1 ? "REFERRAL" : "REFERRALS") + '</small></span>' +
+      '</div>'
+    ).join("");
+  }
+  async function loadPublicReferrals() {
+    const list = byId("public-referral-list");
+    if (!list) return;
+    try {
+      const response = await fetch("/api/wallet/referral", { cache:"no-cache" });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.error || "Unable to load referral rankings.");
+      renderPublicReferrals(data);
+    } catch (_) {
+      list.innerHTML = '<p class="public-referral-unavailable">Referral rankings are temporarily unavailable. Please refresh the page.</p>';
+    }
+  }
   function renderProducts() {
     const query = byId("product-search").value.trim().toLowerCase();
     const products = catalog.products.filter((product) => {
@@ -256,6 +291,7 @@
   }
   async function init() {
     byId("year").textContent = new Date().getFullYear();
+    loadPublicReferrals();
     updateCartCount();
     const mobileMenu = byId("mobile-menu");
     const mobileMenuToggle = byId("mobile-menu-toggle");
