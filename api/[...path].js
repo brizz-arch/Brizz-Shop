@@ -14,7 +14,8 @@ const routes = {
   "/api/wallet/orders": require("../lib/api/wallet/orders"),
   "/api/wallet/referral": require("../lib/api/wallet/referral"),
   "/api/wallet/reseller": require("../lib/api/wallet/reseller"),
-  "/api/wallet/topup": require("../lib/api/wallet/topup")
+  "/api/wallet/topup": require("../lib/api/wallet/topup"),
+  "/api/wallet/telegram-link": require("../lib/api/wallet/telegram-link")
 };
 
 module.exports = async function handler(req, res) {
