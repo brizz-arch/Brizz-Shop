@@ -129,7 +129,7 @@
         const variant = getVariant(item.productId, item.variantId);
         if (!product || !variant) return "";
         return '<div class="cart-row"><div><strong>' + product.name + '</strong><small>' + variant.label + ' · Qty ' + item.quantity + '</small></div>' +
-          '<div class="cart-row-side"><b>' + money(shownPrice(variant) * item.quantity) + '</b><button class="remove-item" type="button" data-remove="' + index + '">Remove</button></div></div>';
+          '<div class="cart-row-side"><b>' + money(shownPrice(variant, product) * item.quantity) + '</b><button class="remove-item" type="button" data-remove="' + index + '">Remove</button></div></div>';
       }).join("");
       container.querySelectorAll("[data-remove]").forEach((button) => {
         button.addEventListener("click", () => {
