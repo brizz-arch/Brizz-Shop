@@ -317,9 +317,13 @@
           body: JSON.stringify({ name: payload.name, contact: payload.contact, note: payload.note, items: payload.items })
         });
       } else {
+        const orderHeaders = { "Content-Type": "application/json" };
+        if (currentAuthSession && currentAuthSession.access_token) {
+          orderHeaders.Authorization = "Bearer " + currentAuthSession.access_token;
+        }
         response = await fetch("/api/order", {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: orderHeaders,
           body: JSON.stringify(payload)
         });
       }
