@@ -426,6 +426,17 @@
     document.querySelectorAll("[data-jump-view]").forEach(button => button.addEventListener("click", () => {
       navigateAccountView(button.dataset.jumpView, true);
     }));
+    const memberProfileCard = document.querySelector(".dashboard-user-card");
+    if (memberProfileCard) {
+      const openProfile = () => navigateAccountView("profile", false);
+      memberProfileCard.addEventListener("click", openProfile);
+      memberProfileCard.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          openProfile();
+        }
+      });
+    }
     $("sound-toggle").addEventListener("click",()=>{
       const off=localStorage.getItem("brizz_sounds")==="off";
       localStorage.setItem("brizz_sounds",off?"on":"off");
