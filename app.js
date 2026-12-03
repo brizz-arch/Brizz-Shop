@@ -18,8 +18,9 @@
     node.textContent = text || "";
     node.classList.toggle("success", Boolean(success));
   }
-  function shownPrice(variant) {
-    return resellerDiscountPercent ? Math.max(1,Math.round(variant.price*(100-resellerDiscountPercent)/100)) : variant.price;
+  function shownPrice(variant, product) {
+    const eligibleForResellerDiscount = product && product.category !== "Game Top-Up";
+    return resellerDiscountPercent && eligibleForResellerDiscount ? Math.max(1,Math.round(variant.price*(100-resellerDiscountPercent)/100)) : variant.price;
   }
 
   function loadCart() {
@@ -42,7 +43,8 @@
   function cartTotal() {
     return cart.reduce((sum, item) => {
       const variant = getVariant(item.productId, item.variantId);
-      return sum + (variant ? shownPrice(variant) * item.quantity : 0);
+      const product = catalog.products.find((entry) => entry.id === item.productId);
+      return sum + (variant ? shownPrice(variant, product) * item.quantity : 0);
     }, 0);
   }
   function showToast(message) {
@@ -71,7 +73,7 @@
       const hasPricing = Array.isArray(product.variants) && product.variants.length > 0;
       const first = hasPricing ? product.variants[0] : null;
       const options = hasPricing ? product.variants.map((variant) =>
-        '<option value="' + variant.id + '">' + variant.label + ' — ' + money(shownPrice(variant)) + '</option>'
+        '<option value="' + variant.id + '">' + variant.label + ' — ' + money(shownPrice(variant, product)) + '</option>'
       ).join("") : "";
       const productPlatforms = Array.isArray(product.platform) ? product.platform : [product.platform];
       const platformLabel = productPlatforms.join(" · ");
@@ -99,7 +101,8 @@
       if (!select) return;
       select.addEventListener("change", () => {
         const variant = product.variants.find((entry) => entry.id === select.value);
-        byId("price-" + product.id).innerHTML = money(shownPrice(variant)) + (resellerDiscountPercent ? "<small>Reseller price · " + resellerDiscountPercent + "% off</small>" : "<small>Selected plan</small>");
+        const discountApplies = resellerDiscountPercent && product.category !== "Game Top-Up";
+        byId("price-" + product.id).innerHTML = money(shownPrice(variant, product)) + (discountApplies ? "<small>Reseller price · " + resellerDiscountPercent + "% off</small>" : "<small>Selected plan</small>");
       });
     });
     grid.querySelectorAll("[data-add]").forEach((button) => {
@@ -186,7 +189,7 @@
     message.textContent = "";
     try {
       const walletPayment = payload.payment === "Wallet balance";
-      if(resellerDiscountPercent && !walletPayment) throw new Error("Reseller pricing is available with Wallet balance checkout. Choose Wallet balance to use your discount.");
+      if(resellerDiscountPercent && !walletPayment && cart.some((item) => { const product = catalog.products.find((entry) => entry.id === item.productId); return product && product.category !== "Game Top-Up"; })) throw new Error("Reseller pricing is available with Wallet balance checkout. Choose Wallet balance to use your discount.");
       let response;
       if (walletPayment) {
         if (!walletClient) throw new Error("Wallet service is not configured. Please contact BRIZZ STORE support.");
