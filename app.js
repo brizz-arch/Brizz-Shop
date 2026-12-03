@@ -56,7 +56,7 @@
     const query = byId("product-search").value.trim().toLowerCase();
     const products = catalog.products.filter((product) => {
       const productPlatforms = Array.isArray(product.platform) ? product.platform : [product.platform];
-      const matchesFilter = activeFilter === "all" || productPlatforms.includes(activeFilter);
+      const matchesFilter = activeFilter === "all" || productPlatforms.includes(activeFilter) || product.category === activeFilter;
       const text = (product.name + " " + product.description + " " + product.category).toLowerCase();
       return matchesFilter && text.includes(query);
     });
