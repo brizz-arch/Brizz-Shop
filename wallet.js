@@ -16,6 +16,7 @@
   let supabase = null;
   let config = null;
   let user = null;
+  let authEventVersion = 0;
   let isSignup = false;
   let authBoot = null;
   let resendTimer = null;
@@ -367,13 +368,18 @@
       }
       if (setupNotes.length) message("auth-message", setupNotes.join(" "));
 
+      const initialAuthEventVersion = authEventVersion;
       supabase.auth.onAuthStateChange((_event, newSession) => {
+        authEventVersion += 1;
         const nextUser = newSession && newSession.user;
         Promise.resolve().then(() => showAccount(nextUser));
       });
       const session = await supabase.auth.getSession();
       if (session.error) throw session.error;
-      showAccount(session.data.session && session.data.session.user);
+      // Do not let a late initial-session response undo a sign-out or newer auth event.
+      if (authEventVersion === initialAuthEventVersion) {
+        showAccount(session.data.session && session.data.session.user);
+      }
     } catch (error) {
       $("auth-submit").disabled = true;
       $("google-signin").disabled = true;
@@ -445,12 +451,22 @@
       $("auth-password").autocomplete = isSignup ? "new-password" : "current-password";
       message("auth-message", "");
     });
-    $("sign-out").addEventListener("click", async () => {
-      if (!supabase || !supabase.auth) return;
-      const result = await supabase.auth.signOut();
-      if (result.error) return message("profile-message", result.error.message);
-      showAccount(null);
-    });
+    const signOutButtons = [$("sign-out"), $("profile-sign-out")].filter(Boolean);
+    signOutButtons.forEach((button) => button.addEventListener("click", async () => {
+      if (!supabase || !supabase.auth || button.disabled) return;
+      signOutButtons.forEach((item) => { item.disabled = true; item.textContent = "Signing out..."; });
+      try {
+        const result = await supabase.auth.signOut({ scope: "local" });
+        if (result.error) throw result.error;
+        authEventVersion += 1;
+        showAccount(null);
+        message("auth-message", "Signed out successfully.", true);
+      } catch (error) {
+        message("profile-message", error.message || "Could not sign out. Please try again.");
+      } finally {
+        signOutButtons.forEach((item) => { item.disabled = false; item.textContent = "Sign out"; });
+      }
+    }));
     document.querySelectorAll(".payment-qr-card img").forEach((img) => {
       img.addEventListener("error", () => {
         const error = img.parentElement.querySelector(".payment-qr-error");
