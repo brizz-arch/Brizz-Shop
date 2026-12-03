@@ -8,6 +8,7 @@
   let toastTimer = null;
   let walletClient = null;
   let currentAuthSession = null;
+  let authEventVersion = 0;
   let resellerDiscountPercent = 0;
   let accountIsSignup = false;
   let authBoot = null;
@@ -254,10 +255,23 @@
         mobileMenuToggle.setAttribute("aria-expanded", "false");
       }
     });
-    byId("account-link").addEventListener("click", (event) => {
-      if (!currentAuthSession) {
-        event.preventDefault();
+    byId("account-link").addEventListener("click", async (event) => {
+      event.preventDefault();
+      if (!walletClient || !walletClient.auth) {
         openDialog("account-dialog");
+        return;
+      }
+      try {
+        // Verify the persisted session at click time instead of trusting a
+        // possibly stale header snapshot while Supabase refreshes its token.
+        const result = await walletClient.auth.getSession();
+        if (result.error) throw result.error;
+        const session = result.data && result.data.session;
+        updateHeaderAccount(session);
+        if (session) location.assign("/dashboard?view=profile");
+        else openDialog("account-dialog");
+      } catch (error) {
+        showToast(error.message || "Could not check your account. Please refresh.");
       }
     });
     byId("account-auth-form").addEventListener("submit", async (event) => {
@@ -385,11 +399,18 @@
       const accountBoot = await window.brizzAuth.bootstrap();
       authBoot = accountBoot;
       walletClient = accountBoot.client;
+      const initialAuthEventVersion = authEventVersion;
+      walletClient.auth.onAuthStateChange((_event, nextSession) => {
+        authEventVersion += 1;
+        updateHeaderAccount(nextSession);
+        if (!nextSession) resellerDiscountPercent = 0;
+      });
       const auth = await walletClient.auth.getSession();
       if (auth.error) throw auth.error;
       const session = auth.data && auth.data.session;
-      updateHeaderAccount(session);
-      walletClient.auth.onAuthStateChange((_event, nextSession) => updateHeaderAccount(nextSession));
+      // An auth event may arrive while getSession() is resolving. Do not let
+      // an older initial-session result overwrite a newer sign-in/sign-out.
+      if (authEventVersion === initialAuthEventVersion) updateHeaderAccount(session);
       byId("account-auth-submit").disabled = false;
       const googleButton = byId("account-google-signin");
       googleButton.disabled = accountBoot.googleEnabled === false;
@@ -429,10 +450,22 @@
       });
     });
     byId("header-signout").addEventListener("click", async () => {
-      if (!walletClient) return;
-      const result = await walletClient.auth.signOut();
-      if (result.error) showToast("Could not sign out. Please try again.");
-      else showToast("Signed out successfully");
+      if (!walletClient || !walletClient.auth) return;
+      const button = byId("header-signout");
+      if (button.disabled) return;
+      button.disabled = true;
+      try {
+        const result = await walletClient.auth.signOut({ scope: "local" });
+        if (result.error) throw result.error;
+        currentAuthSession = null;
+        updateHeaderAccount(null);
+        resellerDiscountPercent = 0;
+        showToast("Signed out successfully");
+      } catch (error) {
+        showToast(error.message || "Could not sign out. Please try again.");
+      } finally {
+        button.disabled = false;
+      }
     });
     byId("open-notifications").addEventListener("click", () => {
       if (!currentAuthSession) {
