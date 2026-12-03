@@ -67,8 +67,11 @@
       image.src = avatar.startsWith("https://") || avatar.startsWith("http://") ? avatar : fallback;
     }
     if (initial) initial.hidden = true;
-    activateAccountView(new URLSearchParams(location.search).get("view") || "overview");
+    // Keep the member's current section during token refreshes. Supabase emits
+    // auth-state events for refreshes too; resetting to the URL's original view
+    // here caused every section to jump back to Overview.
     if (!sameUser) {
+      activateAccountView(new URLSearchParams(location.search).get("view") || "overview");
       loadWallet();
       loadOrders();
       loadAccount();
@@ -407,15 +410,21 @@
         if(result.error) throw result.error;
       } catch(error) { message("auth-message",error.message || "Google sign-in could not start."); }
     });
-    document.querySelectorAll("[data-account-view]").forEach(button=>button.addEventListener("click",()=>{
-      activateAccountView(button.dataset.accountView);
+    function navigateAccountView(target, scroll) {
+      activateAccountView(target);
+      const params = new URLSearchParams(location.search);
+      params.set("view", target);
+      history.replaceState(null, "", location.pathname + "?" + params.toString() + location.hash);
+      if (scroll) {
+        const activeView = document.querySelector('[data-view="' + target + '"]');
+        if (activeView) activeView.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+    document.querySelectorAll("[data-account-view]").forEach(button => button.addEventListener("click", () => {
+      navigateAccountView(button.dataset.accountView, false);
     }));
-    document.querySelectorAll("[data-jump-view]").forEach(button=>button.addEventListener("click",()=>{
-      const target=button.dataset.jumpView;
-      document.querySelectorAll("[data-account-view]").forEach(nav=>nav.classList.toggle("active",nav.dataset.accountView===target));
-      document.querySelectorAll("[data-view]").forEach(view=>view.classList.toggle("hidden",view.dataset.view!==target));
-      const activeView=document.querySelector('[data-view="'+target+'"]');
-      if(activeView) activeView.scrollIntoView({behavior:"smooth",block:"start"});
+    document.querySelectorAll("[data-jump-view]").forEach(button => button.addEventListener("click", () => {
+      navigateAccountView(button.dataset.jumpView, true);
     }));
     $("sound-toggle").addEventListener("click",()=>{
       const off=localStorage.getItem("brizz_sounds")==="off";
