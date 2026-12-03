@@ -148,11 +148,11 @@
     const field = byId("order-note");
     if (!label || !field) return;
     label.innerHTML = needsPlayerId
-      ? 'Free Fire Player UID + Server ID <span class="optional-label">REQUIRED</span>'
+      ? 'Free Fire Player ID <span class="optional-label">REQUIRED</span>'
       : 'Order note <span class="optional-label">OPTIONAL</span>';
     field.required = needsPlayerId;
     field.placeholder = needsPlayerId
-      ? "Enter your Free Fire Player UID and Server ID (required for top-up)"
+      ? "Enter your Free Fire Player ID (required for top-up)"
       : "Anything the team should know?";
   }
   function openDialog(id) {
