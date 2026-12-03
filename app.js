@@ -69,29 +69,34 @@
     return url.toString();
   }
 
-  let referralAttachInFlight = "";
-  async function attachReferralIntent(session) {
+  let referralAttachInFlight = null;
+  function attachReferralIntent(session) {
     const intent = pendingReferralIntent();
     const user = session && session.user;
-    if (!intent || !user || !referralIntentMatchesUser(intent, user) || referralAttachInFlight === user.id) return;
-    referralAttachInFlight = user.id;
-    try {
-      const response = await fetch("/api/wallet/referral", {
-        method: "POST",
-        headers: { "Content-Type":"application/json", Authorization:"Bearer " + session.access_token },
-        body: JSON.stringify({ intent })
-      });
-      const data = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(data.error || "Referral could not be recorded.");
-      localStorage.removeItem(REFERRAL_INTENT_KEY);
-      showToast("Referral linked to your new account");
-    } catch (error) {
-      if (/already attached|own referral|invalid referral intent|referral link is invalid|only counted for accounts created|referral code not found/i.test(error.message)) {
+    if (!intent || !user || !referralIntentMatchesUser(intent, user)) return Promise.resolve();
+    if (referralAttachInFlight && referralAttachInFlight.userId === user.id) return referralAttachInFlight.promise;
+    const promise = (async () => {
+      try {
+        const response = await fetch("/api/wallet/referral", {
+          method: "POST",
+          headers: { "Content-Type":"application/json", Authorization:"Bearer " + session.access_token },
+          body: JSON.stringify({ intent })
+        });
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(data.error || "Referral could not be recorded.");
         localStorage.removeItem(REFERRAL_INTENT_KEY);
+        showToast("Referral linked to your new account");
+      } catch (error) {
+        if (/already attached|own referral|invalid referral intent|referral link is invalid|only counted for accounts created|referral code not found/i.test(error.message)) {
+          localStorage.removeItem(REFERRAL_INTENT_KEY);
+        }
       }
-    } finally {
-      referralAttachInFlight = "";
-    }
+    })();
+    referralAttachInFlight = { userId:user.id, promise };
+    promise.finally(() => {
+      if (referralAttachInFlight && referralAttachInFlight.promise === promise) referralAttachInFlight = null;
+    });
+    return promise;
   }
   function shownPrice(variant, product) {
     const eligibleForResellerDiscount = product && product.category !== "Game Top-Up";
