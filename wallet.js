@@ -208,9 +208,31 @@
       container.innerHTML = "<p class='muted'>" + escapeHtml(error.message) + "</p>";
     }
   }
+
+  async function loadTelegramLink() {
+    const status = $("telegram-link-status");
+    const button = $("generate-telegram-link");
+    if (!status || !button) return;
+    try {
+      const data = await api("/api/wallet/telegram-link");
+      if (data.linked) {
+        status.textContent = "Connected" + (data.telegramUsername ? " to @" + data.telegramUsername : "") + ". Your bot can use your wallet and website order history.";
+        button.disabled = true;
+        button.textContent = "Telegram account connected";
+      } else {
+        status.textContent = "Not connected yet. Generate a one-time code, then send /link to the BRIZZ STORE bot and paste it there.";
+        button.disabled = false;
+        button.textContent = "Generate one-time code →";
+      }
+    } catch (error) {
+      status.textContent = error.message || "Could not check Telegram connection.";
+    }
+  }
+
   async function loadAccount() {
     try {
       const data = await api("/api/wallet/account");
+      await loadTelegramLink();
       const p = data.profile || {};
       $("profile-name").value = p.display_name || "";
       $("profile-email").textContent = user && user.email || "";
@@ -518,6 +540,22 @@
     $("save-profile").addEventListener("click",async()=>{
       try { await api("/api/wallet/account",{method:"PATCH",body:JSON.stringify({display_name:$("profile-name").value})}); message("profile-message","Profile saved.",true); loadAccount(); }
       catch(error){message("profile-message",error.message);}
+    });
+    const telegramLinkButton = $("generate-telegram-link");
+    if (telegramLinkButton) telegramLinkButton.addEventListener("click", async () => {
+      telegramLinkButton.disabled = true;
+      message("telegram-link-message", "Generating your one-time code...");
+      try {
+        const result = await api("/api/wallet/telegram-link", { method: "POST", body: "{}" });
+        $("telegram-link-code").textContent = result.code;
+        $("telegram-link-code").hidden = false;
+        message("telegram-link-message", "Open the BRIZZ STORE bot, send /link, then paste this code. It expires in 10 minutes.", true);
+        await loadTelegramLink();
+        telegramLinkButton.disabled = false;
+      } catch (error) {
+        message("telegram-link-message", error.message);
+        telegramLinkButton.disabled = false;
+      }
     });
     $("copy-referral").addEventListener("click",async()=>{
       try { await navigator.clipboard.writeText($("referral-link").value); message("referral-message","Referral link copied.",true); }
