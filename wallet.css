@@ -246,3 +246,8 @@
 .payment-qr-error{color:#f09aa2;font-size:10px}
 .payment-instructions{margin-top:12px}
 @media(max-width:520px){.payment-qr-grid{grid-template-columns:1fr}.payment-qr-card img{max-width:285px}}
+
+/* Show only the QR for the selected payment method */
+.payment-qr-grid[hidden],.payment-qr-card[hidden]{display:none!important}
+.payment-qr-grid{grid-template-columns:minmax(0,1fr)}
+.payment-qr-card{max-width:360px;width:100%;margin:0 auto}
