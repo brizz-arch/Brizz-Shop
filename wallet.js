@@ -76,12 +76,17 @@
   }
   function paymentInstructions(method) {
     const box = $("payment-instructions");
+    const grid = $("payment-qr-grid");
+    const hasMethod = method === "eSewa" || method === "QR / Bank transfer";
+    if (grid) grid.hidden = !hasMethod;
     document.querySelectorAll("[data-payment-qr]").forEach((card) => {
-      card.classList.toggle("is-selected", Boolean(method) && card.dataset.paymentQr === method);
+      const selected = hasMethod && card.dataset.paymentQr === method;
+      card.hidden = !selected;
+      card.classList.toggle("is-selected", selected);
     });
     if (!box) return;
-    if (!method) {
-      box.textContent = "Both official QR codes are displayed above. Choose the payment method you used, then upload your receipt.";
+    if (!hasMethod) {
+      box.textContent = "Choose a payment method to display its QR code.";
       return;
     }
     box.textContent = "Scan the " + (method === "eSewa" ? "eSewa" : "Prime Bank") + " QR above, complete the payment, then upload your receipt. Wallet credit is added after manual verification.";
