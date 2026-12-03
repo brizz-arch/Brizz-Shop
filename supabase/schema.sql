@@ -468,3 +468,182 @@ grant execute on function public.brizz_public_referral_leaderboard() to service_
 
 revoke all on function public.brizz_referral_summary(uuid) from public, anon, authenticated;
 grant execute on function public.brizz_referral_summary(uuid) to service_role;
+
+-- Telegram-native shopping, private customer linking and shared order history.
+alter table public.store_orders
+  add column if not exists telegram_user_id text,
+  add column if not exists telegram_username text;
+
+create index if not exists store_orders_telegram_user_created_idx
+  on public.store_orders (telegram_user_id, created_at desc);
+
+create table if not exists public.telegram_link_codes (
+  code_hash text primary key,
+  user_id uuid not null references auth.users(id) on delete cascade,
+  created_at timestamptz not null default now(),
+  expires_at timestamptz not null,
+  used_at timestamptz
+);
+create index if not exists telegram_link_codes_user_created_idx
+  on public.telegram_link_codes (user_id, created_at desc);
+alter table public.telegram_link_codes enable row level security;
+revoke all on public.telegram_link_codes from public, anon, authenticated;
+
+create table if not exists public.telegram_account_links (
+  telegram_user_id text primary key,
+  user_id uuid not null unique references auth.users(id) on delete cascade,
+  telegram_username text,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+alter table public.telegram_account_links enable row level security;
+revoke all on public.telegram_account_links from public, anon, authenticated;
+
+create table if not exists public.telegram_bot_sessions (
+  telegram_user_id text primary key,
+  state jsonb not null default '{}'::jsonb,
+  updated_at timestamptz not null default now()
+);
+alter table public.telegram_bot_sessions enable row level security;
+revoke all on public.telegram_bot_sessions from public, anon, authenticated;
+
+create or replace function public.claim_brizz_telegram_link(
+  p_code_hash text,
+  p_telegram_user_id text,
+  p_telegram_username text default null
+) returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  link_row public.telegram_link_codes%rowtype;
+  current_owner uuid;
+  current_telegram text;
+begin
+  if p_code_hash is null or p_code_hash !~ '^[a-f0-9]{64}$' then
+    raise exception 'Invalid or expired linking code';
+  end if;
+  if p_telegram_user_id is null or p_telegram_user_id !~ '^[0-9]{1,24}$' then
+    raise exception 'Invalid Telegram account';
+  end if;
+
+  select * into link_row
+  from public.telegram_link_codes
+  where code_hash = p_code_hash and used_at is null and expires_at > now()
+  for update;
+
+  if not found then
+    raise exception 'Linking code is invalid or expired. Generate a new one in your website dashboard.';
+  end if;
+
+  select user_id into current_owner
+  from public.telegram_account_links
+  where telegram_user_id = p_telegram_user_id;
+
+  if found and current_owner <> link_row.user_id then
+    raise exception 'This Telegram account is already linked to another BRIZZ account.';
+  end if;
+
+  select telegram_user_id into current_telegram
+  from public.telegram_account_links
+  where user_id = link_row.user_id;
+
+  if found and current_telegram <> p_telegram_user_id then
+    raise exception 'This BRIZZ account is already linked to another Telegram account.';
+  end if;
+
+  insert into public.telegram_account_links (
+    telegram_user_id, user_id, telegram_username, updated_at
+  ) values (
+    p_telegram_user_id, link_row.user_id, nullif(left(coalesce(p_telegram_username, ''), 64), ''), now()
+  )
+  on conflict (telegram_user_id) do update
+    set telegram_username = excluded.telegram_username,
+        updated_at = now();
+
+  update public.telegram_link_codes set used_at = now() where code_hash = p_code_hash;
+  return jsonb_build_object('ok', true, 'user_id', link_row.user_id);
+end;
+$$;
+
+revoke all on function public.claim_brizz_telegram_link(text, text, text) from public, anon, authenticated;
+grant execute on function public.claim_brizz_telegram_link(text, text, text) to service_role;
+
+create or replace function public.checkout_brizz_telegram_wallet(
+  p_user_id uuid,
+  p_telegram_user_id text,
+  p_telegram_username text,
+  p_order_id text,
+  p_customer_name text,
+  p_customer_contact text,
+  p_note text,
+  p_items jsonb,
+  p_total_npr bigint
+) returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  current_balance bigint;
+  new_order public.store_orders%rowtype;
+  purchase_ref text;
+begin
+  if not exists (
+    select 1 from public.telegram_account_links
+    where telegram_user_id = p_telegram_user_id and user_id = p_user_id
+  ) then
+    raise exception 'Link your Telegram account to your BRIZZ website account before using wallet checkout.';
+  end if;
+  if p_total_npr is null or p_total_npr <= 0 then
+    raise exception 'Invalid order total';
+  end if;
+  if p_items is null or jsonb_typeof(p_items) <> 'array' or jsonb_array_length(p_items) = 0 then
+    raise exception 'Invalid order items';
+  end if;
+
+  select balance_npr into current_balance
+  from public.wallets
+  where user_id = p_user_id
+  for update;
+
+  if not found or current_balance < p_total_npr then
+    raise exception 'Insufficient wallet balance';
+  end if;
+
+  update public.wallets
+  set balance_npr = balance_npr - p_total_npr, updated_at = now()
+  where user_id = p_user_id;
+
+  insert into public.store_orders (
+    user_id, telegram_user_id, telegram_username, order_id,
+    customer_name, customer_contact, payment_preference,
+    note, items, total_npr, status
+  ) values (
+    p_user_id, p_telegram_user_id, nullif(left(coalesce(p_telegram_username, ''), 64), ''),
+    p_order_id, p_customer_name, p_customer_contact, 'Wallet',
+    nullif(p_note, ''), p_items, p_total_npr, 'payment_confirmed'
+  ) returning * into new_order;
+
+  purchase_ref := 'BRZP-' || upper(encode(extensions.gen_random_bytes(5), 'hex'));
+  insert into public.wallet_transactions (
+    user_id, kind, amount_npr, status, reference, note, reviewed_at
+  ) values (
+    p_user_id, 'purchase', p_total_npr, 'approved', purchase_ref,
+    'Telegram order ' || p_order_id, now()
+  );
+
+  return jsonb_build_object(
+    'ok', true,
+    'order_id', new_order.order_id,
+    'order_uuid', new_order.id,
+    'balance_npr', current_balance - p_total_npr,
+    'purchase_reference', purchase_ref
+  );
+end;
+$$;
+
+revoke all on function public.checkout_brizz_telegram_wallet(uuid, text, text, text, text, text, text, jsonb, bigint) from public, anon, authenticated;
+grant execute on function public.checkout_brizz_telegram_wallet(uuid, text, text, text, text, text, text, jsonb, bigint) to service_role;
+
