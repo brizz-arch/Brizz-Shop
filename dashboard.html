@@ -122,7 +122,7 @@
             <option value="eSewa">eSewa QR</option>
             <option value="QR / Bank transfer">Prime Bank QR</option>
           </select>
-          <div class="payment-qr-grid" id="payment-qr-grid" aria-label="Official BRIZZ STORE payment QR codes">
+          <div class="payment-qr-grid" id="payment-qr-grid" aria-label="Official BRIZZ STORE payment QR codes" hidden>
             <article class="payment-qr-card" data-payment-qr="eSewa">
               <div class="payment-qr-title">eSewa</div>
               <img src="/assets/payments/esewa-qr.png?v=20261202-fixed" alt="eSewa payment QR code" width="616" height="616" loading="eager" decoding="async">
@@ -134,7 +134,7 @@
               <p class="payment-qr-error" hidden>QR image could not load. Refresh the page or contact support.</p>
             </article>
           </div>
-          <div class="payment-instructions" id="payment-instructions" aria-live="polite">Both official QR codes are displayed above. Choose the payment method you used, then upload your receipt.</div>
+          <div class="payment-instructions" id="payment-instructions" aria-live="polite">Choose a payment method to display its QR code.</div>
           <label>Payment screenshot / receipt<input id="payment-proof" type="file" accept="image/png,image/jpeg,image/webp" required></label>
           <p class="limits">Image only · Maximum 5 MB · Do not upload passwords or private account details.</p>
           <button class="primary-button" id="submit-topup" type="button">Submit top-up request <span>→</span></button>
