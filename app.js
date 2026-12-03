@@ -67,7 +67,7 @@
     const escape = (value) => String(value == null ? "" : value).replace(/[&<>"']/g, (character) =>
       ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[character])
     );
-    list.innerHTML = rows.slice(0,10).map((row,index) =>
+    list.innerHTML = rows.map((row,index) =>
       '<div class="public-referral-row">' +
         '<span class="public-referral-rank">' + (index+1) + '</span>' +
         '<span class="public-referral-avatar">' + escape((row.display_name || "B").trim().charAt(0).toUpperCase() || "B") + '</span>' +
