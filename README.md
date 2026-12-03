@@ -158,3 +158,17 @@ After the Telegram webhook is configured, the private store-admin chat can use:
 - Optional `ADMIN_USER_ID` may be set to the store owner's Supabase Auth UUID so Telegram top-up reviews are attributed in `reviewed_by`. If omitted, the review still works but that audit field remains empty.
 
 To reconnect the webhook after changing the token, URL or secret, visit the protected `/api/set-webhook?secret=...` setup endpoint again. Keep the setup secret private and rotate it if exposed.
+
+## Shop directly inside Telegram (or use the website)
+
+Customers can order either way. Telegram and the website share the same catalogue, store_orders records, customer wallet and manual fulfilment workflow.
+
+- /start opens the Telegram shop menu; /shop or /catalog lists the same product plans and prices used by the website.
+- The bot guides the customer through product, duration, quantity, contact details and required product details (including the Free Fire Player ID).
+- Telegram orders are saved to the existing store_orders table. Manual-payment orders stay pending until the admin verifies the funds. A payment screenshot sent to the bot is forwarded to the private admin chat for review; screenshots alone never approve payment.
+- Linked customers can choose their existing wallet balance in Telegram. The database function checks the Telegram-account link, locks and debits the wallet, creates the order and records the purchase in one transaction. Approved reseller discounts match the website rules and do not apply to game top-ups.
+- /myorders shows Telegram orders and, for linked accounts, website orders and manually delivered keys. /wallet shows a linked wallet balance. Admin status changes and manual key delivery are sent to the linked Telegram chat when available.
+- To link: sign in to the website, open Dashboard → Profile → Connect your Telegram, generate the one-time code, send /link to the bot, and paste the code. It expires after 10 minutes and can only be used once. Linking is optional; unlinked customers can still shop in Telegram using manual payment.
+- Wallet top-ups and receipt submission stay on the website for now. Top-ups are always manually verified. Product keys are also delivered manually from the Admin dashboard until a real supplier API is configured.
+
+The Telegram linking tables and two service-role-only database functions are included at the end of supabase/schema.sql. Their tables have RLS enabled with no customer-facing policies; all access is through server-side functions using the service-role key.
