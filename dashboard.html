@@ -103,6 +103,17 @@
             <button class="ghost-button" id="profile-sign-out" type="button">Sign out</button>
             <p class="message" id="profile-message" role="status"></p>
           </div>
+          <div class="panel telegram-link-panel">
+            <div class="eyebrow">CONNECTED SHOPPING</div><h3>Connect your Telegram</h3>
+            <p class="muted">Link your Telegram account to use the same wallet and view website orders inside the BRIZZ STORE bot. Shopping without linking still works.</p>
+            <p class="muted" id="telegram-link-status">Checking Telegram connection...</p>
+            <button class="primary-button" id="generate-telegram-link" type="button">Generate one-time code <span>→</span></button>
+            <div class="referral-code" id="telegram-link-code" hidden></div>
+            <p class="message" id="telegram-link-message" role="status" aria-live="polite"></p>
+          </div>
+          <div class="panel profile-signout-panel">
+            <button class="ghost-button" id="profile-sign-out" type="button">Sign out</button>
+          </div>
         </section>
         <section class="account-view hidden" data-view="wallet">
         <div class="wallet-columns">
