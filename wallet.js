@@ -167,6 +167,21 @@
       const link = location.origin + "/wallet?ref=" + encodeURIComponent(p.referral_code || "");
       $("referral-link").value = link;
       $("referral-count").textContent = Number(data.referralCount || 0) + " people referred";
+      const referralHistory = $("referral-history");
+      if (referralHistory) {
+        const referredUsers = Array.isArray(data.referredUsers) ? data.referredUsers : [];
+        referralHistory.innerHTML = referredUsers.length ? referredUsers.map((member) => {
+          const joined = member.joined_at ? new Date(member.joined_at) : null;
+          const joinedLabel = joined && !Number.isNaN(joined.getTime())
+            ? joined.toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"})
+            : "Date unavailable";
+          const displayName = escapeHtml(member.display_name || "BRIZZ Member");
+          const initial = escapeHtml((member.display_name || "B").trim().charAt(0).toUpperCase() || "B");
+          return '<div class="referral-history-row"><span class="referral-history-avatar">' + initial +
+            '</span><span class="referral-history-person"><strong>' + displayName +
+            '</strong><small>Joined ' + joinedLabel + '</small></span><span class="referral-history-status">JOINED</span></div>';
+        }).join("") : '<p class="muted referral-history-empty">No one has joined using your link yet. Share it to invite your first friend.</p>';
+      }
       const isApprovedReseller = p.reseller_status === "approved";
       const roleTitle = $("dashboard-account-role");
       if (roleTitle) roleTitle.textContent = isApprovedReseller ? "RESELLER ACCOUNT" : "MEMBER ACCOUNT";
