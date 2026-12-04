@@ -644,3 +644,43 @@ body{background:#030405;color:#f5f5f7}
 .public-referral-empty span{font-size:12px}
 .public-referral-footnote{font-size:10px;color:#7d8490;line-height:1.6;margin:18px 0 0}
 @media(max-width:580px){.public-referral-stats{grid-template-columns:1fr 1fr}.public-referral-stats a{grid-column:1/-1;text-align:center}.public-referral-row{grid-template-columns:26px 34px minmax(0,1fr) auto;gap:8px;min-height:60px}.public-referral-count{font-size:14px}.public-referral-name{font-size:12px}}
+
+
+/* BRIZZ STORE — final responsive interaction polish */
+:root{scrollbar-color:#3a3038 #090a0d}
+.site-header{position:sticky;top:0;z-index:40;background:#090a0df2;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.mobile-menu:not([hidden]){max-height:min(78svh,620px);overflow:auto;overscroll-behavior:contain}
+.filter-tabs{max-width:100%;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.filter-tabs::-webkit-scrollbar{display:none}
+.filter-tab{flex:0 0 auto;min-height:40px}
+.search-wrap:focus-within{border-color:#9d4653;box-shadow:0 0 0 3px #e13d4c18}
+.product-card{display:flex;flex-direction:column}
+.product-info{display:flex;flex:1;flex-direction:column}
+.product-purchase{margin-top:auto;padding-top:14px}
+.product-card .variant-select:focus-visible,.form-label input:focus-visible,.form-label select:focus-visible,.form-label textarea:focus-visible{outline:2px solid #f06a77;outline-offset:2px}
+.add-button:active,.button:active,.account-link:active{transform:scale(.98)}
+.modal{max-height:min(88svh,780px);overflow-y:auto;overscroll-behavior:contain}
+.checkout-modal form{padding-bottom:max(4px,env(safe-area-inset-bottom))}
+.toast{bottom:max(22px,env(safe-area-inset-bottom))}
+@media(max-width:620px){
+ .site-header{width:100%;padding-inline:17px}
+ .mobile-menu:not([hidden]){top:68px;left:10px;right:10px}
+ .header-actions{gap:7px}
+ .reference-actions .account-link{padding:5px}
+ .reference-actions .cart-trigger,.reference-actions .notification-button{width:36px;height:38px}
+ .product-card{min-height:100%}
+ .product-card .product-purchase{gap:9px}
+ .product-card .add-button{min-height:42px}
+ .modal{width:calc(100% - 18px);padding:16px;border-radius:14px}
+ .modal-header h2{font-size:22px}
+}
+@media(max-width:380px){
+ .product-grid{grid-template-columns:1fr}
+ .product-card{padding:13px}
+ .product-art{height:165px}
+ .product-card .product-purchase{flex-direction:row;align-items:center}
+ .product-card .add-button{width:auto;min-width:112px}
+}
+@media(prefers-reduced-motion:reduce){
+ .site-header,.product-card,.add-button,.account-link{transition:none!important}
+}
