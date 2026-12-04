@@ -5,6 +5,7 @@
   let session = null;
   let adminData = { orders: [], topups: [], resellers: [], botUsers: [] };
   let activeTab = "orders";
+  let couponData = [];
   function showMessage(text, success) {
     $("admin-message").textContent = text || "";
     $("admin-message").classList.toggle("success", Boolean(success));
@@ -36,7 +37,7 @@
   }
   function applyAdminSearch() {
     const query = ($("admin-search")?.value || "").trim().toLowerCase();
-    const sectionId = activeTab === "orders" ? "orders-section" : activeTab === "wallet" ? "wallet-section" : activeTab === "resellers" ? "resellers-section" : "bot-users-section";
+    const sectionId = activeTab === "orders" ? "orders-section" : activeTab === "wallet" ? "wallet-section" : activeTab === "resellers" ? "resellers-section" : activeTab === "bot-users" ? "bot-users-section" : "coupons-section";
     const cards = Array.from(document.querySelectorAll("#" + sectionId + " .review-card, #" + sectionId + " .order-card"));
     let visible = 0;
     cards.forEach(card => {
@@ -143,6 +144,50 @@
       $("orders-list").innerHTML = '<div class="panel muted">' + safe(error.message) + '</div>';
     }
   }
+
+  async function loadCoupons() {
+    $("coupons-list").innerHTML='<div class="panel muted">Loading coupon codes...</div>';
+    try {
+      const data=await request("/api/admin/coupons");
+      couponData=data.coupons||[];
+      if(!couponData.length){$("coupons-list").innerHTML='<div class="panel muted">No coupon codes yet. Create your first discount above.</div>';return;}
+      $("coupons-list").innerHTML=couponData.map(c=>{
+        const discount=c.discount_type==="percent"?Number(c.discount_value)+"% OFF":"NPR "+Number(c.discount_value).toLocaleString("en-IN")+" OFF";
+        const usage=c.max_uses===null?"Unlimited uses":Number(c.used_count)+" / "+Number(c.max_uses)+" used";
+        const expiry=c.expires_at?"Expires "+dateLabel(c.expires_at):"No expiry";
+        return '<article class="panel coupon-admin-card"><div class="review-head"><div><div class="eyebrow">COUPON CODE</div><h3 class="coupon-code-title">'+safe(c.code)+'</h3><p class="muted">'+safe(discount)+' · Minimum NPR '+Number(c.min_order_npr||0).toLocaleString("en-IN")+'</p><p class="review-date">'+safe(usage)+' · '+safe(expiry)+'</p></div><span class="status">'+(c.is_active?'ACTIVE':'PAUSED')+'</span></div><button type="button" class="ghost-button" data-coupon-toggle="'+safe(c.id)+'" data-active="'+String(Boolean(c.is_active))+'">'+(c.is_active?'Pause coupon':'Activate coupon')+'</button></article>';
+      }).join("");
+      document.querySelectorAll("[data-coupon-toggle]").forEach(button=>button.addEventListener("click",toggleCoupon));
+      applyAdminSearch();
+    }catch(error){$("coupons-list").innerHTML='<div class="panel muted">'+safe(error.message)+'</div>';}
+  }
+  async function toggleCoupon(event){
+    const button=event.currentTarget;button.disabled=true;
+    try{
+      await request("/api/admin/coupons",{id:button.dataset.couponToggle,is_active:button.dataset.active!=="true"},"PATCH");
+      showMessage("Coupon status updated.",true);await loadCoupons();
+    }catch(error){showMessage(error.message);button.disabled=false;}
+  }
+  async function createCoupon(event){
+    event.preventDefault();
+    const button=$("coupon-create-button");button.disabled=true;
+    const value={
+      code:$("coupon-new-code").value.trim().toUpperCase(),
+      discount_type:$("coupon-new-type").value,
+      discount_value:Number($("coupon-new-value").value),
+      min_order_npr:Number($("coupon-new-min").value||0),
+      max_discount_npr:$("coupon-new-cap").value||null,
+      max_uses:$("coupon-new-uses").value||null,
+      starts_at:$("coupon-new-start").value||null,
+      expires_at:$("coupon-new-expiry").value||null
+    };
+    try{
+      await request("/api/admin/coupons",value,"POST");
+      $("coupon-create-form").reset();$("coupon-new-min").value="0";
+      showMessage("Coupon created and ready to use.",true);await loadCoupons();
+    }catch(error){showMessage(error.message);}
+    finally{button.disabled=false;}
+  }
   async function loadBotUsers() {
     $("bot-users-list").innerHTML = '<div class="panel muted">Loading Telegram users...</div>';
     try {
@@ -225,11 +270,12 @@
     $("wallet-section").classList.toggle("hidden", tab !== "wallet");
     $("resellers-section").classList.toggle("hidden", tab !== "resellers");
     $("bot-users-section").classList.toggle("hidden", tab !== "bot-users");
+    $("coupons-section").classList.toggle("hidden", tab !== "coupons");
     if ($("admin-search")) $("admin-search").value = "";
     applyAdminSearch();
   }
   async function reloadDashboard() {
-    await Promise.all([loadOrders(), loadRequests(), loadResellers(), loadBotUsers()]);
+    await Promise.all([loadOrders(), loadRequests(), loadResellers(), loadBotUsers(), loadCoupons()]);
   }
   async function reviewRequest(event) {
     const card = event.currentTarget.closest("[data-id]");
@@ -296,6 +342,8 @@
       } finally { $("login-button").disabled = false; }
     });
     $("reload-requests").addEventListener("click", reloadDashboard);
+    $("coupon-create-form").addEventListener("submit", createCoupon);
+    $("coupon-new-type").addEventListener("change",()=>{$("coupon-new-value").max=$("coupon-new-type").value==="percent"?"100":"";$("coupon-new-cap").disabled=$("coupon-new-type").value==="fixed";if($("coupon-new-cap").disabled)$("coupon-new-cap").value="";});
     $("admin-search").addEventListener("input", applyAdminSearch);
     $("export-orders").addEventListener("click", exportOrders);
     document.querySelectorAll("[data-admin-tab]").forEach((button) => button.addEventListener("click", () => activateAdminTab(button.dataset.adminTab)));
