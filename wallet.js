@@ -259,7 +259,10 @@
       const roleTitle = $("dashboard-account-role");
       if (roleTitle) roleTitle.textContent = isApprovedReseller ? "RESELLER ACCOUNT" : "MEMBER ACCOUNT";
       const roleEyebrow = document.querySelector(".dashboard-user-copy small");
-      if (roleEyebrow) roleEyebrow.textContent = isApprovedReseller ? "BRIZZ RESELLER" : "MEMBER ACCOUNT";
+      if (roleEyebrow) {
+        roleEyebrow.textContent = isApprovedReseller ? "BRIZZ RESELLER" : "MEMBER ACCOUNT";
+        roleEyebrow.classList.toggle("is-reseller", isApprovedReseller);
+      }
       $("reseller-status").textContent = "Reseller status: " + String(p.reseller_status || "customer").toUpperCase();
       $("apply-reseller").disabled = ["pending","approved"].includes(p.reseller_status);
       const rows = data.leaderboard || [];
