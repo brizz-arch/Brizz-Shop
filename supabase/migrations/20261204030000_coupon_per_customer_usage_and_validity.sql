@@ -33,6 +33,22 @@ where customer_key is null;
 alter table public.store_coupon_redemptions
   alter column customer_key set not null;
 
+update public.store_coupon_redemptions r
+set status = case when o.status = 'pending' then 'pending' else 'confirmed' end
+from public.store_orders o
+where o.order_id = r.order_id;
+
+delete from public.store_coupon_redemptions r
+using public.store_orders o
+where o.order_id = r.order_id and o.status = 'cancelled';
+
+update public.store_coupons c
+set used_count = (
+  select count(*)::integer
+  from public.store_coupon_redemptions r
+  where r.coupon_id = c.id and r.status = 'confirmed'
+);
+
 alter table public.store_coupon_redemptions
   drop constraint if exists store_coupon_redemptions_status_check;
 alter table public.store_coupon_redemptions
@@ -178,3 +194,7 @@ revoke all on function public.release_brizz_coupon(text) from public, anon, auth
 grant execute on function public.claim_brizz_coupon(text, uuid, text, bigint, text) to service_role;
 grant execute on function public.confirm_brizz_coupon(text) to service_role;
 grant execute on function public.release_brizz_coupon(text) to service_role;
+
+comment on column public.store_coupons.max_uses is 'Maximum successful or pending coupon uses allowed per individual customer; NULL means unlimited per customer.';
+comment on column public.store_coupons.used_count is 'Total successful coupon redemptions across all customers.';
+comment on column public.store_coupons.validity_days is 'Configured validity duration in days; NULL means no expiry.';
