@@ -22,7 +22,7 @@ const routes = {
 };
 
 module.exports = async function handler(req, res) {
-  const requested = String((req.query && req.query.path) || "").replace(/^\\/+|\\/+$/g, "");
+  const requested = String((req.query && req.query.path) || "").split("/").filter(Boolean).join("/");
   const pathname = "/api/" + requested;
   const route = routes[pathname];
 
