@@ -348,7 +348,7 @@
         response = await fetch("/api/wallet/checkout", {
           method: "POST",
           headers: { "Content-Type": "application/json", Authorization: "Bearer " + session.access_token },
-          body: JSON.stringify({ name: payload.name, contact: payload.contact, note: payload.note, items: payload.items })
+          body: JSON.stringify({ name: payload.name, contact: payload.contact, note: payload.note, items: payload.items, couponCode: payload.couponCode })
         });
       } else {
         const orderHeaders = { "Content-Type": "application/json" };
