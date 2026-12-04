@@ -26,8 +26,9 @@ module.exports = async function handler(req, res) {
   const pathname = "/api/" + requested;
   const route = routes[pathname];
   if (!route) {
-    res.status(404).setHeader("Content-Type", "application/json; charset=utf-8");
-    return res.send(JSON.stringify({ error: "API route not found." }));
+    res.statusCode = 404;
+    res.setHeader("Content-Type", "application/json; charset=utf-8");
+    return res.end(JSON.stringify({ error: "API route not found." }));
   }
   return route(req, res);
 };
