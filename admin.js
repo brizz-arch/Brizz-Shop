@@ -153,11 +153,17 @@
       if(!couponData.length){$("coupons-list").innerHTML='<div class="panel muted">No coupon codes yet. Create your first discount above.</div>';return;}
       $("coupons-list").innerHTML=couponData.map(c=>{
         const discount=c.discount_type==="percent"?Number(c.discount_value)+"% OFF":"NPR "+Number(c.discount_value).toLocaleString("en-IN")+" OFF";
-        const usage=c.max_uses===null?"Unlimited uses":Number(c.used_count)+" / "+Number(c.max_uses)+" used";
-        const expiry=c.expires_at?"Expires "+dateLabel(c.expires_at):"No expiry";
-        return '<article class="panel coupon-admin-card"><div class="review-head"><div><div class="eyebrow">COUPON CODE</div><h3 class="coupon-code-title">'+safe(c.code)+'</h3><p class="muted">'+safe(discount)+' · Minimum NPR '+Number(c.min_order_npr||0).toLocaleString("en-IN")+'</p><p class="review-date">'+safe(usage)+' · '+safe(expiry)+'</p></div><span class="status">'+(c.is_active?'ACTIVE':'PAUSED')+'</span></div><button type="button" class="ghost-button" data-coupon-toggle="'+safe(c.id)+'" data-active="'+String(Boolean(c.is_active))+'">'+(c.is_active?'Pause coupon':'Activate coupon')+'</button></article>';
+        const perCustomer=c.max_uses===null?"Unlimited uses per customer":Number(c.max_uses)+" use"+(Number(c.max_uses)===1?"":"s")+" per customer";
+        const usage=Number(c.used_count||0)+" successful purchase"+(Number(c.used_count)===1?"":"s");
+        let expiry="No expiry";
+        if(c.expires_at){
+          const remaining=Date.parse(c.expires_at)-Date.now();
+          expiry=remaining<=0?"Expired":(Math.ceil(remaining/86400000)+" day"+(Math.ceil(remaining/86400000)===1?"":"s")+" left · expires "+dateLabel(c.expires_at));
+        }
+        return '<article class="panel coupon-admin-card"><div class="review-head"><div><div class="eyebrow">SHARED COUPON CODE</div><h3 class="coupon-code-title">'+safe(c.code)+'</h3><p class="muted">'+safe(discount)+' · Minimum NPR '+Number(c.min_order_npr||0).toLocaleString("en-IN")+'</p><p class="review-date">'+safe(perCustomer)+' · '+safe(usage)+'</p><p class="review-date">'+safe(expiry)+'</p></div><span class="status">'+(c.is_active?'ACTIVE':'PAUSED')+'</span></div><div class="coupon-admin-actions"><button type="button" class="ghost-button" data-coupon-edit="'+safe(c.id)+'">Edit limits / days</button><button type="button" class="ghost-button" data-coupon-toggle="'+safe(c.id)+'" data-active="'+String(Boolean(c.is_active))+'">'+(c.is_active?'Pause coupon':'Activate coupon')+'</button></div></article>';
       }).join("");
       document.querySelectorAll("[data-coupon-toggle]").forEach(button=>button.addEventListener("click",toggleCoupon));
+      document.querySelectorAll("[data-coupon-edit]").forEach(button=>button.addEventListener("click",editCoupon));
       applyAdminSearch();
     }catch(error){$("coupons-list").innerHTML='<div class="panel muted">'+safe(error.message)+'</div>';}
   }
@@ -166,6 +172,24 @@
     try{
       await request("/api/admin/coupons",{id:button.dataset.couponToggle,is_active:button.dataset.active!=="true"},"PATCH");
       showMessage("Coupon status updated.",true);await loadCoupons();
+    }catch(error){showMessage(error.message);button.disabled=false;}
+  }
+  async function editCoupon(event){
+    const button=event.currentTarget;
+    const coupon=couponData.find(item=>item.id===button.dataset.couponEdit);
+    if(!coupon)return;
+    const uses=window.prompt("Maximum uses for EACH customer (leave blank for unlimited):",coupon.max_uses==null?"":String(coupon.max_uses));
+    if(uses===null)return;
+    const currentDays=coupon.validity_days==null?(coupon.expires_at?String(Math.max(1,Math.ceil((Date.parse(coupon.expires_at)-Date.now())/86400000))):""):String(coupon.validity_days);
+    const days=window.prompt("Coupon validity in days from now (leave blank for no expiry):",currentDays);
+    if(days===null)return;
+    if((uses.trim()&&(!Number.isInteger(Number(uses))||Number(uses)<1))||(days.trim()&&(!Number.isInteger(Number(days))||Number(days)<1||Number(days)>3650))){
+      showMessage("Enter a positive whole number for uses and 1–3650 days for validity.");return;
+    }
+    button.disabled=true;
+    try{
+      await request("/api/admin/coupons",{id:coupon.id,max_uses:uses.trim()?Number(uses):null,duration_days:days.trim()?Number(days):null},"PATCH");
+      showMessage("Coupon limits and validity updated.",true);await loadCoupons();
     }catch(error){showMessage(error.message);button.disabled=false;}
   }
   async function createCoupon(event){
@@ -179,12 +203,12 @@
       max_discount_npr:$("coupon-new-cap").value||null,
       max_uses:$("coupon-new-uses").value||null,
       starts_at:$("coupon-new-start").value?new Date($("coupon-new-start").value).toISOString():null,
-      expires_at:$("coupon-new-expiry").value?new Date($("coupon-new-expiry").value).toISOString():null
+      duration_days:$("coupon-new-days").value||null
     };
     try{
       await request("/api/admin/coupons",value,"POST");
       $("coupon-create-form").reset();$("coupon-new-min").value="0";
-      showMessage("Coupon created and ready to use.",true);await loadCoupons();
+      showMessage("Shared coupon created. Every customer has their own usage allowance.",true);await loadCoupons();
     }catch(error){showMessage(error.message);}
     finally{button.disabled=false;}
   }
