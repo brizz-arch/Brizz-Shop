@@ -40,6 +40,7 @@
         <button class="admin-tab" type="button" data-admin-tab="wallet">Wallet top-ups</button>
         <button class="admin-tab" type="button" data-admin-tab="resellers">Resellers</button>
         <button class="admin-tab" type="button" data-admin-tab="bot-users">Bot users</button>
+        <button class="admin-tab" type="button" data-admin-tab="coupons">Coupon codes</button>
       </div>
       <div class="admin-tools">
         <label class="admin-search-label" for="admin-search">Search current section</label>
@@ -50,6 +51,25 @@
       <section class="admin-section hidden" id="wallet-section"><div class="section-subhead"><h3>Pending top-ups</h3><span>Verify before approving</span></div><div id="pending-list" class="admin-list"><div class="panel muted">Loading requests...</div></div></section>
       <section class="admin-section hidden" id="resellers-section"><div class="section-subhead"><h3>Reseller applications</h3><span>Review NPR 1,000 applications</span></div><div id="reseller-list" class="admin-list"><div class="panel muted">Loading applications...</div></div></section>
       <section class="admin-section hidden" id="bot-users-section"><div class="section-subhead"><h3>Telegram bot users</h3><span>Ban or restore access to bot users</span></div><div class="bot-user-summary" id="bot-user-summary">Loading users...</div><div id="bot-users-list" class="admin-list"><div class="panel muted">Loading Telegram users...</div></div></section>
+
+      <section class="admin-section hidden" id="coupons-section">
+        <div class="section-subhead"><h3>Coupon codes</h3><span>Create and control customer discounts</span></div>
+        <form id="coupon-create-form" class="panel coupon-admin-form">
+          <div class="coupon-admin-grid">
+            <label>Coupon code<input id="coupon-new-code" required maxlength="32" pattern="[A-Za-z0-9_-]{3,32}" placeholder="WELCOME10"></label>
+            <label>Discount type<select id="coupon-new-type"><option value="percent">Percentage (%)</option><option value="fixed">Fixed NPR</option></select></label>
+            <label>Discount value<input id="coupon-new-value" type="number" min="1" max="100" required placeholder="10"></label>
+            <label>Minimum order (NPR)<input id="coupon-new-min" type="number" min="0" value="0"></label>
+            <label>Maximum discount (NPR)<input id="coupon-new-cap" type="number" min="1" placeholder="Optional"></label>
+            <label>Usage limit<input id="coupon-new-uses" type="number" min="1" placeholder="Unlimited"></label>
+            <label>Starts at<input id="coupon-new-start" type="datetime-local"></label>
+            <label>Expires at<input id="coupon-new-expiry" type="datetime-local"></label>
+          </div>
+          <button class="primary-button" type="submit" id="coupon-create-button">Create coupon <span>→</span></button>
+          <p class="muted">Percentage coupons can have a maximum discount. Leave usage limit or dates empty for no limit.</p>
+        </form>
+        <div id="coupons-list" class="admin-list"><div class="panel muted">Loading coupons...</div></div>
+      </section>
       <p class="message" id="admin-message" role="status"></p>
     </section>
   </main>
