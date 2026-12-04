@@ -10,6 +10,7 @@
   let currentAuthSession = null;
   let authEventVersion = 0;
   let resellerDiscountPercent = 0;
+  let currentCoupon = null;
   let accountIsSignup = false;
   let authBoot = null;
   let accountResendTimer = null;
@@ -225,6 +226,7 @@
     });
   }
   function addToCart(productId) {
+    clearCoupon();
     const select = byId("variant-" + productId);
     const variantId = select.value;
     const existing = cart.find((item) => item.productId === productId && item.variantId === variantId);
@@ -249,15 +251,46 @@
       container.querySelectorAll("[data-remove]").forEach((button) => {
         button.addEventListener("click", () => {
           cart.splice(Number(button.dataset.remove), 1);
+          clearCoupon();
           saveCart();
           renderCart();
         });
       });
     }
     byId("cart-total").textContent = money(cartTotal());
-    byId("checkout-total").textContent = money(cartTotal());
+    byId("checkout-total").textContent = money(currentCoupon ? currentCoupon.total_npr : cartTotal());
+    const couponSummary = byId("coupon-summary");
+    if (couponSummary) couponSummary.textContent = currentCoupon ? "Coupon " + currentCoupon.code + " · You save " + money(currentCoupon.discount_npr) : "";
     byId("checkout-button").disabled = !cart.length;
     byId("checkout-button").style.opacity = cart.length ? "1" : ".45";
+  }
+  function clearCoupon() {
+    currentCoupon = null;
+    const input = byId("coupon-code"), message = byId("coupon-message"), summary = byId("coupon-summary");
+    if (input) input.value = "";
+    if (message) { message.textContent = ""; message.className = "coupon-message"; }
+    if (summary) summary.textContent = "";
+    if (byId("checkout-total")) byId("checkout-total").textContent = money(cartTotal());
+  }
+  async function applyCoupon() {
+    const code = byId("coupon-code").value.trim().toUpperCase();
+    const message = byId("coupon-message"), button = byId("apply-coupon");
+    if (!code) { message.textContent = "Enter a coupon code first."; return; }
+    button.disabled = true; message.textContent = "Checking coupon...";
+    try {
+      const response = await fetch("/api/coupon/validate", {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({code,items:cart.map(item=>({productId:item.productId,variantId:item.variantId,quantity:item.quantity}))})});
+      const result = await response.json().catch(()=>({}));
+      if (!response.ok) throw new Error(result.error || "Coupon could not be applied.");
+      currentCoupon = result;
+      byId("checkout-total").textContent = money(result.total_npr);
+      byId("coupon-summary").textContent = "Coupon " + result.code + " applied · You save " + money(result.discount_npr);
+      message.textContent = "Coupon applied successfully."; message.className = "coupon-message success";
+    } catch(error) {
+      currentCoupon = null;
+      byId("checkout-total").textContent = money(cartTotal());
+      byId("coupon-summary").textContent = "";
+      message.textContent = error.message; message.className = "coupon-message error";
+    } finally { button.disabled = false; }
   }
   function configureOrderDetails() {
     const items = cart.map((item) => catalog.products.find((product) => product.id === item.productId)).filter(Boolean);
@@ -296,7 +329,8 @@
       contact: String(data.get("contact") || "").trim(),
       payment: String(data.get("payment") || ""),
       note: String(data.get("note") || "").trim(),
-      items: cart.map((item) => ({ productId: item.productId, variantId: item.variantId, quantity: item.quantity }))
+      items: cart.map((item) => ({ productId: item.productId, variantId: item.variantId, quantity: item.quantity })),
+      couponCode: currentCoupon ? currentCoupon.code : ""
     };
     button.disabled = true;
     button.textContent = "Sending order...";
@@ -334,6 +368,7 @@
         ? "Payment successful. Order " + result.orderId + " is confirmed. Remaining wallet balance: " + money(result.balance) + (result.notificationSent === false ? ". Admin alert is delayed; your order is saved." : ".")
         : "Order request saved. Reference: " + result.orderId + (result.notificationSent === false ? ". Your request is recorded; support notification is delayed. Contact us on Telegram if needed." : ". The BRIZZ STORE team will contact you.");
       cart = [];
+      currentCoupon = null;
       saveCart();
       renderCart();
       form.reset();
@@ -625,6 +660,8 @@
       openDialog("checkout-dialog");
     });
     byId("checkout-form").addEventListener("submit", submitOrder);
+    byId("apply-coupon").addEventListener("click", applyCoupon);
+    byId("coupon-code").addEventListener("input", () => { if (currentCoupon) clearCoupon(); });
     const paymentSelect = byId("checkout-form").elements.payment;
     paymentSelect.addEventListener("change", () => {
       byId("checkout-footnote").textContent = paymentSelect.value === "Wallet balance"
