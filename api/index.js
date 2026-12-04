@@ -3,6 +3,8 @@ const routes = {
   "/api/set-webhook": require("../lib/api/set-webhook"),
   "/api/telegram": require("../lib/api/telegram"),
   "/api/admin/orders": require("../lib/api/admin/orders"),
+  "/api/admin/coupons": require("../lib/api/admin/coupons"),
+  "/api/coupon/validate": require("../lib/api/coupon/validate"),
   "/api/admin/bot-users": require("../lib/api/admin/bot-users"),
   "/api/admin/resellers": require("../lib/api/admin/resellers"),
   "/api/admin/wallet-approve": require("../lib/api/admin/wallet-approve"),
