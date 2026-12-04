@@ -345,3 +345,5 @@
  .review-actions button{min-height:44px}
 }
 @media(prefers-reduced-motion:reduce){.wallet-header,.account-nav,.primary-button{transition:none!important}}
+
+.dashboard-user-copy small.is-reseller{border-color:#345d82;background:#142638;color:#9bd2ff}
