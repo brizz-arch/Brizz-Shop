@@ -178,8 +178,8 @@
       min_order_npr:Number($("coupon-new-min").value||0),
       max_discount_npr:$("coupon-new-cap").value||null,
       max_uses:$("coupon-new-uses").value||null,
-      starts_at:$("coupon-new-start").value||null,
-      expires_at:$("coupon-new-expiry").value||null
+      starts_at:$("coupon-new-start").value?new Date($("coupon-new-start").value).toISOString():null,
+      expires_at:$("coupon-new-expiry").value?new Date($("coupon-new-expiry").value).toISOString():null
     };
     try{
       await request("/api/admin/coupons",value,"POST");
