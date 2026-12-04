@@ -654,14 +654,14 @@
     byId("open-cart").addEventListener("click", () => { renderCart(); openDialog("cart-dialog"); });
     byId("checkout-button").addEventListener("click", () => {
       if (!cart.length) return;
-      byId("checkout-total").textContent = money(cartTotal());
+      byId("checkout-total").textContent = money(currentCoupon ? currentCoupon.total_npr : cartTotal());
       configureOrderDetails();
       closeDialog("cart-dialog");
       openDialog("checkout-dialog");
     });
     byId("checkout-form").addEventListener("submit", submitOrder);
     byId("apply-coupon").addEventListener("click", applyCoupon);
-    byId("coupon-code").addEventListener("input", () => { if (currentCoupon) clearCoupon(); });
+    byId("coupon-code").addEventListener("input", () => { if (currentCoupon) { currentCoupon = null; byId("coupon-summary").textContent = ""; byId("checkout-total").textContent = money(cartTotal()); byId("coupon-message").textContent = "Apply the updated code to use it."; byId("coupon-message").className = "coupon-message"; } });
     const paymentSelect = byId("checkout-form").elements.payment;
     paymentSelect.addEventListener("change", () => {
       byId("checkout-footnote").textContent = paymentSelect.value === "Wallet balance"
