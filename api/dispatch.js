@@ -1,24 +1,24 @@
 const routes = {
-  "/api/order": require("../lib/api/order"),
-  "/api/set-webhook": require("../lib/api/set-webhook"),
-  "/api/telegram": require("../lib/api/telegram"),
-  "/api/admin/orders": require("../lib/api/admin/orders"),
-  "/api/admin/coupons": require("../lib/api/admin/coupons"),
-  "/api/coupon/validate": require("../lib/api/coupon/validate"),
-  "/api/admin/bot-users": require("../lib/api/admin/bot-users"),
-  "/api/admin/resellers": require("../lib/api/admin/resellers"),
-  "/api/admin/wallet-approve": require("../lib/api/admin/wallet-approve"),
-  "/api/admin/wallet-pending": require("../lib/api/admin/wallet-pending"),
-  "/api/wallet/account": require("../lib/api/wallet/account"),
-  "/api/wallet/balance": require("../lib/api/wallet/balance"),
-  "/api/wallet/checkout": require("../lib/api/wallet/checkout"),
-  "/api/wallet/config": require("../lib/api/wallet/config"),
-  "/api/wallet/auth-status": require("../lib/api/wallet/auth-status"),
-  "/api/wallet/orders": require("../lib/api/wallet/orders"),
-  "/api/wallet/referral": require("../lib/api/wallet/referral"),
-  "/api/wallet/reseller": require("../lib/api/wallet/reseller"),
-  "/api/wallet/topup": require("../lib/api/wallet/topup"),
-  "/api/wallet/telegram-link": require("../lib/api/wallet/telegram-link")
+  "/api/order": () => require("../lib/api/order"),
+  "/api/set-webhook": () => require("../lib/api/set-webhook"),
+  "/api/telegram": () => require("../lib/api/telegram"),
+  "/api/admin/orders": () => require("../lib/api/admin/orders"),
+  "/api/admin/coupons": () => require("../lib/api/admin/coupons"),
+  "/api/coupon/validate": () => require("../lib/api/coupon/validate"),
+  "/api/admin/bot-users": () => require("../lib/api/admin/bot-users"),
+  "/api/admin/resellers": () => require("../lib/api/admin/resellers"),
+  "/api/admin/wallet-approve": () => require("../lib/api/admin/wallet-approve"),
+  "/api/admin/wallet-pending": () => require("../lib/api/admin/wallet-pending"),
+  "/api/wallet/account": () => require("../lib/api/wallet/account"),
+  "/api/wallet/balance": () => require("../lib/api/wallet/balance"),
+  "/api/wallet/checkout": () => require("../lib/api/wallet/checkout"),
+  "/api/wallet/config": () => require("../lib/api/wallet/config"),
+  "/api/wallet/auth-status": () => require("../lib/api/wallet/auth-status"),
+  "/api/wallet/orders": () => require("../lib/api/wallet/orders"),
+  "/api/wallet/referral": () => require("../lib/api/wallet/referral"),
+  "/api/wallet/reseller": () => require("../lib/api/wallet/reseller"),
+  "/api/wallet/topup": () => require("../lib/api/wallet/topup"),
+  "/api/wallet/telegram-link": () => require("../lib/api/wallet/telegram-link")
 };
 
 module.exports = async function handler(req, res) {
@@ -33,7 +33,9 @@ module.exports = async function handler(req, res) {
   }
 
   try {
-    return await route(req, res);
+    // Load only the selected route. One broken unrelated module must not crash every API endpoint.
+    const handler = route();
+    return await handler(req, res);
   } catch (error) {
     console.error("BRIZZ API dispatcher failed:", error && error.stack || error);
     if (res.headersSent) return res.end();
