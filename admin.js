@@ -292,12 +292,17 @@
     }
   }
   async function init() {
+    $("login-button").disabled = true;
+    $("admin-google-signin").disabled = true;
     try {
-      const response = await fetch("/api/wallet/config", { cache: "no-store" });
-      const config = await response.json();
-      if (!response.ok || !config.supabaseUrl || !config.supabaseAnonKey) throw new Error("Wallet backend is not configured.");
-      supabase = window.supabase.createClient(config.supabaseUrl, config.supabaseAnonKey);
+      if (!window.brizzAuth || typeof window.brizzAuth.bootstrap !== "function") {
+        throw new Error("BRIZZ authentication could not start. Refresh the page and try again.");
+      }
+      const auth = await window.brizzAuth.bootstrap();
+      supabase = auth.client;
+      if (!supabase || !supabase.auth) throw new Error("Supabase authentication did not initialize. Please refresh.");
       const current = await supabase.auth.getSession();
+      if (current.error) throw current.error;
       if (current.data.session) {
         session = current.data.session;
         await revealAdmin();
@@ -310,12 +315,20 @@
           Promise.resolve().then(() => revealAdmin());
         }
       });
+      $("login-button").disabled = false;
+      $("admin-google-signin").disabled = false;
     } catch (error) {
-      $("admin-auth-message").textContent = error.message;
+      $("admin-auth-message").textContent = error.message || "Authentication initialization failed.";
       $("login-button").disabled = true;
+      $("admin-google-signin").disabled = true;
+      return;
     }
     $("admin-google-signin").addEventListener("click", async () => {
       const button = $("admin-google-signin");
+      if (!supabase || !supabase.auth) {
+        $("admin-auth-message").textContent = "Authentication is still initializing. Refresh and try again.";
+        return;
+      }
       button.disabled = true;
       $("admin-auth-message").textContent = "Opening Google sign-in...";
       try {
@@ -331,6 +344,10 @@
     });
     $("admin-login").addEventListener("submit", async (event) => {
       event.preventDefault();
+      if (!supabase || !supabase.auth) {
+        $("admin-auth-message").textContent = "Authentication is not ready. Refresh and try again.";
+        return;
+      }
       $("login-button").disabled = true;
       try {
         const result = await supabase.auth.signInWithPassword({ email: $("admin-email").value.trim(), password: $("admin-password").value });
@@ -347,7 +364,7 @@
     $("admin-search").addEventListener("input", applyAdminSearch);
     $("export-orders").addEventListener("click", exportOrders);
     document.querySelectorAll("[data-admin-tab]").forEach((button) => button.addEventListener("click", () => activateAdminTab(button.dataset.adminTab)));
-    $("admin-signout").addEventListener("click", async () => { await supabase.auth.signOut(); session = null; $("admin-auth").classList.remove("hidden"); $("admin-panel").classList.add("hidden"); });
+    $("admin-signout").addEventListener("click", async () => { if (!supabase || !supabase.auth) return; await supabase.auth.signOut(); session = null; $("admin-auth").classList.remove("hidden"); $("admin-panel").classList.add("hidden"); });
   }
   async function revealAdmin() {
     $("admin-auth").classList.add("hidden");
