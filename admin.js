@@ -159,12 +159,15 @@
       $("bot-users-list").innerHTML = users.map(user => {
         const username = user.username ? '@' + safe(user.username.replace(/^@/, '')) : 'No Telegram username';
         const displayName = [user.first_name, user.last_name].filter(Boolean).join(' ') || 'Telegram user';
-        const status = user.is_banned ? 'BANNED' : 'ACTIVE';
+        const isOwner = user.role === 'owner';
+        const role = user.role || 'user';
+        const status = isOwner ? 'OWNER' : (user.is_banned ? 'BANNED' : 'ACTIVE');
+        const roleBadge = '<span class="bot-role-badge bot-role-' + safe(role) + '">' + safe(role.toUpperCase()) + '</span>';
         return '<article class="panel bot-user-card" data-telegram-user-id="' + safe(user.telegram_user_id) + '">' +
-          '<div class="bot-user-main"><div class="bot-user-avatar">' + safe((user.first_name || user.username || 'T').slice(0,1).toUpperCase()) + '</div><div class="bot-user-identity"><div class="bot-user-username">' + safe(username) + '</div><h3>' + safe(displayName) + '</h3><p class="muted">Telegram ID: <code>' + safe(user.telegram_user_id) + '</code></p></div><span class="bot-user-status ' + (user.is_banned ? 'is-banned' : 'is-active') + '">' + status + '</span></div>' +
+          '<div class="bot-user-main"><div class="bot-user-avatar">' + safe((user.first_name || user.username || 'T').slice(0,1).toUpperCase()) + '</div><div class="bot-user-identity"><div class="bot-user-username">' + safe(username) + '</div><h3>' + safe(displayName) + '</h3><p class="muted">Telegram ID: <code>' + safe(user.telegram_user_id) + '</code></p></div><div class="bot-user-badges">' + roleBadge + '<span class="bot-user-status ' + (user.is_banned ? 'is-banned' : 'is-active') + '">' + status + '</span></div></div>' +
           '<div class="bot-user-meta"><span>First seen <strong>' + safe(dateLabel(user.first_seen_at)) + '</strong></span><span>Last active <strong>' + safe(dateLabel(user.last_seen_at)) + '</strong></span><span>Interactions <strong>' + Number(user.interaction_count || 0).toLocaleString() + '</strong></span></div>' +
           (user.is_banned ? '<p class="bot-ban-reason">Reason: ' + safe(user.ban_reason || 'No reason provided') + ' · Banned ' + safe(dateLabel(user.banned_at)) + '</p>' : '') +
-          '<div class="bot-user-actions">' + (user.is_banned ? '<button type="button" class="unban-user-button" data-user-action="unban">Unban user</button>' : '<button type="button" class="ban-user-button" data-user-action="ban">Ban user</button>') + '</div>' +
+          (isOwner ? '<p class="muted">Protected owner account · ban controls disabled</p>' : '<div class="bot-user-actions">' + (user.is_banned ? '<button type="button" class="unban-user-button" data-user-action="unban">Unban user</button>' : '<button type="button" class="ban-user-button" data-user-action="ban">Ban user</button>') + '</div>') +
           '</article>';
       }).join('');
       document.querySelectorAll('[data-user-action]').forEach(button => button.addEventListener('click', updateBotUserStatus));
