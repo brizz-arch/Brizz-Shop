@@ -61,12 +61,12 @@
             <label>Discount value<input id="coupon-new-value" type="number" min="1" max="100" required placeholder="10"></label>
             <label>Minimum order (NPR)<input id="coupon-new-min" type="number" min="0" value="0"></label>
             <label>Maximum discount (NPR)<input id="coupon-new-cap" type="number" min="1" placeholder="Optional"></label>
-            <label>Usage limit<input id="coupon-new-uses" type="number" min="1" placeholder="Unlimited"></label>
+            <label>Uses per customer<input id="coupon-new-uses" type="number" min="1" placeholder="Unlimited"></label>
             <label>Starts at<input id="coupon-new-start" type="datetime-local"></label>
-            <label>Expires at<input id="coupon-new-expiry" type="datetime-local"></label>
+            <label>Valid for (days)<input id="coupon-new-days" type="number" min="1" max="3650" placeholder="No expiry"></label>
           </div>
           <button class="primary-button" type="submit" id="coupon-create-button">Create coupon <span>→</span></button>
-          <p class="muted">Percentage coupons can have a maximum discount. Leave usage limit or dates empty for no limit.</p>
+          <p class="muted">One shared code works for everyone. The usage limit applies separately to each customer. Coupon usage is counted after payment approval; wallet purchases count immediately. Leave uses or validity days empty for unlimited / no expiry.</p>
         </form>
         <div id="coupons-list" class="admin-list"><div class="panel muted">Loading coupons...</div></div>
       </section>
