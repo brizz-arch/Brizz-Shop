@@ -13,17 +13,17 @@ security definer
 set search_path = public
 as $$
 declare
-  claimed boolean := false;
+  affected_rows bigint := 0;
 begin
   insert into public.telegram_bot_updates(update_id)
   values (p_update_id)
   on conflict (update_id) do nothing;
 
-  get diagnostics claimed = row_count;
+  get diagnostics affected_rows = row_count;
   delete from public.telegram_bot_updates
   where processed_at < now() - interval '7 days';
 
-  return claimed;
+  return affected_rows > 0;
 end;
 $$;
 
