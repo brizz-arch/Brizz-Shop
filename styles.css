@@ -684,3 +684,13 @@ body{background:#030405;color:#f5f5f7}
 @media(prefers-reduced-motion:reduce){
  .site-header,.product-card,.add-button,.account-link{transition:none!important}
 }
+
+/* Coupon code checkout */
+.coupon-entry{margin:4px 0 14px;padding:13px;border:1px solid #303743;border-radius:11px;background:#11151b}
+.coupon-entry>.form-label{margin:0 0 8px}
+.coupon-entry-row{display:flex;gap:8px}
+.coupon-entry-row input{flex:1;min-width:0;height:42px;padding:0 12px;border:1px solid #353d49;border-radius:8px;background:#090c11;color:#fff;font:600 12px "DM Sans";text-transform:uppercase}
+.coupon-entry-row button{padding:0 16px;border:1px solid #9a3b4b;border-radius:8px;background:#54232d;color:#fff;font:700 10px "DM Sans"}
+.coupon-message,.coupon-summary{min-height:15px;margin:8px 0 0;font-size:9px;color:#f08d98}
+.coupon-message.success,.coupon-summary{color:#80d7a5}.coupon-message.error{color:#f08d98}
+.coupon-summary:empty{display:none}
