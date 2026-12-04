@@ -528,8 +528,8 @@
         const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
         const ctx=new AC(),osc=ctx.createOscillator(),gain=ctx.createGain();
         osc.type="sine";osc.frequency.setValueAtTime(620,ctx.currentTime);osc.frequency.exponentialRampToValueAtTime(420,ctx.currentTime+.045);
-        gain.gain.setValueAtTime(.04,ctx.currentTime);gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.055);
-        osc.connect(gain);gain.connect(ctx.destination);osc.start();osc.stop(ctx.currentTime+.06);osc.onended=()=>ctx.close();
+        gain.gain.setValueAtTime(.06,ctx.currentTime);gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.065);
+        osc.connect(gain);gain.connect(ctx.destination);osc.start();osc.stop(ctx.currentTime+.07);osc.onended=()=>ctx.close();
       } catch(_) {}
     });
     try {
