@@ -3,7 +3,7 @@
   const $ = (id) => document.getElementById(id);
   let supabase = null;
   let session = null;
-  let adminData = { orders: [], topups: [], resellers: [] };
+  let adminData = { orders: [], topups: [], resellers: [], botUsers: [] };
   let activeTab = "orders";
   function showMessage(text, success) {
     $("admin-message").textContent = text || "";
@@ -36,7 +36,7 @@
   }
   function applyAdminSearch() {
     const query = ($("admin-search")?.value || "").trim().toLowerCase();
-    const sectionId = activeTab === "orders" ? "orders-section" : activeTab === "wallet" ? "wallet-section" : "resellers-section";
+    const sectionId = activeTab === "orders" ? "orders-section" : activeTab === "wallet" ? "wallet-section" : activeTab === "resellers" ? "resellers-section" : "bot-users-section";
     const cards = Array.from(document.querySelectorAll("#" + sectionId + " .review-card, #" + sectionId + " .order-card"));
     let visible = 0;
     cards.forEach(card => {
@@ -143,6 +143,57 @@
       $("orders-list").innerHTML = '<div class="panel muted">' + safe(error.message) + '</div>';
     }
   }
+  async function loadBotUsers() {
+    $("bot-users-list").innerHTML = '<div class="panel muted">Loading Telegram users...</div>';
+    try {
+      const data = await request("/api/admin/bot-users");
+      adminData.botUsers = data.users || [];
+      const users = adminData.botUsers;
+      const banned = users.filter(user => user.is_banned).length;
+      $("bot-user-summary").innerHTML = '<span><strong>' + users.length + '</strong> tracked users</span><span><strong>' + banned + '</strong> banned</span><span><strong>' + (users.length - banned) + '</strong> active</span>';
+      if (!users.length) {
+        $("bot-users-list").innerHTML = '<div class="panel muted">No Telegram users yet. Users will appear here after they message the BRIZZ bot.</div>';
+        applyAdminSearch();
+        return;
+      }
+      $("bot-users-list").innerHTML = users.map(user => {
+        const username = user.username ? '@' + safe(user.username.replace(/^@/, '')) : 'No Telegram username';
+        const displayName = [user.first_name, user.last_name].filter(Boolean).join(' ') || 'Telegram user';
+        const status = user.is_banned ? 'BANNED' : 'ACTIVE';
+        return '<article class="panel bot-user-card" data-telegram-user-id="' + safe(user.telegram_user_id) + '">' +
+          '<div class="bot-user-main"><div class="bot-user-avatar">' + safe((user.first_name || user.username || 'T').slice(0,1).toUpperCase()) + '</div><div class="bot-user-identity"><div class="bot-user-username">' + safe(username) + '</div><h3>' + safe(displayName) + '</h3><p class="muted">Telegram ID: <code>' + safe(user.telegram_user_id) + '</code></p></div><span class="bot-user-status ' + (user.is_banned ? 'is-banned' : 'is-active') + '">' + status + '</span></div>' +
+          '<div class="bot-user-meta"><span>First seen <strong>' + safe(dateLabel(user.first_seen_at)) + '</strong></span><span>Last active <strong>' + safe(dateLabel(user.last_seen_at)) + '</strong></span><span>Interactions <strong>' + Number(user.interaction_count || 0).toLocaleString() + '</strong></span></div>' +
+          (user.is_banned ? '<p class="bot-ban-reason">Reason: ' + safe(user.ban_reason || 'No reason provided') + ' · Banned ' + safe(dateLabel(user.banned_at)) + '</p>' : '') +
+          '<div class="bot-user-actions">' + (user.is_banned ? '<button type="button" class="unban-user-button" data-user-action="unban">Unban user</button>' : '<button type="button" class="ban-user-button" data-user-action="ban">Ban user</button>') + '</div>' +
+          '</article>';
+      }).join('');
+      document.querySelectorAll('[data-user-action]').forEach(button => button.addEventListener('click', updateBotUserStatus));
+      applyAdminSearch();
+    } catch (error) {
+      $("bot-users-list").innerHTML = '<div class="panel muted">' + safe(error.message) + '</div>';
+    }
+  }
+  async function updateBotUserStatus(event) {
+    const button = event.currentTarget;
+    const card = button.closest('[data-telegram-user-id]');
+    const ban = button.dataset.userAction === 'ban';
+    const reason = ban ? (window.prompt('Reason for banning this Telegram user (optional):') || '') : '';
+    if (ban && !window.confirm('Ban this Telegram user from using the BRIZZ bot?')) return;
+    if (!ban && !window.confirm('Restore this user\'s access to the BRIZZ bot?')) return;
+    button.disabled = true;
+    try {
+      await request('/api/admin/bot-users', {
+        telegram_user_id: card.dataset.telegramUserId,
+        is_banned: ban,
+        ban_reason: reason
+      }, 'POST');
+      showMessage(ban ? 'Telegram user banned. Their bot access is blocked.' : 'Telegram user unbanned.', true);
+      await loadBotUsers();
+    } catch (error) {
+      showMessage(error.message);
+      button.disabled = false;
+    }
+  }
   async function updateOrderStatus(event) {
     const card = event.currentTarget.closest("[data-order-id]");
     const buttons = card.querySelectorAll("button");
@@ -170,11 +221,12 @@
     $("orders-section").classList.toggle("hidden", tab !== "orders");
     $("wallet-section").classList.toggle("hidden", tab !== "wallet");
     $("resellers-section").classList.toggle("hidden", tab !== "resellers");
+    $("bot-users-section").classList.toggle("hidden", tab !== "bot-users");
     if ($("admin-search")) $("admin-search").value = "";
     applyAdminSearch();
   }
   async function reloadDashboard() {
-    await Promise.all([loadOrders(), loadRequests(), loadResellers()]);
+    await Promise.all([loadOrders(), loadRequests(), loadResellers(), loadBotUsers()]);
   }
   async function reviewRequest(event) {
     const card = event.currentTarget.closest("[data-id]");
