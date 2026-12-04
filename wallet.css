@@ -315,7 +315,6 @@
 .dashboard-user-copy{min-width:0}
 .dashboard-user-copy strong{display:block;max-width:210px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .dashboard-user-copy small{display:inline-flex;align-items:center;margin-top:4px;padding:4px 7px;border:1px solid #3b4654;border-radius:999px;background:#18202a;color:#b8c6d7;font-size:8px;font-weight:800;letter-spacing:1px}
-.dashboard-user-copy small:contains("RESELLER") {border-color:#345d82;background:#142638;color:#9bd2ff}
 .panel input:focus-visible,.panel select:focus-visible,.auth-card input:focus-visible{outline:2px solid #e96a77;outline-offset:2px}
 .account-nav:focus-visible,.primary-button:focus-visible,.ghost-button:focus-visible,.amount-presets button:focus-visible{outline:2px solid #f06a77;outline-offset:2px}
 @media(max-width:720px){
