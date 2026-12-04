@@ -302,3 +302,47 @@
 .bot-role-reseller{border-color:#345d82;background:#142638;color:#9bd2ff}
 .bot-role-user{border-color:#46505e;background:#202630;color:#c5ccd7}
 @media(max-width:600px){.bot-user-badges{gap:5px}.bot-role-badge{padding:5px 7px;font-size:7px}}
+
+
+/* BRIZZ STORE — member dashboard and checkout polish */
+.wallet-header{position:sticky;top:0;z-index:30;background:#090a0df2;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.wallet-header nav{min-width:0;max-width:calc(100% - 170px);overflow-x:auto;white-space:nowrap;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.wallet-header nav::-webkit-scrollbar{display:none}
+.wallet-header nav a{flex:0 0 auto;padding:10px 0}
+.account-nav{min-height:42px}
+.primary-button,.ghost-button,.text-button,.google-button,.amount-presets button{min-height:42px}
+.dashboard-user-card{min-width:0}
+.dashboard-user-copy{min-width:0}
+.dashboard-user-copy strong{display:block;max-width:210px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dashboard-user-copy small{display:inline-flex;align-items:center;margin-top:4px;padding:4px 7px;border:1px solid #3b4654;border-radius:999px;background:#18202a;color:#b8c6d7;font-size:8px;font-weight:800;letter-spacing:1px}
+.dashboard-user-copy small:contains("RESELLER") {border-color:#345d82;background:#142638;color:#9bd2ff}
+.panel input:focus-visible,.panel select:focus-visible,.auth-card input:focus-visible{outline:2px solid #e96a77;outline-offset:2px}
+.account-nav:focus-visible,.primary-button:focus-visible,.ghost-button:focus-visible,.amount-presets button:focus-visible{outline:2px solid #f06a77;outline-offset:2px}
+@media(max-width:720px){
+ .wallet-header{width:100%;height:auto;min-height:66px;padding:10px 14px;gap:12px}
+ .wallet-header nav{max-width:calc(100% - 105px);gap:14px;padding:3px 0}
+ .wallet-header nav a{font-size:10px}
+ .wallet-shell{width:calc(100% - 30px);padding-top:36px}
+ .account-sidebar{position:sticky;top:66px;z-index:20;background:#11141af5;backdrop-filter:blur(12px);scrollbar-width:none}
+ .account-sidebar::-webkit-scrollbar{display:none}
+ .account-nav{flex:0 0 auto}
+ .member-welcome{grid-template-columns:1fr;padding:23px 20px}
+ .member-welcome-art{min-height:130px}
+ .overview-shortcuts{grid-template-columns:1fr}
+ .overview-shortcuts button{min-height:60px}
+ .wallet-stats{gap:9px}
+ .wallet-stats .panel{padding:14px}
+ .wallet-stats strong{font-size:19px}
+}
+@media(max-width:420px){
+ .wallet-header{padding-inline:10px}
+ .wallet-header nav{max-width:calc(100% - 92px);gap:11px}
+ .wallet-shell{width:calc(100% - 24px)}
+ .dashboard-top{align-items:flex-start;flex-direction:column}
+ .dashboard-user-card{width:100%}
+ .balance-card{min-height:150px;padding:19px}
+ .balance-mark{font-size:58px}
+ .wallet-stats{grid-template-columns:1fr}
+ .review-actions button{min-height:44px}
+}
+@media(prefers-reduced-motion:reduce){.wallet-header,.account-nav,.primary-button{transition:none!important}}
