@@ -142,6 +142,12 @@
       <label class="form-label">Telegram or WhatsApp contact<input name="contact" required maxlength="80" placeholder="@username or phone number"></label>
       <label class="form-label">Preferred payment method<select name="payment" required><option value="">Select preference</option><option>eSewa</option><option>Khalti</option><option>QR / Bank transfer</option><option>Discuss with support</option><option>Wallet balance</option></select></label>
       <label class="form-label" id="order-note-label">Order note <span class="optional-label">OPTIONAL</span><textarea id="order-note" name="note" maxlength="300" rows="3" placeholder="Anything the team should know?"></textarea></label>
+      <div class="coupon-entry">
+        <label class="form-label" for="coupon-code">Coupon code <span class="optional-label">OPTIONAL</span></label>
+        <div class="coupon-entry-row"><input id="coupon-code" type="text" maxlength="32" autocomplete="off" placeholder="Enter coupon code"><button id="apply-coupon" type="button">Apply</button></div>
+        <p id="coupon-message" class="coupon-message" role="status"></p>
+        <p id="coupon-summary" class="coupon-summary"></p>
+      </div>
       <div class="checkout-summary"><span>Order total</span><strong id="checkout-total">NPR 0</strong></div>
       <button class="button button-primary full-button" id="submit-order" type="submit">Submit order <span>→</span></button>
       <p class="form-footnote" id="checkout-footnote">Other payment methods send an order request for manual confirmation. Wallet balance pays instantly.</p>
@@ -164,7 +170,7 @@
   </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="/auth-client.js?v=auth-session-fix-20261203" defer></script>
-  <script src="/app.js?v=referral-signup-attribution-20261203" defer></script>
+  <script src="/app.js?v=admin-coupon-checkout-20261204" defer></script>
 
   <script>
   (() => {
