@@ -158,7 +158,7 @@
       }
       $("bot-users-list").innerHTML = users.map(user => {
         const username = user.username ? '@' + safe(user.username.replace(/^@/, '')) : 'No Telegram username';
-        const displayName = [user.first_name, user.last_name].filter(Boolean).join(' ') || 'Telegram user';
+        const displayName = user.display_name || ([user.first_name, user.last_name].filter(Boolean).join(' ') || 'Telegram user');
         const isOwner = user.role === 'owner';
         const role = user.role || 'user';
         const status = isOwner ? 'OWNER' : (user.is_banned ? 'BANNED' : 'ACTIVE');
