@@ -358,3 +358,8 @@
 .coupon-code-title{font:700 20px "Space Grotesk";letter-spacing:1.5px}
 @media(max-width:760px){.coupon-admin-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:390px){.coupon-admin-grid{grid-template-columns:1fr}}
+
+
+/* Coupon administration */
+.coupon-admin-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.coupon-admin-actions .ghost-button{flex:1 1 150px}
