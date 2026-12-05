@@ -11,6 +11,19 @@
   <link rel="stylesheet" href="/wallet.css?v=member-dashboard-polish-20261204">
 </head>
 <body>
+<style>
+#brizz-maintenance{display:none;position:fixed;inset:0;z-index:999999;background:radial-gradient(ellipse at 50% 0%,#32151d 0%,#101116 48%,#07080b 100%);color:#f7f7f8;align-items:center;justify-content:center;padding:24px;font-family:'DM Sans',sans-serif;text-align:center}
+#brizz-maintenance.active{display:flex}
+#brizz-maintenance .maintenance-card{width:min(100%,620px);padding:clamp(26px,6vw,54px);border:1px solid #59313a;border-radius:24px;background:linear-gradient(145deg,#171920ee,#0d0f14f5);box-shadow:0 28px 90px #0009}
+#brizz-maintenance .maintenance-mark{width:62px;height:62px;margin:0 auto 22px;border:1px solid #75404b;border-radius:18px;display:grid;place-items:center;color:#ff6478;font:700 28px 'Space Grotesk';background:#29151c}
+#brizz-maintenance .maintenance-eyebrow{font-size:10px;letter-spacing:3px;color:#f08b98;font-weight:700}
+#brizz-maintenance h1{font:700 clamp(34px,7vw,58px)/1.05 'Space Grotesk';letter-spacing:-2px;margin:16px 0}
+#brizz-maintenance p{color:#b4bac5;font-size:14px;line-height:1.8;margin:0 auto;max-width:470px}
+#brizz-maintenance .maintenance-line{height:3px;width:110px;margin:26px auto;background:linear-gradient(90deg,transparent,#f05268,transparent);border-radius:9px}
+#brizz-maintenance small{display:block;color:#777f8d;font-size:10px;letter-spacing:1.5px;margin-top:26px}
+</style>
+<section id="brizz-maintenance" role="status" aria-live="polite"><div class="maintenance-card"><div class="maintenance-mark">B.</div><div class="maintenance-eyebrow">BRIZZ STORE · MAINTENANCE MODE</div><h1 id="brizz-maintenance-title">We are making improvements.</h1><div class="maintenance-line"></div><p id="brizz-maintenance-message">We are fixing several parts of the website and improving your experience. Please check back soon.</p><small>THANK YOU FOR YOUR PATIENCE</small></div></section>
+<script>(function(){fetch('/api/maintenance',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(data=>{if(data&&data.enabled){document.getElementById('brizz-maintenance-title').textContent=data.title||'We are making improvements.';document.getElementById('brizz-maintenance-message').textContent=data.message||'BRIZZ STORE is undergoing maintenance. Please check back soon.';document.getElementById('brizz-maintenance').classList.add('active');document.body.style.overflow='hidden';}}).catch(()=>{});})();</script>
   <header class="wallet-header dashboard-header">
     <a class="brand" href="/"><span class="brand-mark">B<span>.</span></span><span class="brand-copy"><strong>BRIZZ</strong><small>STORE</small></span></a>
     <nav aria-label="Member navigation">
