@@ -1,5 +1,6 @@
 const routes = {
   "/api/order": () => require("../lib/api/order"),
+  "/api/maintenance": () => require("../lib/api/maintenance"),
   "/api/set-webhook": () => require("../lib/api/set-webhook"),
   "/api/telegram": () => require("../lib/api/telegram"),
   "/api/admin/orders": () => require("../lib/api/admin/orders"),
