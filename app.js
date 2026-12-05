@@ -339,25 +339,23 @@
     try {
       const walletPayment = payload.payment === "Wallet balance";
       if(resellerDiscountPercent && !walletPayment && cart.some((item) => { const product = catalog.products.find((entry) => entry.id === item.productId); return product && product.category !== "Game Top-Up"; })) throw new Error("Reseller pricing is available with Wallet balance checkout. Choose Wallet balance to use your discount.");
+      if (!walletClient) throw new Error("Account service is unavailable. Refresh the page and sign in before ordering.");
+      const auth = await walletClient.auth.getSession();
+      if (auth.error) throw auth.error;
+      const session = auth.data && auth.data.session;
+      if (!session) throw new Error("Sign in to your BRIZZ account before placing an order. This ensures your purchase appears in My Orders.");
+      currentAuthSession = session;
       let response;
       if (walletPayment) {
-        if (!walletClient) throw new Error("Wallet service is not configured. Please contact BRIZZ STORE support.");
-        const auth = await walletClient.auth.getSession();
-        const session = auth.data && auth.data.session;
-        if (!session) throw new Error("Please sign in to your wallet first: open the Wallet page, sign in, then return here.");
         response = await fetch("/api/wallet/checkout", {
           method: "POST",
           headers: { "Content-Type": "application/json", Authorization: "Bearer " + session.access_token },
           body: JSON.stringify({ name: payload.name, contact: payload.contact, note: payload.note, items: payload.items, couponCode: payload.couponCode })
         });
       } else {
-        const orderHeaders = { "Content-Type": "application/json" };
-        if (currentAuthSession && currentAuthSession.access_token) {
-          orderHeaders.Authorization = "Bearer " + currentAuthSession.access_token;
-        }
         response = await fetch("/api/order", {
           method: "POST",
-          headers: orderHeaders,
+          headers: { "Content-Type": "application/json", Authorization: "Bearer " + session.access_token },
           body: JSON.stringify(payload)
         });
       }
