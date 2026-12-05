@@ -298,8 +298,38 @@
     if ($("admin-search")) $("admin-search").value = "";
     applyAdminSearch();
   }
+  async function loadMaintenance() {
+    const button=$("maintenance-toggle"), status=$("maintenance-status");
+    if(!button)return;
+    button.disabled=true;button.textContent="Loading setting…";
+    try{
+      const data=await request("/api/maintenance");
+      const enabled=Boolean(data.enabled);
+      button.dataset.enabled=String(enabled);
+      button.textContent=enabled?"Disable maintenance mode":"Enable maintenance mode";
+      status.textContent=enabled?"MAINTENANCE ON":"STORE ONLINE";
+      status.style.color=enabled?"#f09aa2":"#79d9a4";
+      $("maintenance-message").textContent="";
+    }catch(error){button.textContent="Could not load";$("maintenance-message").textContent=error.message;}
+    finally{button.disabled=false;}
+  }
+  async function toggleMaintenance(){
+    const button=$("maintenance-toggle"), enabling=button.dataset.enabled!=="true";
+    if(!window.confirm(enabling?"Enable maintenance mode? Customers will see the maintenance screen.":"Disable maintenance mode and reopen the store?"))return;
+    button.disabled=true;
+    try{
+      await request("/api/maintenance",{enabled:enabling},"PATCH");
+      button.dataset.enabled=String(enabling);
+      button.textContent=enabling?"Disable maintenance mode":"Enable maintenance mode";
+      $("maintenance-status").textContent=enabling?"MAINTENANCE ON":"STORE ONLINE";
+      $("maintenance-status").style.color=enabling?"#f09aa2":"#79d9a4";
+      $("maintenance-message").textContent=enabling?"Maintenance mode is enabled.":"Store is live again.";
+      $("maintenance-message").classList.add("success");
+    }catch(error){$("maintenance-message").textContent=error.message;}
+    finally{button.disabled=false;}
+  }
   async function reloadDashboard() {
-    await Promise.all([loadOrders(), loadRequests(), loadResellers(), loadBotUsers(), loadCoupons()]);
+    await Promise.all([loadOrders(), loadRequests(), loadResellers(), loadBotUsers(), loadCoupons(), loadMaintenance()]);
   }
   async function reviewRequest(event) {
     const card = event.currentTarget.closest("[data-id]");
@@ -383,6 +413,8 @@
       } finally { $("login-button").disabled = false; }
     });
     $("reload-requests").addEventListener("click", reloadDashboard);
+    $("maintenance-toggle").addEventListener("click", toggleMaintenance);
+    $("maintenance-refresh").addEventListener("click", loadMaintenance);
     $("coupon-create-form").addEventListener("submit", createCoupon);
     $("coupon-new-type").addEventListener("change",()=>{$("coupon-new-value").max=$("coupon-new-type").value==="percent"?"100":"";$("coupon-new-cap").disabled=$("coupon-new-type").value==="fixed";if($("coupon-new-cap").disabled)$("coupon-new-cap").value="";});
     $("admin-search").addEventListener("input", applyAdminSearch);
