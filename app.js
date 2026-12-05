@@ -372,12 +372,12 @@
       if (response.status === 428 && result.confirmationRequired) {
         const amount = money(result.total_npr);
         const firstConfirmation = window.confirm(
-          "HIGH-VALUE ORDER CONFIRMATION\\n\\nYour order total is " + amount +
-          ". Please check your selected product, quantity and payment method.\\n\\nContinue to the final confirmation?"
+          "HIGH-VALUE ORDER CONFIRMATION\n\nYour order total is " + amount +
+          ". Please check your selected product, quantity and payment method.\n\nContinue to the final confirmation?"
         );
         if (!firstConfirmation) throw new Error("Order cancelled. Nothing was submitted or charged.");
         const secondConfirmation = window.confirm(
-          "FINAL CONFIRMATION\\n\\nYou are placing an order for " + amount +
+          "FINAL CONFIRMATION\n\nYou are placing an order for " + amount +
           ". Confirm that the details are correct and you want to continue."
         );
         if (!secondConfirmation) throw new Error("Order cancelled. Nothing was submitted or charged.");
