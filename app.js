@@ -345,21 +345,45 @@
       const session = auth.data && auth.data.session;
       if (!session) throw new Error("Sign in to your BRIZZ account before placing an order. This ensures your purchase appears in My Orders.");
       currentAuthSession = session;
-      let response;
-      if (walletPayment) {
-        response = await fetch("/api/wallet/checkout", {
+      const sendCheckout = (highValueConfirmed) => {
+        if (walletPayment) {
+          return fetch("/api/wallet/checkout", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Authorization: "Bearer " + session.access_token },
+            body: JSON.stringify({
+              name: payload.name,
+              contact: payload.contact,
+              note: payload.note,
+              items: payload.items,
+              couponCode: payload.couponCode,
+              highValueConfirmed
+            })
+          });
+        }
+        return fetch("/api/order", {
           method: "POST",
           headers: { "Content-Type": "application/json", Authorization: "Bearer " + session.access_token },
-          body: JSON.stringify({ name: payload.name, contact: payload.contact, note: payload.note, items: payload.items, couponCode: payload.couponCode })
+          body: JSON.stringify({ ...payload, highValueConfirmed })
         });
-      } else {
-        response = await fetch("/api/order", {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Authorization: "Bearer " + session.access_token },
-          body: JSON.stringify(payload)
-        });
+      };
+
+      let response = await sendCheckout(false);
+      let result = await response.json().catch(() => ({}));
+      if (response.status === 428 && result.confirmationRequired) {
+        const amount = money(result.total_npr);
+        const firstConfirmation = window.confirm(
+          "HIGH-VALUE ORDER CONFIRMATION\\n\\nYour order total is " + amount +
+          ". Please check your selected product, quantity and payment method.\\n\\nContinue to the final confirmation?"
+        );
+        if (!firstConfirmation) throw new Error("Order cancelled. Nothing was submitted or charged.");
+        const secondConfirmation = window.confirm(
+          "FINAL CONFIRMATION\\n\\nYou are placing an order for " + amount +
+          ". Confirm that the details are correct and you want to continue."
+        );
+        if (!secondConfirmation) throw new Error("Order cancelled. Nothing was submitted or charged.");
+        response = await sendCheckout(true);
+        result = await response.json().catch(() => ({}));
       }
-      const result = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(result.error || "Order could not be sent. Please contact support.");
       message.className = "form-message success";
       message.textContent = walletPayment
