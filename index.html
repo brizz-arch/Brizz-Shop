@@ -27,6 +27,10 @@
     <a href="https://t.me/BrizzXYeager" target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13v-2a8 8 0 0 1 16 0v2M4 13H3a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h2v-8H4zm16 0h1a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-2v-8h1zM12 21h3"/></svg><span>Support</span></a>
   </nav>
   <div class="header-actions reference-actions">
+    <a class="header-wallet-balance" id="header-wallet-balance" href="/dashboard?view=wallet" aria-label="Open wallet balance" title="Your available wallet balance" hidden>
+      <span class="header-wallet-label">WALLET</span>
+      <strong id="header-wallet-amount">NPR --</strong>
+    </a>
     <button class="cart-trigger header-icon-button" id="open-cart" type="button" aria-label="Open cart" title="Cart">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.4L22 8H6"/><circle cx="10" cy="20" r="1.2"/><circle cx="18" cy="20" r="1.2"/></svg><span id="cart-count">0</span>
     </button>
@@ -140,7 +144,7 @@
     <form id="checkout-form">
       <label class="form-label">Your name<input name="name" required maxlength="60" placeholder="Enter your name"></label>
       <label class="form-label">Telegram or WhatsApp contact<input name="contact" required maxlength="80" placeholder="@username or phone number"></label>
-      <label class="form-label">Preferred payment method<select name="payment" required><option value="">Select preference</option><option>eSewa</option><option>Khalti</option><option>QR / Bank transfer</option><option>Discuss with support</option><option>Wallet balance</option></select></label>
+      <label class="form-label">Preferred payment method<select name="payment" required><option value="">Select preference</option><option>eSewa</option><option>Khalti</option><option>QR / Bank transfer</option><option>Discuss with support</option><option value="Wallet balance">Wallet balance · instant deduction</option></select></label>
       <label class="form-label" id="order-note-label">Order note <span class="optional-label">OPTIONAL</span><textarea id="order-note" name="note" maxlength="300" rows="3" placeholder="Anything the team should know?"></textarea></label>
       <div class="coupon-entry">
         <label class="form-label" for="coupon-code">Coupon code <span class="optional-label">OPTIONAL</span></label>
@@ -170,7 +174,7 @@
   </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="/auth-client.js?v=auth-session-fix-20261203" defer></script>
-  <script src="/app.js?v=coupon-fix-and-double-confirm-20261205" defer></script>
+  <script src="/app.js?v=live-wallet-balance-20261205" defer></script>
 
   <script>
   (() => {
