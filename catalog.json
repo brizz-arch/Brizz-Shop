@@ -8,60 +8,615 @@
   ],
   "products": [
     {
-      "id": "bala-mods",
-      "name": "BALA MODS",
+      "id": "abcd-apkmod",
+      "name": "ABCD APKMOD",
       "category": "Android Panel",
       "platform": "Android",
-      "description": "Choose an access duration that fits your needs.",
-      "badge": "Popular",
+      "description": "ABCD APKMOD access plans.",
+      "badge": "APKMOD",
       "variants": [
         {
-          "id": "bala-1h",
+          "id": "abcd-apkmod-12-hours",
+          "label": "12 Hours",
+          "price": 60
+        },
+        {
+          "id": "abcd-apkmod-1-day",
+          "label": "1 Day",
+          "price": 130
+        },
+        {
+          "id": "abcd-apkmod-3-days",
+          "label": "3 Days",
+          "price": 280
+        },
+        {
+          "id": "abcd-apkmod-7-days",
+          "label": "7 Days",
+          "price": 550
+        }
+      ],
+      "image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20768%20384%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%2305060b%22%2F%3E%3Cstop%20offset%3D%22.65%22%20stop-color%3D%22%23171725%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23050509%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22a%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%239d4fff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23e5c6ff%22%2F%3E%3C%2FlinearGradient%3E%3CradialGradient%20id%3D%22h%22%3E%3Cstop%20stop-color%3D%22%239d4fff%22%20stop-opacity%3D%22.5%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%239d4fff%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3Cpattern%20id%3D%22p%22%20width%3D%2232%22%20height%3D%2232%22%20patternUnits%3D%22userSpaceOnUse%22%3E%3Cpath%20d%3D%22M32%200H0V32%22%20fill%3D%22none%22%20stroke%3D%22%239d4fff%22%20stroke-opacity%3D%22.18%22%2F%3E%3C%2Fpattern%3E%3Cfilter%20id%3D%22f%22%3E%3CfeGaussianBlur%20stdDeviation%3D%227%22%20result%3D%22b%22%2F%3E%3CfeMerge%3E%3CfeMergeNode%20in%3D%22b%22%2F%3E%3CfeMergeNode%20in%3D%22SourceGraphic%22%2F%3E%3C%2FfeMerge%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Crect%20width%3D%22768%22%20height%3D%22384%22%20rx%3D%2220%22%20fill%3D%22url(%23g)%22%2F%3E%3Crect%20width%3D%22768%22%20height%3D%22384%22%20fill%3D%22url(%23p)%22%2F%3E%3Ccircle%20cx%3D%22600%22%20cy%3D%22190%22%20r%3D%22225%22%20fill%3D%22url(%23h)%22%2F%3E%3Cpath%20d%3D%22M18%2072H425M18%20305H425M748%2020V364%22%20stroke%3D%22%239d4fff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%2236%22%20y%3D%2245%22%20font-family%3D%22Arial%22%20font-size%3D%2217%22%20font-weight%3D%22bold%22%20letter-spacing%3D%224%22%20fill%3D%22%23e5c6ff%22%3EBRIZZ%20STORE%20%2F%20NEPAL%3C%2Ftext%3E%3Ctext%20x%3D%2236%22%20y%3D%22150%22%20font-family%3D%22Arial%22%20font-size%3D%2238%22%20font-weight%3D%22900%22%20fill%3D%22%23fff%22%3EDRIPCLIENT%3C%2Ftext%3E%3Ctext%20x%3D%2236%22%20y%3D%22205%22%20font-family%3D%22Arial%22%20font-size%3D%2222%22%20font-weight%3D%22bold%22%20letter-spacing%3D%222%22%20fill%3D%22url(%23a)%22%3ENON-ROOT%3C%2Ftext%3E%3Cpath%20d%3D%22M36%20229H390%22%20stroke%3D%22url(%23a)%22%20stroke-width%3D%225%22%2F%3E%3Crect%20x%3D%2236%22%20y%3D%22252%22%20width%3D%22270%22%20height%3D%2242%22%20rx%3D%228%22%20fill%3D%22%23080910%22%20stroke%3D%22%239d4fff%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%2251%22%20y%3D%22279%22%20font-family%3D%22Arial%22%20font-size%3D%2215%22%20font-weight%3D%22bold%22%20fill%3D%22%23fff%22%3EPLAY%20%E2%80%A2%20ENHANCE%20%E2%80%A2%20DOMINATE%3C%2Ftext%3E%3Ctext%20x%3D%2236%22%20y%3D%22345%22%20font-family%3D%22Arial%22%20font-size%3D%2214%22%20font-weight%3D%22bold%22%20letter-spacing%3D%223%22%20fill%3D%22%23d0d0d8%22%3EPREMIUM%20DIGITAL%20ACCESS%3C%2Ftext%3E%3Cg%20transform%3D%22translate(600%20190)%22%20filter%3D%22url(%23f)%22%3E%3Ccircle%20r%3D%22112%22%20fill%3D%22%23090a12%22%20stroke%3D%22url(%23a)%22%20stroke-width%3D%225%22%2F%3E%3Ccircle%20r%3D%2288%22%20fill%3D%22none%22%20stroke%3D%22%23e5c6ff%22%20stroke-opacity%3D%22.65%22%20stroke-width%3D%222%22%20stroke-dasharray%3D%227%2010%22%2F%3E%3Cpath%20d%3D%22M0-72L22-25L72%200L22%2025L0%2072L-22%2025L-72%200L-22-25Z%22%20fill%3D%22url(%23a)%22%2F%3E%3Ccircle%20r%3D%2225%22%20fill%3D%22%23fff%22%20opacity%3D%22.9%22%2F%3E%3Ctext%20y%3D%2216%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%22%20font-size%3D%2242%22%20font-weight%3D%22bold%22%20fill%3D%22%23080910%22%3E%E2%97%88%3C%2Ftext%3E%3C%2Fg%3E%3Cpath%20d%3D%22M0%200H150L0%20150ZM768%20384H618L768%20234Z%22%20fill%3D%22%239d4fff%22%20opacity%3D%22.2%22%2F%3E%3C%2Fsvg%3E"
+    },
+    {
+      "id": "silent-cheats-root-safe",
+      "name": "SILENT CHEATS ROOT - SAFE",
+      "category": "Root Panel",
+      "platform": "Android",
+      "description": "Silent Cheats root safe access.",
+      "badge": "Root · Safe",
+      "variants": [
+        {
+          "id": "silent-cheats-root-safe-1-day",
+          "label": "1 Day",
+          "price": 140
+        },
+        {
+          "id": "silent-cheats-root-safe-3-days",
+          "label": "3 Days",
+          "price": 280
+        },
+        {
+          "id": "silent-cheats-root-safe-7-days",
+          "label": "7 Days",
+          "price": 530
+        },
+        {
+          "id": "silent-cheats-root-safe-14-days",
+          "label": "14 Days",
+          "price": 860
+        },
+        {
+          "id": "silent-cheats-root-safe-28-days",
+          "label": "28 Days",
+          "price": 1340
+        }
+      ],
+      "image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20768%20384%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%2305060b%22%2F%3E%3Cstop%20offset%3D%22.65%22%20stop-color%3D%22%23171725%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23050509%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22a%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%238050ff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23d0c4ff%22%2F%3E%3C%2FlinearGradient%3E%3CradialGradient%20id%3D%22h%22%3E%3Cstop%20stop-color%3D%22%238050ff%22%20stop-opacity%3D%22.5%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%238050ff%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3Cpattern%20id%3D%22p%22%20width%3D%2232%22%20height%3D%2232%22%20patternUnits%3D%22userSpaceOnUse%22%3E%3Cpath%20d%3D%22M32%200H0V32%22%20fill%3D%22none%22%20stroke%3D%22%238050ff%22%20stroke-opacity%3D%22.18%22%2F%3E%3C%2Fpattern%3E%3Cfilter%20id%3D%22f%22%3E%3CfeGaussianBlur%20stdDeviation%3D%227%22%20result%3D%22b%22%2F%3E%3CfeMerge%3E%3CfeMergeNode%20in%3D%22b%22%2F%3E%3CfeMergeNode%20in%3D%22SourceGraphic%22%2F%3E%3C%2FfeMerge%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Crect%20width%3D%22768%22%20height%3D%22384%22%20rx%3D%2220%22%20fill%3D%22url(%23g)%22%2F%3E%3Crect%20width%3D%22768%22%20height%3D%22384%22%20fill%3D%22url(%23p)%22%2F%3E%3Ccircle%20cx%3D%22600%22%20cy%3D%22190%22%20r%3D%22225%22%20fill%3D%22url(%23h)%22%2F%3E%3Cpath%20d%3D%22M18%2072H425M18%20305H425M748%2020V364%22%20stroke%3D%22%238050ff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%2236%22%20y%3D%2245%22%20font-family%3D%22Arial%22%20font-size%3D%2217%22%20font-weight%3D%22bold%22%20letter-spacing%3D%224%22%20fill%3D%22%23d0c4ff%22%3EBRIZZ%20STORE%20%2F%20NEPAL%3C%2Ftext%3E%3Ctext%20x%3D%2236%22%20y%3D%22150%22%20font-family%3D%22Arial%22%20font-size%3D%2248%22%20font-weight%3D%22900%22%20fill%3D%22%23fff%22%3EHEX%20BLADE%3C%2Ftext%3E%3Ctext%20x%3D%2236%22%20y%3D%22205%22%20font-family%3D%22Arial%22%20font-size%3D%2222%22%20font-weight%3D%22bold%22%20letter-spacing%3D%222%22%20fill%3D%22url(%23a)%22%3EPREMIUM%20PANEL%3C%2Ftext%3E%3Cpath%20d%3D%22M36%20229H390%22%20stroke%3D%22url(%23a)%22%20stroke-width%3D%225%22%2F%3E%3Crect%20x%3D%2236%22%20y%3D%22252%22%20width%3D%22270%22%20height%3D%2242%22%20rx%3D%228%22%20fill%3D%22%23080910%22%20stroke%3D%22%238050ff%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%2251%22%20y%3D%22279%22%20font-family%3D%22Arial%22%20font-size%3D%2215%22%20font-weight%3D%22bold%22%20fill%3D%22%23fff%22%3EPLAY%20%E2%80%A2%20ENHANCE%20%E2%80%A2%20DOMINATE%3C%2Ftext%3E%3Ctext%20x%3D%2236%22%20y%3D%22345%22%20font-family%3D%22Arial%22%20font-size%3D%2214%22%20font-weight%3D%22bold%22%20letter-spacing%3D%223%22%20fill%3D%22%23d0d0d8%22%3EPREMIUM%20DIGITAL%20ACCESS%3C%2Ftext%3E%3Cg%20transform%3D%22translate(600%20190)%22%20filter%3D%22url(%23f)%22%3E%3Ccircle%20r%3D%22112%22%20fill%3D%22%23090a12%22%20stroke%3D%22url(%23a)%22%20stroke-width%3D%225%22%2F%3E%3Ccircle%20r%3D%2288%22%20fill%3D%22none%22%20stroke%3D%22%23d0c4ff%22%20stroke-opacity%3D%22.65%22%20stroke-width%3D%222%22%20stroke-dasharray%3D%227%2010%22%2F%3E%3Cpath%20d%3D%22M0-72L22-25L72%200L22%2025L0%2072L-22%2025L-72%200L-22-25Z%22%20fill%3D%22url(%23a)%22%2F%3E%3Ccircle%20r%3D%2225%22%20fill%3D%22%23fff%22%20opacity%3D%22.9%22%2F%3E%3Ctext%20y%3D%2216%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%22%20font-size%3D%2242%22%20font-weight%3D%22bold%22%20fill%3D%22%23080910%22%3E%E2%9C%A7%3C%2Ftext%3E%3C%2Fg%3E%3Cpath%20d%3D%22M0%200H150L0%20150ZM768%20384H618L768%20234Z%22%20fill%3D%22%238050ff%22%20opacity%3D%22.2%22%2F%3E%3C%2Fsvg%3E"
+    },
+    {
+      "id": "silent-cheats-root-brutal",
+      "name": "SILENT CHEATS ROOT - BRUTAL",
+      "category": "Root Panel",
+      "platform": "Android",
+      "description": "Silent Cheats root brutal access.",
+      "badge": "Root · Brutal",
+      "variants": [
+        {
+          "id": "silent-cheats-root-brutal-1-day",
+          "label": "1 Day",
+          "price": 130
+        },
+        {
+          "id": "silent-cheats-root-brutal-3-days",
+          "label": "3 Days",
+          "price": 260
+        },
+        {
+          "id": "silent-cheats-root-brutal-7-days",
+          "label": "7 Days",
+          "price": 530
+        },
+        {
+          "id": "silent-cheats-root-brutal-14-days",
+          "label": "14 Days",
+          "price": 880
+        },
+        {
+          "id": "silent-cheats-root-brutal-30-days",
+          "label": "30 Days",
+          "price": 1300
+        }
+      ],
+      "image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20768%20384%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%2305060b%22%2F%3E%3Cstop%20offset%3D%22.65%22%20stop-color%3D%22%23171725%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23050509%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22a%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%238050ff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23d0c4ff%22%2F%3E%3C%2FlinearGradient%3E%3CradialGradient%20id%3D%22h%22%3E%3Cstop%20stop-color%3D%22%238050ff%22%20stop-opacity%3D%22.5%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%238050ff%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3Cpattern%20id%3D%22p%22%20width%3D%2232%22%20height%3D%2232%22%20patternUnits%3D%22userSpaceOnUse%22%3E%3Cpath%20d%3D%22M32%200H0V32%22%20fill%3D%22none%22%20stroke%3D%22%238050ff%22%20stroke-opacity%3D%22.18%22%2F%3E%3C%2Fpattern%3E%3Cfilter%20id%3D%22f%22%3E%3CfeGaussianBlur%20stdDeviation%3D%227%22%20result%3D%22b%22%2F%3E%3CfeMerge%3E%3CfeMergeNode%20in%3D%22b%22%2F%3E%3CfeMergeNode%20in%3D%22SourceGraphic%22%2F%3E%3C%2FfeMerge%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Crect%20width%3D%22768%22%20height%3D%22384%22%20rx%3D%2220%22%20fill%3D%22url(%23g)%22%2F%3E%3Crect%20width%3D%22768%22%20height%3D%22384%22%20fill%3D%22url(%23p)%22%2F%3E%3Ccircle%20cx%3D%22600%22%20cy%3D%22190%22%20r%3D%22225%22%20fill%3D%22url(%23h)%22%2F%3E%3Cpath%20d%3D%22M18%2072H425M18%20305H425M748%2020V364%22%20stroke%3D%22%238050ff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%2236%22%20y%3D%2245%22%20font-family%3D%22Arial%22%20font-size%3D%2217%22%20font-weight%3D%22bold%22%20letter-spacing%3D%224%22%20fill%3D%22%23d0c4ff%22%3EBRIZZ%20STORE%20%2F%20NEPAL%3C%2Ftext%3E%3Ctext%20x%3D%2236%22%20y%3D%22150%22%20font-family%3D%22Arial%22%20font-size%3D%2248%22%20font-weight%3D%22900%22%20fill%3D%22%23fff%22%3EHEX%20BLADE%3C%2Ftext%3E%3Ctext%20x%3D%2236%22%20y%3D%22205%22%20font-family%3D%22Arial%22%20font-size%3D%2222%22%20font-weight%3D%22bold%22%20letter-spacing%3D%222%22%20fill%3D%22url(%23a)%22%3EPREMIUM%20PANEL%3C%2Ftext%3E%3Cpath%20d%3D%22M36%20229H390%22%20stroke%3D%22url(%23a)%22%20stroke-width%3D%225%22%2F%3E%3Crect%20x%3D%2236%22%20y%3D%22252%22%20width%3D%22270%22%20height%3D%2242%22%20rx%3D%228%22%20fill%3D%22%23080910%22%20stroke%3D%22%238050ff%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%2251%22%20y%3D%22279%22%20font-family%3D%22Arial%22%20font-size%3D%2215%22%20font-weight%3D%22bold%22%20fill%3D%22%23fff%22%3EPLAY%20%E2%80%A2%20ENHANCE%20%E2%80%A2%20DOMINATE%3C%2Ftext%3E%3Ctext%20x%3D%2236%22%20y%3D%22345%22%20font-family%3D%22Arial%22%20font-size%3D%2214%22%20font-weight%3D%22bold%22%20letter-spacing%3D%223%22%20fill%3D%22%23d0d0d8%22%3EPREMIUM%20DIGITAL%20ACCESS%3C%2Ftext%3E%3Cg%20transform%3D%22translate(600%20190)%22%20filter%3D%22url(%23f)%22%3E%3Ccircle%20r%3D%22112%22%20fill%3D%22%23090a12%22%20stroke%3D%22url(%23a)%22%20stroke-width%3D%225%22%2F%3E%3Ccircle%20r%3D%2288%22%20fill%3D%22none%22%20stroke%3D%22%23d0c4ff%22%20stroke-opacity%3D%22.65%22%20stroke-width%3D%222%22%20stroke-dasharray%3D%227%2010%22%2F%3E%3Cpath%20d%3D%22M0-72L22-25L72%200L22%2025L0%2072L-22%2025L-72%200L-22-25Z%22%20fill%3D%22url(%23a)%22%2F%3E%3Ccircle%20r%3D%2225%22%20fill%3D%22%23fff%22%20opacity%3D%22.9%22%2F%3E%3Ctext%20y%3D%2216%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%22%20font-size%3D%2242%22%20font-weight%3D%22bold%22%20fill%3D%22%23080910%22%3E%E2%9C%A7%3C%2Ftext%3E%3C%2Fg%3E%3Cpath%20d%3D%22M0%200H150L0%20150ZM768%20384H618L768%20234Z%22%20fill%3D%22%238050ff%22%20opacity%3D%22.2%22%2F%3E%3C%2Fsvg%3E"
+    },
+    {
+      "id": "angry-mod-root",
+      "name": "ANGRY MOD ROOT",
+      "category": "Root Panel",
+      "platform": "Android",
+      "description": "Angry Mod root access plans.",
+      "badge": "Root Panel",
+      "variants": [
+        {
+          "id": "angry-mod-root-1-day",
+          "label": "1 Day",
+          "price": 140
+        },
+        {
+          "id": "angry-mod-root-7-days",
+          "label": "7 Days",
+          "price": 570
+        },
+        {
+          "id": "angry-mod-root-15-days",
+          "label": "15 Days",
+          "price": 860
+        },
+        {
+          "id": "angry-mod-root-30-days",
+          "label": "30 Days",
+          "price": 1400
+        }
+      ],
+      "image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20768%20384%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%2305060b%22%2F%3E%3Cstop%20offset%3D%22.65%22%20stop-color%3D%22%23171725%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23050509%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22a%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%238050ff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23d0c4ff%22%2F%3E%3C%2FlinearGradient%3E%3CradialGradient%20id%3D%22h%22%3E%3Cstop%20stop-color%3D%22%238050ff%22%20stop-opacity%3D%22.5%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%238050ff%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3Cpattern%20id%3D%22p%22%20width%3D%2232%22%20height%3D%2232%22%20patternUnits%3D%22userSpaceOnUse%22%3E%3Cpath%20d%3D%22M32%200H0V32%22%20fill%3D%22none%22%20stroke%3D%22%238050ff%22%20stroke-opacity%3D%22.18%22%2F%3E%3C%2Fpattern%3E%3Cfilter%20id%3D%22f%22%3E%3CfeGaussianBlur%20stdDeviation%3D%227%22%20result%3D%22b%22%2F%3E%3CfeMerge%3E%3CfeMergeNode%20in%3D%22b%22%2F%3E%3CfeMergeNode%20in%3D%22SourceGraphic%22%2F%3E%3C%2FfeMerge%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Crect%20width%3D%22768%22%20height%3D%22384%22%20rx%3D%2220%22%20fill%3D%22url(%23g)%22%2F%3E%3Crect%20width%3D%22768%22%20height%3D%22384%22%20fill%3D%22url(%23p)%22%2F%3E%3Ccircle%20cx%3D%22600%22%20cy%3D%22190%22%20r%3D%22225%22%20fill%3D%22url(%23h)%22%2F%3E%3Cpath%20d%3D%22M18%2072H425M18%20305H425M748%2020V364%22%20stroke%3D%22%238050ff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%2236%22%20y%3D%2245%22%20font-family%3D%22Arial%22%20font-size%3D%2217%22%20font-weight%3D%22bold%22%20letter-spacing%3D%224%22%20fill%3D%22%23d0c4ff%22%3EBRIZZ%20STORE%20%2F%20NEPAL%3C%2Ftext%3E%3Ctext%20x%3D%2236%22%20y%3D%22150%22%20font-family%3D%22Arial%22%20font-size%3D%2248%22%20font-weight%3D%22900%22%20fill%3D%22%23fff%22%3EHEX%20BLADE%3C%2Ftext%3E%3Ctext%20x%3D%2236%22%20y%3D%22205%22%20font-family%3D%22Arial%22%20font-size%3D%2222%22%20font-weight%3D%22bold%22%20letter-spacing%3D%222%22%20fill%3D%22url(%23a)%22%3EPREMIUM%20PANEL%3C%2Ftext%3E%3Cpath%20d%3D%22M36%20229H390%22%20stroke%3D%22url(%23a)%22%20stroke-width%3D%225%22%2F%3E%3Crect%20x%3D%2236%22%20y%3D%22252%22%20width%3D%22270%22%20height%3D%2242%22%20rx%3D%228%22%20fill%3D%22%23080910%22%20stroke%3D%22%238050ff%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%2251%22%20y%3D%22279%22%20font-family%3D%22Arial%22%20font-size%3D%2215%22%20font-weight%3D%22bold%22%20fill%3D%22%23fff%22%3EPLAY%20%E2%80%A2%20ENHANCE%20%E2%80%A2%20DOMINATE%3C%2Ftext%3E%3Ctext%20x%3D%2236%22%20y%3D%22345%22%20font-family%3D%22Arial%22%20font-size%3D%2214%22%20font-weight%3D%22bold%22%20letter-spacing%3D%223%22%20fill%3D%22%23d0d0d8%22%3EPREMIUM%20DIGITAL%20ACCESS%3C%2Ftext%3E%3Cg%20transform%3D%22translate(600%20190)%22%20filter%3D%22url(%23f)%22%3E%3Ccircle%20r%3D%22112%22%20fill%3D%22%23090a12%22%20stroke%3D%22url(%23a)%22%20stroke-width%3D%225%22%2F%3E%3Ccircle%20r%3D%2288%22%20fill%3D%22none%22%20stroke%3D%22%23d0c4ff%22%20stroke-opacity%3D%22.65%22%20stroke-width%3D%222%22%20stroke-dasharray%3D%227%2010%22%2F%3E%3Cpath%20d%3D%22M0-72L22-25L72%200L22%2025L0%2072L-22%2025L-72%200L-22-25Z%22%20fill%3D%22url(%23a)%22%2F%3E%3Ccircle%20r%3D%2225%22%20fill%3D%22%23fff%22%20opacity%3D%22.9%22%2F%3E%3Ctext%20y%3D%2216%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%22%20font-size%3D%2242%22%20font-weight%3D%22bold%22%20fill%3D%22%23080910%22%3E%E2%9C%A7%3C%2Ftext%3E%3C%2Fg%3E%3Cpath%20d%3D%22M0%200H150L0%20150ZM768%20384H618L768%20234Z%22%20fill%3D%22%238050ff%22%20opacity%3D%22.2%22%2F%3E%3C%2Fsvg%3E"
+    },
+    {
+      "id": "cheats-gpt-root",
+      "name": "CHEATS GPT ROOT - GPT STREAMING PANEL",
+      "category": "Root Panel",
+      "platform": "Android",
+      "description": "CHEATS GPT root streaming panel access.",
+      "badge": "GPT Streaming",
+      "variants": [
+        {
+          "id": "cheats-gpt-root-1-day",
+          "label": "1 Day",
+          "price": 140
+        },
+        {
+          "id": "cheats-gpt-root-3-days",
+          "label": "3 Days",
+          "price": 230
+        },
+        {
+          "id": "cheats-gpt-root-7-days",
+          "label": "7 Days",
+          "price": 550
+        },
+        {
+          "id": "cheats-gpt-root-15-days",
+          "label": "15 Days",
+          "price": 900
+        },
+        {
+          "id": "cheats-gpt-root-30-days",
+          "label": "30 Days",
+          "price": 1400
+        }
+      ],
+      "image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20768%20384%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%2305060b%22%2F%3E%3Cstop%20offset%3D%22.65%22%20stop-color%3D%22%23171725%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23050509%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22a%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%238050ff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23d0c4ff%22%2F%3E%3C%2FlinearGradient%3E%3CradialGradient%20id%3D%22h%22%3E%3Cstop%20stop-color%3D%22%238050ff%22%20stop-opacity%3D%22.5%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%238050ff%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3Cpattern%20id%3D%22p%22%20width%3D%2232%22%20height%3D%2232%22%20patternUnits%3D%22userSpaceOnUse%22%3E%3Cpath%20d%3D%22M32%200H0V32%22%20fill%3D%22none%22%20stroke%3D%22%238050ff%22%20stroke-opacity%3D%22.18%22%2F%3E%3C%2Fpattern%3E%3Cfilter%20id%3D%22f%22%3E%3CfeGaussianBlur%20stdDeviation%3D%227%22%20result%3D%22b%22%2F%3E%3CfeMerge%3E%3CfeMergeNode%20in%3D%22b%22%2F%3E%3CfeMergeNode%20in%3D%22SourceGraphic%22%2F%3E%3C%2FfeMerge%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Crect%20width%3D%22768%22%20height%3D%22384%22%20rx%3D%2220%22%20fill%3D%22url(%23g)%22%2F%3E%3Crect%20width%3D%22768%22%20height%3D%22384%22%20fill%3D%22url(%23p)%22%2F%3E%3Ccircle%20cx%3D%22600%22%20cy%3D%22190%22%20r%3D%22225%22%20fill%3D%22url(%23h)%22%2F%3E%3Cpath%20d%3D%22M18%2072H425M18%20305H425M748%2020V364%22%20stroke%3D%22%238050ff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%2236%22%20y%3D%2245%22%20font-family%3D%22Arial%22%20font-size%3D%2217%22%20font-weight%3D%22bold%22%20letter-spacing%3D%224%22%20fill%3D%22%23d0c4ff%22%3EBRIZZ%20STORE%20%2F%20NEPAL%3C%2Ftext%3E%3Ctext%20x%3D%2236%22%20y%3D%22150%22%20font-family%3D%22Arial%22%20font-size%3D%2248%22%20font-weight%3D%22900%22%20fill%3D%22%23fff%22%3EHEX%20BLADE%3C%2Ftext%3E%3Ctext%20x%3D%2236%22%20y%3D%22205%22%20font-family%3D%22Arial%22%20font-size%3D%2222%22%20font-weight%3D%22bold%22%20letter-spacing%3D%222%22%20fill%3D%22url(%23a)%22%3EPREMIUM%20PANEL%3C%2Ftext%3E%3Cpath%20d%3D%22M36%20229H390%22%20stroke%3D%22url(%23a)%22%20stroke-width%3D%225%22%2F%3E%3Crect%20x%3D%2236%22%20y%3D%22252%22%20width%3D%22270%22%20height%3D%2242%22%20rx%3D%228%22%20fill%3D%22%23080910%22%20stroke%3D%22%238050ff%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%2251%22%20y%3D%22279%22%20font-family%3D%22Arial%22%20font-size%3D%2215%22%20font-weight%3D%22bold%22%20fill%3D%22%23fff%22%3EPLAY%20%E2%80%A2%20ENHANCE%20%E2%80%A2%20DOMINATE%3C%2Ftext%3E%3Ctext%20x%3D%2236%22%20y%3D%22345%22%20font-family%3D%22Arial%22%20font-size%3D%2214%22%20font-weight%3D%22bold%22%20letter-spacing%3D%223%22%20fill%3D%22%23d0d0d8%22%3EPREMIUM%20DIGITAL%20ACCESS%3C%2Ftext%3E%3Cg%20transform%3D%22translate(600%20190)%22%20filter%3D%22url(%23f)%22%3E%3Ccircle%20r%3D%22112%22%20fill%3D%22%23090a12%22%20stroke%3D%22url(%23a)%22%20stroke-width%3D%225%22%2F%3E%3Ccircle%20r%3D%2288%22%20fill%3D%22none%22%20stroke%3D%22%23d0c4ff%22%20stroke-opacity%3D%22.65%22%20stroke-width%3D%222%22%20stroke-dasharray%3D%227%2010%22%2F%3E%3Cpath%20d%3D%22M0-72L22-25L72%200L22%2025L0%2072L-22%2025L-72%200L-22-25Z%22%20fill%3D%22url(%23a)%22%2F%3E%3Ccircle%20r%3D%2225%22%20fill%3D%22%23fff%22%20opacity%3D%22.9%22%2F%3E%3Ctext%20y%3D%2216%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%22%20font-size%3D%2242%22%20font-weight%3D%22bold%22%20fill%3D%22%23080910%22%3E%E2%9C%A7%3C%2Ftext%3E%3C%2Fg%3E%3Cpath%20d%3D%22M0%200H150L0%20150ZM768%20384H618L768%20234Z%22%20fill%3D%22%238050ff%22%20opacity%3D%22.2%22%2F%3E%3C%2Fsvg%3E"
+    },
+    {
+      "id": "hex-blade",
+      "name": "HEX BLADE ROOT",
+      "category": "Root Panel",
+      "platform": "Android",
+      "description": "HEX BLADE root access. Available through /rt5 and /rt6.",
+      "badge": "Root Panel",
+      "variants": [
+        {
+          "id": "hex-blade-1-day",
+          "label": "1 Day",
+          "price": 140
+        },
+        {
+          "id": "hex-blade-3-days",
+          "label": "3 Days",
+          "price": 300
+        },
+        {
+          "id": "hex-blade-7-days",
+          "label": "7 Days",
+          "price": 750
+        },
+        {
+          "id": "hex-blade-15-days",
+          "label": "15 Days",
+          "price": 950
+        },
+        {
+          "id": "hex-blade-30-days",
+          "label": "30 Days",
+          "price": 1450
+        }
+      ],
+      "image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20768%20384%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%2305060b%22%2F%3E%3Cstop%20offset%3D%22.65%22%20stop-color%3D%22%23171725%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23050509%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22a%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%238050ff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23d0c4ff%22%2F%3E%3C%2FlinearGradient%3E%3CradialGradient%20id%3D%22h%22%3E%3Cstop%20stop-color%3D%22%238050ff%22%20stop-opacity%3D%22.5%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%238050ff%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3Cpattern%20id%3D%22p%22%20width%3D%2232%22%20height%3D%2232%22%20patternUnits%3D%22userSpaceOnUse%22%3E%3Cpath%20d%3D%22M32%200H0V32%22%20fill%3D%22none%22%20stroke%3D%22%238050ff%22%20stroke-opacity%3D%22.18%22%2F%3E%3C%2Fpattern%3E%3Cfilter%20id%3D%22f%22%3E%3CfeGaussianBlur%20stdDeviation%3D%227%22%20result%3D%22b%22%2F%3E%3CfeMerge%3E%3CfeMergeNode%20in%3D%22b%22%2F%3E%3CfeMergeNode%20in%3D%22SourceGraphic%22%2F%3E%3C%2FfeMerge%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Crect%20width%3D%22768%22%20height%3D%22384%22%20rx%3D%2220%22%20fill%3D%22url(%23g)%22%2F%3E%3Crect%20width%3D%22768%22%20height%3D%22384%22%20fill%3D%22url(%23p)%22%2F%3E%3Ccircle%20cx%3D%22600%22%20cy%3D%22190%22%20r%3D%22225%22%20fill%3D%22url(%23h)%22%2F%3E%3Cpath%20d%3D%22M18%2072H425M18%20305H425M748%2020V364%22%20stroke%3D%22%238050ff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%2236%22%20y%3D%2245%22%20font-family%3D%22Arial%22%20font-size%3D%2217%22%20font-weight%3D%22bold%22%20letter-spacing%3D%224%22%20fill%3D%22%23d0c4ff%22%3EBRIZZ%20STORE%20%2F%20NEPAL%3C%2Ftext%3E%3Ctext%20x%3D%2236%22%20y%3D%22150%22%20font-family%3D%22Arial%22%20font-size%3D%2248%22%20font-weight%3D%22900%22%20fill%3D%22%23fff%22%3EHEX%20BLADE%3C%2Ftext%3E%3Ctext%20x%3D%2236%22%20y%3D%22205%22%20font-family%3D%22Arial%22%20font-size%3D%2222%22%20font-weight%3D%22bold%22%20letter-spacing%3D%222%22%20fill%3D%22url(%23a)%22%3EPREMIUM%20PANEL%3C%2Ftext%3E%3Cpath%20d%3D%22M36%20229H390%22%20stroke%3D%22url(%23a)%22%20stroke-width%3D%225%22%2F%3E%3Crect%20x%3D%2236%22%20y%3D%22252%22%20width%3D%22270%22%20height%3D%2242%22%20rx%3D%228%22%20fill%3D%22%23080910%22%20stroke%3D%22%238050ff%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%2251%22%20y%3D%22279%22%20font-family%3D%22Arial%22%20font-size%3D%2215%22%20font-weight%3D%22bold%22%20fill%3D%22%23fff%22%3EPLAY%20%E2%80%A2%20ENHANCE%20%E2%80%A2%20DOMINATE%3C%2Ftext%3E%3Ctext%20x%3D%2236%22%20y%3D%22345%22%20font-family%3D%22Arial%22%20font-size%3D%2214%22%20font-weight%3D%22bold%22%20letter-spacing%3D%223%22%20fill%3D%22%23d0d0d8%22%3EPREMIUM%20DIGITAL%20ACCESS%3C%2Ftext%3E%3Cg%20transform%3D%22translate(600%20190)%22%20filter%3D%22url(%23f)%22%3E%3Ccircle%20r%3D%22112%22%20fill%3D%22%23090a12%22%20stroke%3D%22url(%23a)%22%20stroke-width%3D%225%22%2F%3E%3Ccircle%20r%3D%2288%22%20fill%3D%22none%22%20stroke%3D%22%23d0c4ff%22%20stroke-opacity%3D%22.65%22%20stroke-width%3D%222%22%20stroke-dasharray%3D%227%2010%22%2F%3E%3Cpath%20d%3D%22M0-72L22-25L72%200L22%2025L0%2072L-22%2025L-72%200L-22-25Z%22%20fill%3D%22url(%23a)%22%2F%3E%3Ccircle%20r%3D%2225%22%20fill%3D%22%23fff%22%20opacity%3D%22.9%22%2F%3E%3Ctext%20y%3D%2216%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%22%20font-size%3D%2242%22%20font-weight%3D%22bold%22%20fill%3D%22%23080910%22%3E%E2%9C%A7%3C%2Ftext%3E%3C%2Fg%3E%3Cpath%20d%3D%22M0%200H150L0%20150ZM768%20384H618L768%20234Z%22%20fill%3D%22%238050ff%22%20opacity%3D%22.2%22%2F%3E%3C%2Fsvg%3E"
+    },
+    {
+      "id": "zytron-pro-root",
+      "name": "ZYTRON PRO ROOT",
+      "category": "Root Panel",
+      "platform": "Android",
+      "description": "ZYTRON PRO root access plans.",
+      "badge": "Root Panel",
+      "variants": [
+        {
+          "id": "zytron-pro-root-1-day",
+          "label": "1 Day",
+          "price": 140
+        },
+        {
+          "id": "zytron-pro-root-7-days",
+          "label": "7 Days",
+          "price": 580
+        },
+        {
+          "id": "zytron-pro-root-15-days",
+          "label": "15 Days",
+          "price": 980
+        },
+        {
+          "id": "zytron-pro-root-30-days",
+          "label": "30 Days",
+          "price": 1500
+        }
+      ],
+      "image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20768%20384%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%2305060b%22%2F%3E%3Cstop%20offset%3D%22.65%22%20stop-color%3D%22%23171725%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23050509%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22a%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%238050ff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23d0c4ff%22%2F%3E%3C%2FlinearGradient%3E%3CradialGradient%20id%3D%22h%22%3E%3Cstop%20stop-color%3D%22%238050ff%22%20stop-opacity%3D%22.5%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%238050ff%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3Cpattern%20id%3D%22p%22%20width%3D%2232%22%20height%3D%2232%22%20patternUnits%3D%22userSpaceOnUse%22%3E%3Cpath%20d%3D%22M32%200H0V32%22%20fill%3D%22none%22%20stroke%3D%22%238050ff%22%20stroke-opacity%3D%22.18%22%2F%3E%3C%2Fpattern%3E%3Cfilter%20id%3D%22f%22%3E%3CfeGaussianBlur%20stdDeviation%3D%227%22%20result%3D%22b%22%2F%3E%3CfeMerge%3E%3CfeMergeNode%20in%3D%22b%22%2F%3E%3CfeMergeNode%20in%3D%22SourceGraphic%22%2F%3E%3C%2FfeMerge%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Crect%20width%3D%22768%22%20height%3D%22384%22%20rx%3D%2220%22%20fill%3D%22url(%23g)%22%2F%3E%3Crect%20width%3D%22768%22%20height%3D%22384%22%20fill%3D%22url(%23p)%22%2F%3E%3Ccircle%20cx%3D%22600%22%20cy%3D%22190%22%20r%3D%22225%22%20fill%3D%22url(%23h)%22%2F%3E%3Cpath%20d%3D%22M18%2072H425M18%20305H425M748%2020V364%22%20stroke%3D%22%238050ff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%2236%22%20y%3D%2245%22%20font-family%3D%22Arial%22%20font-size%3D%2217%22%20font-weight%3D%22bold%22%20letter-spacing%3D%224%22%20fill%3D%22%23d0c4ff%22%3EBRIZZ%20STORE%20%2F%20NEPAL%3C%2Ftext%3E%3Ctext%20x%3D%2236%22%20y%3D%22150%22%20font-family%3D%22Arial%22%20font-size%3D%2248%22%20font-weight%3D%22900%22%20fill%3D%22%23fff%22%3EHEX%20BLADE%3C%2Ftext%3E%3Ctext%20x%3D%2236%22%20y%3D%22205%22%20font-family%3D%22Arial%22%20font-size%3D%2222%22%20font-weight%3D%22bold%22%20letter-spacing%3D%222%22%20fill%3D%22url(%23a)%22%3EPREMIUM%20PANEL%3C%2Ftext%3E%3Cpath%20d%3D%22M36%20229H390%22%20stroke%3D%22url(%23a)%22%20stroke-width%3D%225%22%2F%3E%3Crect%20x%3D%2236%22%20y%3D%22252%22%20width%3D%22270%22%20height%3D%2242%22%20rx%3D%228%22%20fill%3D%22%23080910%22%20stroke%3D%22%238050ff%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%2251%22%20y%3D%22279%22%20font-family%3D%22Arial%22%20font-size%3D%2215%22%20font-weight%3D%22bold%22%20fill%3D%22%23fff%22%3EPLAY%20%E2%80%A2%20ENHANCE%20%E2%80%A2%20DOMINATE%3C%2Ftext%3E%3Ctext%20x%3D%2236%22%20y%3D%22345%22%20font-family%3D%22Arial%22%20font-size%3D%2214%22%20font-weight%3D%22bold%22%20letter-spacing%3D%223%22%20fill%3D%22%23d0d0d8%22%3EPREMIUM%20DIGITAL%20ACCESS%3C%2Ftext%3E%3Cg%20transform%3D%22translate(600%20190)%22%20filter%3D%22url(%23f)%22%3E%3Ccircle%20r%3D%22112%22%20fill%3D%22%23090a12%22%20stroke%3D%22url(%23a)%22%20stroke-width%3D%225%22%2F%3E%3Ccircle%20r%3D%2288%22%20fill%3D%22none%22%20stroke%3D%22%23d0c4ff%22%20stroke-opacity%3D%22.65%22%20stroke-width%3D%222%22%20stroke-dasharray%3D%227%2010%22%2F%3E%3Cpath%20d%3D%22M0-72L22-25L72%200L22%2025L0%2072L-22%2025L-72%200L-22-25Z%22%20fill%3D%22url(%23a)%22%2F%3E%3Ccircle%20r%3D%2225%22%20fill%3D%22%23fff%22%20opacity%3D%22.9%22%2F%3E%3Ctext%20y%3D%2216%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%22%20font-size%3D%2242%22%20font-weight%3D%22bold%22%20fill%3D%22%23080910%22%3E%E2%9C%A7%3C%2Ftext%3E%3C%2Fg%3E%3Cpath%20d%3D%22M0%200H150L0%20150ZM768%20384H618L768%20234Z%22%20fill%3D%22%238050ff%22%20opacity%3D%22.2%22%2F%3E%3C%2Fsvg%3E"
+    },
+    {
+      "id": "dripclient-root",
+      "name": "DRIP CLIENT ROOT",
+      "category": "Root Panel",
+      "platform": "Android",
+      "description": "DRIP CLIENT root access plans.",
+      "badge": "Root Panel",
+      "variants": [
+        {
+          "id": "dripclient-root-1-day",
+          "label": "1 Day",
+          "price": 130
+        },
+        {
+          "id": "dripclient-root-7-days",
+          "label": "7 Days",
+          "price": 480
+        },
+        {
+          "id": "dripclient-root-30-days",
+          "label": "30 Days",
+          "price": 1000
+        }
+      ],
+      "image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20768%20384%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%2305060b%22%2F%3E%3Cstop%20offset%3D%22.65%22%20stop-color%3D%22%23171725%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23050509%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22a%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%238050ff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23d0c4ff%22%2F%3E%3C%2FlinearGradient%3E%3CradialGradient%20id%3D%22h%22%3E%3Cstop%20stop-color%3D%22%238050ff%22%20stop-opacity%3D%22.5%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%238050ff%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3Cpattern%20id%3D%22p%22%20width%3D%2232%22%20height%3D%2232%22%20patternUnits%3D%22userSpaceOnUse%22%3E%3Cpath%20d%3D%22M32%200H0V32%22%20fill%3D%22none%22%20stroke%3D%22%238050ff%22%20stroke-opacity%3D%22.18%22%2F%3E%3C%2Fpattern%3E%3Cfilter%20id%3D%22f%22%3E%3CfeGaussianBlur%20stdDeviation%3D%227%22%20result%3D%22b%22%2F%3E%3CfeMerge%3E%3CfeMergeNode%20in%3D%22b%22%2F%3E%3CfeMergeNode%20in%3D%22SourceGraphic%22%2F%3E%3C%2FfeMerge%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Crect%20width%3D%22768%22%20height%3D%22384%22%20rx%3D%2220%22%20fill%3D%22url(%23g)%22%2F%3E%3Crect%20width%3D%22768%22%20height%3D%22384%22%20fill%3D%22url(%23p)%22%2F%3E%3Ccircle%20cx%3D%22600%22%20cy%3D%22190%22%20r%3D%22225%22%20fill%3D%22url(%23h)%22%2F%3E%3Cpath%20d%3D%22M18%2072H425M18%20305H425M748%2020V364%22%20stroke%3D%22%238050ff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%2236%22%20y%3D%2245%22%20font-family%3D%22Arial%22%20font-size%3D%2217%22%20font-weight%3D%22bold%22%20letter-spacing%3D%224%22%20fill%3D%22%23d0c4ff%22%3EBRIZZ%20STORE%20%2F%20NEPAL%3C%2Ftext%3E%3Ctext%20x%3D%2236%22%20y%3D%22150%22%20font-family%3D%22Arial%22%20font-size%3D%2248%22%20font-weight%3D%22900%22%20fill%3D%22%23fff%22%3EHEX%20BLADE%3C%2Ftext%3E%3Ctext%20x%3D%2236%22%20y%3D%22205%22%20font-family%3D%22Arial%22%20font-size%3D%2222%22%20font-weight%3D%22bold%22%20letter-spacing%3D%222%22%20fill%3D%22url(%23a)%22%3EPREMIUM%20PANEL%3C%2Ftext%3E%3Cpath%20d%3D%22M36%20229H390%22%20stroke%3D%22url(%23a)%22%20stroke-width%3D%225%22%2F%3E%3Crect%20x%3D%2236%22%20y%3D%22252%22%20width%3D%22270%22%20height%3D%2242%22%20rx%3D%228%22%20fill%3D%22%23080910%22%20stroke%3D%22%238050ff%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%2251%22%20y%3D%22279%22%20font-family%3D%22Arial%22%20font-size%3D%2215%22%20font-weight%3D%22bold%22%20fill%3D%22%23fff%22%3EPLAY%20%E2%80%A2%20ENHANCE%20%E2%80%A2%20DOMINATE%3C%2Ftext%3E%3Ctext%20x%3D%2236%22%20y%3D%22345%22%20font-family%3D%22Arial%22%20font-size%3D%2214%22%20font-weight%3D%22bold%22%20letter-spacing%3D%223%22%20fill%3D%22%23d0d0d8%22%3EPREMIUM%20DIGITAL%20ACCESS%3C%2Ftext%3E%3Cg%20transform%3D%22translate(600%20190)%22%20filter%3D%22url(%23f)%22%3E%3Ccircle%20r%3D%22112%22%20fill%3D%22%23090a12%22%20stroke%3D%22url(%23a)%22%20stroke-width%3D%225%22%2F%3E%3Ccircle%20r%3D%2288%22%20fill%3D%22none%22%20stroke%3D%22%23d0c4ff%22%20stroke-opacity%3D%22.65%22%20stroke-width%3D%222%22%20stroke-dasharray%3D%227%2010%22%2F%3E%3Cpath%20d%3D%22M0-72L22-25L72%200L22%2025L0%2072L-22%2025L-72%200L-22-25Z%22%20fill%3D%22url(%23a)%22%2F%3E%3Ccircle%20r%3D%2225%22%20fill%3D%22%23fff%22%20opacity%3D%22.9%22%2F%3E%3Ctext%20y%3D%2216%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%22%20font-size%3D%2242%22%20font-weight%3D%22bold%22%20fill%3D%22%23080910%22%3E%E2%9C%A7%3C%2Ftext%3E%3C%2Fg%3E%3Cpath%20d%3D%22M0%200H150L0%20150ZM768%20384H618L768%20234Z%22%20fill%3D%22%238050ff%22%20opacity%3D%22.2%22%2F%3E%3C%2Fsvg%3E"
+    },
+    {
+      "id": "dripclient-apk",
+      "name": "DRIP CLIENT - ANDROID APK (A)",
+      "category": "Android Panel",
+      "platform": "Android",
+      "description": "DRIP CLIENT Android APK access plans.",
+      "badge": "Android APK",
+      "variants": [
+        {
+          "id": "dripclient-apk-1-day",
+          "label": "1 Day",
+          "price": 170
+        },
+        {
+          "id": "dripclient-apk-3-days",
+          "label": "3 Days",
+          "price": 280
+        },
+        {
+          "id": "dripclient-apk-7-days",
+          "label": "7 Days",
+          "price": 590
+        },
+        {
+          "id": "dripclient-apk-15-days",
+          "label": "15 Days",
+          "price": 890
+        },
+        {
+          "id": "dripclient-apk-30-days",
+          "label": "30 Days",
+          "price": 1510
+        }
+      ],
+      "image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20768%20384%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%2305060b%22%2F%3E%3Cstop%20offset%3D%22.65%22%20stop-color%3D%22%23171725%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23050509%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22a%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%239d4fff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23e5c6ff%22%2F%3E%3C%2FlinearGradient%3E%3CradialGradient%20id%3D%22h%22%3E%3Cstop%20stop-color%3D%22%239d4fff%22%20stop-opacity%3D%22.5%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%239d4fff%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3Cpattern%20id%3D%22p%22%20width%3D%2232%22%20height%3D%2232%22%20patternUnits%3D%22userSpaceOnUse%22%3E%3Cpath%20d%3D%22M32%200H0V32%22%20fill%3D%22none%22%20stroke%3D%22%239d4fff%22%20stroke-opacity%3D%22.18%22%2F%3E%3C%2Fpattern%3E%3Cfilter%20id%3D%22f%22%3E%3CfeGaussianBlur%20stdDeviation%3D%227%22%20result%3D%22b%22%2F%3E%3CfeMerge%3E%3CfeMergeNode%20in%3D%22b%22%2F%3E%3CfeMergeNode%20in%3D%22SourceGraphic%22%2F%3E%3C%2FfeMerge%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Crect%20width%3D%22768%22%20height%3D%22384%22%20rx%3D%2220%22%20fill%3D%22url(%23g)%22%2F%3E%3Crect%20width%3D%22768%22%20height%3D%22384%22%20fill%3D%22url(%23p)%22%2F%3E%3Ccircle%20cx%3D%22600%22%20cy%3D%22190%22%20r%3D%22225%22%20fill%3D%22url(%23h)%22%2F%3E%3Cpath%20d%3D%22M18%2072H425M18%20305H425M748%2020V364%22%20stroke%3D%22%239d4fff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%2236%22%20y%3D%2245%22%20font-family%3D%22Arial%22%20font-size%3D%2217%22%20font-weight%3D%22bold%22%20letter-spacing%3D%224%22%20fill%3D%22%23e5c6ff%22%3EBRIZZ%20STORE%20%2F%20NEPAL%3C%2Ftext%3E%3Ctext%20x%3D%2236%22%20y%3D%22150%22%20font-family%3D%22Arial%22%20font-size%3D%2238%22%20font-weight%3D%22900%22%20fill%3D%22%23fff%22%3EDRIPCLIENT%3C%2Ftext%3E%3Ctext%20x%3D%2236%22%20y%3D%22205%22%20font-family%3D%22Arial%22%20font-size%3D%2222%22%20font-weight%3D%22bold%22%20letter-spacing%3D%222%22%20fill%3D%22url(%23a)%22%3ENON-ROOT%3C%2Ftext%3E%3Cpath%20d%3D%22M36%20229H390%22%20stroke%3D%22url(%23a)%22%20stroke-width%3D%225%22%2F%3E%3Crect%20x%3D%2236%22%20y%3D%22252%22%20width%3D%22270%22%20height%3D%2242%22%20rx%3D%228%22%20fill%3D%22%23080910%22%20stroke%3D%22%239d4fff%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%2251%22%20y%3D%22279%22%20font-family%3D%22Arial%22%20font-size%3D%2215%22%20font-weight%3D%22bold%22%20fill%3D%22%23fff%22%3EPLAY%20%E2%80%A2%20ENHANCE%20%E2%80%A2%20DOMINATE%3C%2Ftext%3E%3Ctext%20x%3D%2236%22%20y%3D%22345%22%20font-family%3D%22Arial%22%20font-size%3D%2214%22%20font-weight%3D%22bold%22%20letter-spacing%3D%223%22%20fill%3D%22%23d0d0d8%22%3EPREMIUM%20DIGITAL%20ACCESS%3C%2Ftext%3E%3Cg%20transform%3D%22translate(600%20190)%22%20filter%3D%22url(%23f)%22%3E%3Ccircle%20r%3D%22112%22%20fill%3D%22%23090a12%22%20stroke%3D%22url(%23a)%22%20stroke-width%3D%225%22%2F%3E%3Ccircle%20r%3D%2288%22%20fill%3D%22none%22%20stroke%3D%22%23e5c6ff%22%20stroke-opacity%3D%22.65%22%20stroke-width%3D%222%22%20stroke-dasharray%3D%227%2010%22%2F%3E%3Cpath%20d%3D%22M0-72L22-25L72%200L22%2025L0%2072L-22%2025L-72%200L-22-25Z%22%20fill%3D%22url(%23a)%22%2F%3E%3Ccircle%20r%3D%2225%22%20fill%3D%22%23fff%22%20opacity%3D%22.9%22%2F%3E%3Ctext%20y%3D%2216%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%22%20font-size%3D%2242%22%20font-weight%3D%22bold%22%20fill%3D%22%23080910%22%3E%E2%97%88%3C%2Ftext%3E%3C%2Fg%3E%3Cpath%20d%3D%22M0%200H150L0%20150ZM768%20384H618L768%20234Z%22%20fill%3D%22%239d4fff%22%20opacity%3D%22.2%22%2F%3E%3C%2Fsvg%3E"
+    },
+    {
+      "id": "silent-cheats-apk",
+      "name": "SILENT CHEATS - ANDROID APK (.)",
+      "category": "Android Panel",
+      "platform": "Android",
+      "description": "Silent Cheats Android APK access plans.",
+      "badge": "Android APK",
+      "variants": [
+        {
+          "id": "silent-cheats-apk-1-day",
+          "label": "1 Day",
+          "price": 160
+        },
+        {
+          "id": "silent-cheats-apk-3-days",
+          "label": "3 Days",
+          "price": 340
+        },
+        {
+          "id": "silent-cheats-apk-7-days",
+          "label": "7 Days",
+          "price": 610
+        }
+      ],
+      "image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20768%20384%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%2305060b%22%2F%3E%3Cstop%20offset%3D%22.65%22%20stop-color%3D%22%23171725%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23050509%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22a%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%239d4fff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23e5c6ff%22%2F%3E%3C%2FlinearGradient%3E%3CradialGradient%20id%3D%22h%22%3E%3Cstop%20stop-color%3D%22%239d4fff%22%20stop-opacity%3D%22.5%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%239d4fff%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3Cpattern%20id%3D%22p%22%20width%3D%2232%22%20height%3D%2232%22%20patternUnits%3D%22userSpaceOnUse%22%3E%3Cpath%20d%3D%22M32%200H0V32%22%20fill%3D%22none%22%20stroke%3D%22%239d4fff%22%20stroke-opacity%3D%22.18%22%2F%3E%3C%2Fpattern%3E%3Cfilter%20id%3D%22f%22%3E%3CfeGaussianBlur%20stdDeviation%3D%227%22%20result%3D%22b%22%2F%3E%3CfeMerge%3E%3CfeMergeNode%20in%3D%22b%22%2F%3E%3CfeMergeNode%20in%3D%22SourceGraphic%22%2F%3E%3C%2FfeMerge%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Crect%20width%3D%22768%22%20height%3D%22384%22%20rx%3D%2220%22%20fill%3D%22url(%23g)%22%2F%3E%3Crect%20width%3D%22768%22%20height%3D%22384%22%20fill%3D%22url(%23p)%22%2F%3E%3Ccircle%20cx%3D%22600%22%20cy%3D%22190%22%20r%3D%22225%22%20fill%3D%22url(%23h)%22%2F%3E%3Cpath%20d%3D%22M18%2072H425M18%20305H425M748%2020V364%22%20stroke%3D%22%239d4fff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%2236%22%20y%3D%2245%22%20font-family%3D%22Arial%22%20font-size%3D%2217%22%20font-weight%3D%22bold%22%20letter-spacing%3D%224%22%20fill%3D%22%23e5c6ff%22%3EBRIZZ%20STORE%20%2F%20NEPAL%3C%2Ftext%3E%3Ctext%20x%3D%2236%22%20y%3D%22150%22%20font-family%3D%22Arial%22%20font-size%3D%2238%22%20font-weight%3D%22900%22%20fill%3D%22%23fff%22%3EDRIPCLIENT%3C%2Ftext%3E%3Ctext%20x%3D%2236%22%20y%3D%22205%22%20font-family%3D%22Arial%22%20font-size%3D%2222%22%20font-weight%3D%22bold%22%20letter-spacing%3D%222%22%20fill%3D%22url(%23a)%22%3ENON-ROOT%3C%2Ftext%3E%3Cpath%20d%3D%22M36%20229H390%22%20stroke%3D%22url(%23a)%22%20stroke-width%3D%225%22%2F%3E%3Crect%20x%3D%2236%22%20y%3D%22252%22%20width%3D%22270%22%20height%3D%2242%22%20rx%3D%228%22%20fill%3D%22%23080910%22%20stroke%3D%22%239d4fff%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%2251%22%20y%3D%22279%22%20font-family%3D%22Arial%22%20font-size%3D%2215%22%20font-weight%3D%22bold%22%20fill%3D%22%23fff%22%3EPLAY%20%E2%80%A2%20ENHANCE%20%E2%80%A2%20DOMINATE%3C%2Ftext%3E%3Ctext%20x%3D%2236%22%20y%3D%22345%22%20font-family%3D%22Arial%22%20font-size%3D%2214%22%20font-weight%3D%22bold%22%20letter-spacing%3D%223%22%20fill%3D%22%23d0d0d8%22%3EPREMIUM%20DIGITAL%20ACCESS%3C%2Ftext%3E%3Cg%20transform%3D%22translate(600%20190)%22%20filter%3D%22url(%23f)%22%3E%3Ccircle%20r%3D%22112%22%20fill%3D%22%23090a12%22%20stroke%3D%22url(%23a)%22%20stroke-width%3D%225%22%2F%3E%3Ccircle%20r%3D%2288%22%20fill%3D%22none%22%20stroke%3D%22%23e5c6ff%22%20stroke-opacity%3D%22.65%22%20stroke-width%3D%222%22%20stroke-dasharray%3D%227%2010%22%2F%3E%3Cpath%20d%3D%22M0-72L22-25L72%200L22%2025L0%2072L-22%2025L-72%200L-22-25Z%22%20fill%3D%22url(%23a)%22%2F%3E%3Ccircle%20r%3D%2225%22%20fill%3D%22%23fff%22%20opacity%3D%22.9%22%2F%3E%3Ctext%20y%3D%2216%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%22%20font-size%3D%2242%22%20font-weight%3D%22bold%22%20fill%3D%22%23080910%22%3E%E2%97%88%3C%2Ftext%3E%3C%2Fg%3E%3Cpath%20d%3D%22M0%200H150L0%20150ZM768%20384H618L768%20234Z%22%20fill%3D%22%239d4fff%22%20opacity%3D%22.2%22%2F%3E%3C%2Fsvg%3E"
+    },
+    {
+      "id": "prime-hook",
+      "name": "PRIME HOOK - ANDROID APK (D)",
+      "category": "Android Panel",
+      "platform": "Android",
+      "description": "PRIME HOOK Android APK access plans.",
+      "badge": "Android APK",
+      "variants": [
+        {
+          "id": "prime-hook-1-day",
+          "label": "1 Day",
+          "price": 160
+        },
+        {
+          "id": "prime-hook-3-days",
+          "label": "3 Days",
+          "price": 310
+        },
+        {
+          "id": "prime-hook-10-days",
+          "label": "10 Days",
+          "price": 620
+        }
+      ],
+      "image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20768%20384%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%2305060b%22%2F%3E%3Cstop%20offset%3D%22.65%22%20stop-color%3D%22%23171725%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23050509%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22a%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%239d4fff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23e5c6ff%22%2F%3E%3C%2FlinearGradient%3E%3CradialGradient%20id%3D%22h%22%3E%3Cstop%20stop-color%3D%22%239d4fff%22%20stop-opacity%3D%22.5%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%239d4fff%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3Cpattern%20id%3D%22p%22%20width%3D%2232%22%20height%3D%2232%22%20patternUnits%3D%22userSpaceOnUse%22%3E%3Cpath%20d%3D%22M32%200H0V32%22%20fill%3D%22none%22%20stroke%3D%22%239d4fff%22%20stroke-opacity%3D%22.18%22%2F%3E%3C%2Fpattern%3E%3Cfilter%20id%3D%22f%22%3E%3CfeGaussianBlur%20stdDeviation%3D%227%22%20result%3D%22b%22%2F%3E%3CfeMerge%3E%3CfeMergeNode%20in%3D%22b%22%2F%3E%3CfeMergeNode%20in%3D%22SourceGraphic%22%2F%3E%3C%2FfeMerge%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Crect%20width%3D%22768%22%20height%3D%22384%22%20rx%3D%2220%22%20fill%3D%22url(%23g)%22%2F%3E%3Crect%20width%3D%22768%22%20height%3D%22384%22%20fill%3D%22url(%23p)%22%2F%3E%3Ccircle%20cx%3D%22600%22%20cy%3D%22190%22%20r%3D%22225%22%20fill%3D%22url(%23h)%22%2F%3E%3Cpath%20d%3D%22M18%2072H425M18%20305H425M748%2020V364%22%20stroke%3D%22%239d4fff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%2236%22%20y%3D%2245%22%20font-family%3D%22Arial%22%20font-size%3D%2217%22%20font-weight%3D%22bold%22%20letter-spacing%3D%224%22%20fill%3D%22%23e5c6ff%22%3EBRIZZ%20STORE%20%2F%20NEPAL%3C%2Ftext%3E%3Ctext%20x%3D%2236%22%20y%3D%22150%22%20font-family%3D%22Arial%22%20font-size%3D%2238%22%20font-weight%3D%22900%22%20fill%3D%22%23fff%22%3EDRIPCLIENT%3C%2Ftext%3E%3Ctext%20x%3D%2236%22%20y%3D%22205%22%20font-family%3D%22Arial%22%20font-size%3D%2222%22%20font-weight%3D%22bold%22%20letter-spacing%3D%222%22%20fill%3D%22url(%23a)%22%3ENON-ROOT%3C%2Ftext%3E%3Cpath%20d%3D%22M36%20229H390%22%20stroke%3D%22url(%23a)%22%20stroke-width%3D%225%22%2F%3E%3Crect%20x%3D%2236%22%20y%3D%22252%22%20width%3D%22270%22%20height%3D%2242%22%20rx%3D%228%22%20fill%3D%22%23080910%22%20stroke%3D%22%239d4fff%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%2251%22%20y%3D%22279%22%20font-family%3D%22Arial%22%20font-size%3D%2215%22%20font-weight%3D%22bold%22%20fill%3D%22%23fff%22%3EPLAY%20%E2%80%A2%20ENHANCE%20%E2%80%A2%20DOMINATE%3C%2Ftext%3E%3Ctext%20x%3D%2236%22%20y%3D%22345%22%20font-family%3D%22Arial%22%20font-size%3D%2214%22%20font-weight%3D%22bold%22%20letter-spacing%3D%223%22%20fill%3D%22%23d0d0d8%22%3EPREMIUM%20DIGITAL%20ACCESS%3C%2Ftext%3E%3Cg%20transform%3D%22translate(600%20190)%22%20filter%3D%22url(%23f)%22%3E%3Ccircle%20r%3D%22112%22%20fill%3D%22%23090a12%22%20stroke%3D%22url(%23a)%22%20stroke-width%3D%225%22%2F%3E%3Ccircle%20r%3D%2288%22%20fill%3D%22none%22%20stroke%3D%22%23e5c6ff%22%20stroke-opacity%3D%22.65%22%20stroke-width%3D%222%22%20stroke-dasharray%3D%227%2010%22%2F%3E%3Cpath%20d%3D%22M0-72L22-25L72%200L22%2025L0%2072L-22%2025L-72%200L-22-25Z%22%20fill%3D%22url(%23a)%22%2F%3E%3Ccircle%20r%3D%2225%22%20fill%3D%22%23fff%22%20opacity%3D%22.9%22%2F%3E%3Ctext%20y%3D%2216%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%22%20font-size%3D%2242%22%20font-weight%3D%22bold%22%20fill%3D%22%23080910%22%3E%E2%97%88%3C%2Ftext%3E%3C%2Fg%3E%3Cpath%20d%3D%22M0%200H150L0%20150ZM768%20384H618L768%20234Z%22%20fill%3D%22%239d4fff%22%20opacity%3D%22.2%22%2F%3E%3C%2Fsvg%3E"
+    },
+    {
+      "id": "pato-team-blue",
+      "name": "PATO TEAM BLUE - ANDROID APK (E)",
+      "category": "Android Panel",
+      "platform": "Android",
+      "description": "PATO TEAM BLUE Android APK access plans.",
+      "badge": "Team Blue",
+      "variants": [
+        {
+          "id": "pato-team-blue-3-days",
+          "label": "3 Days",
+          "price": 410
+        },
+        {
+          "id": "pato-team-blue-7-days",
+          "label": "7 Days",
+          "price": 710
+        },
+        {
+          "id": "pato-team-blue-15-days",
+          "label": "15 Days",
+          "price": 910
+        },
+        {
+          "id": "pato-team-blue-30-days",
+          "label": "30 Days",
+          "price": 1310
+        }
+      ],
+      "image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20768%20384%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%2305060b%22%2F%3E%3Cstop%20offset%3D%22.65%22%20stop-color%3D%22%23171725%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23050509%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22a%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%2383d62d%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23ddff98%22%2F%3E%3C%2FlinearGradient%3E%3CradialGradient%20id%3D%22h%22%3E%3Cstop%20stop-color%3D%22%2383d62d%22%20stop-opacity%3D%22.5%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2383d62d%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3Cpattern%20id%3D%22p%22%20width%3D%2232%22%20height%3D%2232%22%20patternUnits%3D%22userSpaceOnUse%22%3E%3Cpath%20d%3D%22M32%200H0V32%22%20fill%3D%22none%22%20stroke%3D%22%2383d62d%22%20stroke-opacity%3D%22.18%22%2F%3E%3C%2Fpattern%3E%3Cfilter%20id%3D%22f%22%3E%3CfeGaussianBlur%20stdDeviation%3D%227%22%20result%3D%22b%22%2F%3E%3CfeMerge%3E%3CfeMergeNode%20in%3D%22b%22%2F%3E%3CfeMergeNode%20in%3D%22SourceGraphic%22%2F%3E%3C%2FfeMerge%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Crect%20width%3D%22768%22%20height%3D%22384%22%20rx%3D%2220%22%20fill%3D%22url(%23g)%22%2F%3E%3Crect%20width%3D%22768%22%20height%3D%22384%22%20fill%3D%22url(%23p)%22%2F%3E%3Ccircle%20cx%3D%22600%22%20cy%3D%22190%22%20r%3D%22225%22%20fill%3D%22url(%23h)%22%2F%3E%3Cpath%20d%3D%22M18%2072H425M18%20305H425M748%2020V364%22%20stroke%3D%22%2383d62d%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%2236%22%20y%3D%2245%22%20font-family%3D%22Arial%22%20font-size%3D%2217%22%20font-weight%3D%22bold%22%20letter-spacing%3D%224%22%20fill%3D%22%23ddff98%22%3EBRIZZ%20STORE%20%2F%20NEPAL%3C%2Ftext%3E%3Ctext%20x%3D%2236%22%20y%3D%22150%22%20font-family%3D%22Arial%22%20font-size%3D%2248%22%20font-weight%3D%22900%22%20fill%3D%22%23fff%22%3EHG%20CHEATS%3C%2Ftext%3E%3Ctext%20x%3D%2236%22%20y%3D%22205%22%20font-family%3D%22Arial%22%20font-size%3D%2222%22%20font-weight%3D%22bold%22%20letter-spacing%3D%222%22%20fill%3D%22url(%23a)%22%3EDIGITAL%20ACCESS%3C%2Ftext%3E%3Cpath%20d%3D%22M36%20229H390%22%20stroke%3D%22url(%23a)%22%20stroke-width%3D%225%22%2F%3E%3Crect%20x%3D%2236%22%20y%3D%22252%22%20width%3D%22270%22%20height%3D%2242%22%20rx%3D%228%22%20fill%3D%22%23080910%22%20stroke%3D%22%2383d62d%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%2251%22%20y%3D%22279%22%20font-family%3D%22Arial%22%20font-size%3D%2215%22%20font-weight%3D%22bold%22%20fill%3D%22%23fff%22%3EPLAY%20%E2%80%A2%20ENHANCE%20%E2%80%A2%20DOMINATE%3C%2Ftext%3E%3Ctext%20x%3D%2236%22%20y%3D%22345%22%20font-family%3D%22Arial%22%20font-size%3D%2214%22%20font-weight%3D%22bold%22%20letter-spacing%3D%223%22%20fill%3D%22%23d0d0d8%22%3EPREMIUM%20DIGITAL%20ACCESS%3C%2Ftext%3E%3Cg%20transform%3D%22translate(600%20190)%22%20filter%3D%22url(%23f)%22%3E%3Ccircle%20r%3D%22112%22%20fill%3D%22%23090a12%22%20stroke%3D%22url(%23a)%22%20stroke-width%3D%225%22%2F%3E%3Ccircle%20r%3D%2288%22%20fill%3D%22none%22%20stroke%3D%22%23ddff98%22%20stroke-opacity%3D%22.65%22%20stroke-width%3D%222%22%20stroke-dasharray%3D%227%2010%22%2F%3E%3Cpath%20d%3D%22M0-72L22-25L72%200L22%2025L0%2072L-22%2025L-72%200L-22-25Z%22%20fill%3D%22url(%23a)%22%2F%3E%3Ccircle%20r%3D%2225%22%20fill%3D%22%23fff%22%20opacity%3D%22.9%22%2F%3E%3Ctext%20y%3D%2216%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%22%20font-size%3D%2242%22%20font-weight%3D%22bold%22%20fill%3D%22%23080910%22%3E%E2%8C%81%3C%2Ftext%3E%3C%2Fg%3E%3Cpath%20d%3D%22M0%200H150L0%20150ZM768%20384H618L768%20234Z%22%20fill%3D%22%2383d62d%22%20opacity%3D%22.2%22%2F%3E%3C%2Fsvg%3E"
+    },
+    {
+      "id": "pato-team-orange",
+      "name": "PATO TEAM ORANGE - ANDROID APK (F)",
+      "category": "Android Panel",
+      "platform": "Android",
+      "description": "PATO TEAM ORANGE Android APK access plans.",
+      "badge": "Team Orange",
+      "variants": [
+        {
+          "id": "pato-team-orange-1-day",
+          "label": "1 Day",
+          "price": 360
+        },
+        {
+          "id": "pato-team-orange-3-days",
+          "label": "3 Days",
+          "price": 510
+        },
+        {
+          "id": "pato-team-orange-7-days",
+          "label": "7 Days",
+          "price": 610
+        },
+        {
+          "id": "pato-team-orange-15-days",
+          "label": "15 Days",
+          "price": 1100
+        },
+        {
+          "id": "pato-team-orange-30-days",
+          "label": "30 Days",
+          "price": 1510
+        }
+      ],
+      "image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20768%20384%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%2305060b%22%2F%3E%3Cstop%20offset%3D%22.65%22%20stop-color%3D%22%23171725%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23050509%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22a%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%2383d62d%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23ddff98%22%2F%3E%3C%2FlinearGradient%3E%3CradialGradient%20id%3D%22h%22%3E%3Cstop%20stop-color%3D%22%2383d62d%22%20stop-opacity%3D%22.5%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2383d62d%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3Cpattern%20id%3D%22p%22%20width%3D%2232%22%20height%3D%2232%22%20patternUnits%3D%22userSpaceOnUse%22%3E%3Cpath%20d%3D%22M32%200H0V32%22%20fill%3D%22none%22%20stroke%3D%22%2383d62d%22%20stroke-opacity%3D%22.18%22%2F%3E%3C%2Fpattern%3E%3Cfilter%20id%3D%22f%22%3E%3CfeGaussianBlur%20stdDeviation%3D%227%22%20result%3D%22b%22%2F%3E%3CfeMerge%3E%3CfeMergeNode%20in%3D%22b%22%2F%3E%3CfeMergeNode%20in%3D%22SourceGraphic%22%2F%3E%3C%2FfeMerge%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Crect%20width%3D%22768%22%20height%3D%22384%22%20rx%3D%2220%22%20fill%3D%22url(%23g)%22%2F%3E%3Crect%20width%3D%22768%22%20height%3D%22384%22%20fill%3D%22url(%23p)%22%2F%3E%3Ccircle%20cx%3D%22600%22%20cy%3D%22190%22%20r%3D%22225%22%20fill%3D%22url(%23h)%22%2F%3E%3Cpath%20d%3D%22M18%2072H425M18%20305H425M748%2020V364%22%20stroke%3D%22%2383d62d%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%2236%22%20y%3D%2245%22%20font-family%3D%22Arial%22%20font-size%3D%2217%22%20font-weight%3D%22bold%22%20letter-spacing%3D%224%22%20fill%3D%22%23ddff98%22%3EBRIZZ%20STORE%20%2F%20NEPAL%3C%2Ftext%3E%3Ctext%20x%3D%2236%22%20y%3D%22150%22%20font-family%3D%22Arial%22%20font-size%3D%2248%22%20font-weight%3D%22900%22%20fill%3D%22%23fff%22%3EHG%20CHEATS%3C%2Ftext%3E%3Ctext%20x%3D%2236%22%20y%3D%22205%22%20font-family%3D%22Arial%22%20font-size%3D%2222%22%20font-weight%3D%22bold%22%20letter-spacing%3D%222%22%20fill%3D%22url(%23a)%22%3EDIGITAL%20ACCESS%3C%2Ftext%3E%3Cpath%20d%3D%22M36%20229H390%22%20stroke%3D%22url(%23a)%22%20stroke-width%3D%225%22%2F%3E%3Crect%20x%3D%2236%22%20y%3D%22252%22%20width%3D%22270%22%20height%3D%2242%22%20rx%3D%228%22%20fill%3D%22%23080910%22%20stroke%3D%22%2383d62d%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%2251%22%20y%3D%22279%22%20font-family%3D%22Arial%22%20font-size%3D%2215%22%20font-weight%3D%22bold%22%20fill%3D%22%23fff%22%3EPLAY%20%E2%80%A2%20ENHANCE%20%E2%80%A2%20DOMINATE%3C%2Ftext%3E%3Ctext%20x%3D%2236%22%20y%3D%22345%22%20font-family%3D%22Arial%22%20font-size%3D%2214%22%20font-weight%3D%22bold%22%20letter-spacing%3D%223%22%20fill%3D%22%23d0d0d8%22%3EPREMIUM%20DIGITAL%20ACCESS%3C%2Ftext%3E%3Cg%20transform%3D%22translate(600%20190)%22%20filter%3D%22url(%23f)%22%3E%3Ccircle%20r%3D%22112%22%20fill%3D%22%23090a12%22%20stroke%3D%22url(%23a)%22%20stroke-width%3D%225%22%2F%3E%3Ccircle%20r%3D%2288%22%20fill%3D%22none%22%20stroke%3D%22%23ddff98%22%20stroke-opacity%3D%22.65%22%20stroke-width%3D%222%22%20stroke-dasharray%3D%227%2010%22%2F%3E%3Cpath%20d%3D%22M0-72L22-25L72%200L22%2025L0%2072L-22%2025L-72%200L-22-25Z%22%20fill%3D%22url(%23a)%22%2F%3E%3Ccircle%20r%3D%2225%22%20fill%3D%22%23fff%22%20opacity%3D%22.9%22%2F%3E%3Ctext%20y%3D%2216%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%22%20font-size%3D%2242%22%20font-weight%3D%22bold%22%20fill%3D%22%23080910%22%3E%E2%8C%81%3C%2Ftext%3E%3C%2Fg%3E%3Cpath%20d%3D%22M0%200H150L0%20150ZM768%20384H618L768%20234Z%22%20fill%3D%22%2383d62d%22%20opacity%3D%22.2%22%2F%3E%3C%2Fsvg%3E"
+    },
+    {
+      "id": "migul",
+      "name": "MIGUL - IOS & ANDROID (H)",
+      "category": "Mobile Panel",
+      "platform": [
+        "iOS",
+        "Android"
+      ],
+      "description": "MIGUL access for iOS and Android.",
+      "badge": "iOS · Android",
+      "variants": [
+        {
+          "id": "migul-1-month",
+          "label": "1 Month",
+          "price": 2100
+        }
+      ],
+      "image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20768%20384%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%2305060b%22%2F%3E%3Cstop%20offset%3D%22.65%22%20stop-color%3D%22%23171725%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23050509%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22a%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23f13b57%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23ffb6c4%22%2F%3E%3C%2FlinearGradient%3E%3CradialGradient%20id%3D%22h%22%3E%3Cstop%20stop-color%3D%22%23f13b57%22%20stop-opacity%3D%22.5%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f13b57%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3Cpattern%20id%3D%22p%22%20width%3D%2232%22%20height%3D%2232%22%20patternUnits%3D%22userSpaceOnUse%22%3E%3Cpath%20d%3D%22M32%200H0V32%22%20fill%3D%22none%22%20stroke%3D%22%23f13b57%22%20stroke-opacity%3D%22.18%22%2F%3E%3C%2Fpattern%3E%3Cfilter%20id%3D%22f%22%3E%3CfeGaussianBlur%20stdDeviation%3D%227%22%20result%3D%22b%22%2F%3E%3CfeMerge%3E%3CfeMergeNode%20in%3D%22b%22%2F%3E%3CfeMergeNode%20in%3D%22SourceGraphic%22%2F%3E%3C%2FfeMerge%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Crect%20width%3D%22768%22%20height%3D%22384%22%20rx%3D%2220%22%20fill%3D%22url(%23g)%22%2F%3E%3Crect%20width%3D%22768%22%20height%3D%22384%22%20fill%3D%22url(%23p)%22%2F%3E%3Ccircle%20cx%3D%22600%22%20cy%3D%22190%22%20r%3D%22225%22%20fill%3D%22url(%23h)%22%2F%3E%3Cpath%20d%3D%22M18%2072H425M18%20305H425M748%2020V364%22%20stroke%3D%22%23f13b57%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%2236%22%20y%3D%2245%22%20font-family%3D%22Arial%22%20font-size%3D%2217%22%20font-weight%3D%22bold%22%20letter-spacing%3D%224%22%20fill%3D%22%23ffb6c4%22%3EBRIZZ%20STORE%20%2F%20NEPAL%3C%2Ftext%3E%3Ctext%20x%3D%2236%22%20y%3D%22150%22%20font-family%3D%22Arial%22%20font-size%3D%2238%22%20font-weight%3D%22900%22%20fill%3D%22%23fff%22%3EDRIPCLIENT%3C%2Ftext%3E%3Ctext%20x%3D%2236%22%20y%3D%22205%22%20font-family%3D%22Arial%22%20font-size%3D%2222%22%20font-weight%3D%22bold%22%20letter-spacing%3D%222%22%20fill%3D%22url(%23a)%22%3EROOT%20ACCESS%3C%2Ftext%3E%3Cpath%20d%3D%22M36%20229H390%22%20stroke%3D%22url(%23a)%22%20stroke-width%3D%225%22%2F%3E%3Crect%20x%3D%2236%22%20y%3D%22252%22%20width%3D%22270%22%20height%3D%2242%22%20rx%3D%228%22%20fill%3D%22%23080910%22%20stroke%3D%22%23f13b57%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%2251%22%20y%3D%22279%22%20font-family%3D%22Arial%22%20font-size%3D%2215%22%20font-weight%3D%22bold%22%20fill%3D%22%23fff%22%3EPLAY%20%E2%80%A2%20ENHANCE%20%E2%80%A2%20DOMINATE%3C%2Ftext%3E%3Ctext%20x%3D%2236%22%20y%3D%22345%22%20font-family%3D%22Arial%22%20font-size%3D%2214%22%20font-weight%3D%22bold%22%20letter-spacing%3D%223%22%20fill%3D%22%23d0d0d8%22%3EPREMIUM%20DIGITAL%20ACCESS%3C%2Ftext%3E%3Cg%20transform%3D%22translate(600%20190)%22%20filter%3D%22url(%23f)%22%3E%3Ccircle%20r%3D%22112%22%20fill%3D%22%23090a12%22%20stroke%3D%22url(%23a)%22%20stroke-width%3D%225%22%2F%3E%3Ccircle%20r%3D%2288%22%20fill%3D%22none%22%20stroke%3D%22%23ffb6c4%22%20stroke-opacity%3D%22.65%22%20stroke-width%3D%222%22%20stroke-dasharray%3D%227%2010%22%2F%3E%3Cpath%20d%3D%22M0-72L22-25L72%200L22%2025L0%2072L-22%2025L-72%200L-22-25Z%22%20fill%3D%22url(%23a)%22%2F%3E%3Ccircle%20r%3D%2225%22%20fill%3D%22%23fff%22%20opacity%3D%22.9%22%2F%3E%3Ctext%20y%3D%2216%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%22%20font-size%3D%2242%22%20font-weight%3D%22bold%22%20fill%3D%22%23080910%22%3E%E2%97%8E%3C%2Ftext%3E%3C%2Fg%3E%3Cpath%20d%3D%22M0%200H150L0%20150ZM768%20384H618L768%20234Z%22%20fill%3D%22%23f13b57%22%20opacity%3D%22.2%22%2F%3E%3C%2Fsvg%3E"
+    },
+    {
+      "id": "fluorite",
+      "name": "FLUORITE - IOS & ANDROID (I)",
+      "category": "Mobile Panel",
+      "platform": [
+        "iOS",
+        "Android"
+      ],
+      "description": "FLUORITE access for iOS and Android.",
+      "badge": "iOS · Android",
+      "variants": [
+        {
+          "id": "fluorite-1-day",
+          "label": "1 Day",
+          "price": 760
+        },
+        {
+          "id": "fluorite-7-days",
+          "label": "7 Days",
+          "price": 2290
+        },
+        {
+          "id": "fluorite-30-days",
+          "label": "30 Days",
+          "price": 6100
+        }
+      ],
+      "image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20768%20384%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%2305060b%22%2F%3E%3Cstop%20offset%3D%22.65%22%20stop-color%3D%22%23171725%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23050509%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22a%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23f13b57%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23ffb6c4%22%2F%3E%3C%2FlinearGradient%3E%3CradialGradient%20id%3D%22h%22%3E%3Cstop%20stop-color%3D%22%23f13b57%22%20stop-opacity%3D%22.5%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f13b57%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3Cpattern%20id%3D%22p%22%20width%3D%2232%22%20height%3D%2232%22%20patternUnits%3D%22userSpaceOnUse%22%3E%3Cpath%20d%3D%22M32%200H0V32%22%20fill%3D%22none%22%20stroke%3D%22%23f13b57%22%20stroke-opacity%3D%22.18%22%2F%3E%3C%2Fpattern%3E%3Cfilter%20id%3D%22f%22%3E%3CfeGaussianBlur%20stdDeviation%3D%227%22%20result%3D%22b%22%2F%3E%3CfeMerge%3E%3CfeMergeNode%20in%3D%22b%22%2F%3E%3CfeMergeNode%20in%3D%22SourceGraphic%22%2F%3E%3C%2FfeMerge%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Crect%20width%3D%22768%22%20height%3D%22384%22%20rx%3D%2220%22%20fill%3D%22url(%23g)%22%2F%3E%3Crect%20width%3D%22768%22%20height%3D%22384%22%20fill%3D%22url(%23p)%22%2F%3E%3Ccircle%20cx%3D%22600%22%20cy%3D%22190%22%20r%3D%22225%22%20fill%3D%22url(%23h)%22%2F%3E%3Cpath%20d%3D%22M18%2072H425M18%20305H425M748%2020V364%22%20stroke%3D%22%23f13b57%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%2236%22%20y%3D%2245%22%20font-family%3D%22Arial%22%20font-size%3D%2217%22%20font-weight%3D%22bold%22%20letter-spacing%3D%224%22%20fill%3D%22%23ffb6c4%22%3EBRIZZ%20STORE%20%2F%20NEPAL%3C%2Ftext%3E%3Ctext%20x%3D%2236%22%20y%3D%22150%22%20font-family%3D%22Arial%22%20font-size%3D%2238%22%20font-weight%3D%22900%22%20fill%3D%22%23fff%22%3EDRIPCLIENT%3C%2Ftext%3E%3Ctext%20x%3D%2236%22%20y%3D%22205%22%20font-family%3D%22Arial%22%20font-size%3D%2222%22%20font-weight%3D%22bold%22%20letter-spacing%3D%222%22%20fill%3D%22url(%23a)%22%3EROOT%20ACCESS%3C%2Ftext%3E%3Cpath%20d%3D%22M36%20229H390%22%20stroke%3D%22url(%23a)%22%20stroke-width%3D%225%22%2F%3E%3Crect%20x%3D%2236%22%20y%3D%22252%22%20width%3D%22270%22%20height%3D%2242%22%20rx%3D%228%22%20fill%3D%22%23080910%22%20stroke%3D%22%23f13b57%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%2251%22%20y%3D%22279%22%20font-family%3D%22Arial%22%20font-size%3D%2215%22%20font-weight%3D%22bold%22%20fill%3D%22%23fff%22%3EPLAY%20%E2%80%A2%20ENHANCE%20%E2%80%A2%20DOMINATE%3C%2Ftext%3E%3Ctext%20x%3D%2236%22%20y%3D%22345%22%20font-family%3D%22Arial%22%20font-size%3D%2214%22%20font-weight%3D%22bold%22%20letter-spacing%3D%223%22%20fill%3D%22%23d0d0d8%22%3EPREMIUM%20DIGITAL%20ACCESS%3C%2Ftext%3E%3Cg%20transform%3D%22translate(600%20190)%22%20filter%3D%22url(%23f)%22%3E%3Ccircle%20r%3D%22112%22%20fill%3D%22%23090a12%22%20stroke%3D%22url(%23a)%22%20stroke-width%3D%225%22%2F%3E%3Ccircle%20r%3D%2288%22%20fill%3D%22none%22%20stroke%3D%22%23ffb6c4%22%20stroke-opacity%3D%22.65%22%20stroke-width%3D%222%22%20stroke-dasharray%3D%227%2010%22%2F%3E%3Cpath%20d%3D%22M0-72L22-25L72%200L22%2025L0%2072L-22%2025L-72%200L-22-25Z%22%20fill%3D%22url(%23a)%22%2F%3E%3Ccircle%20r%3D%2225%22%20fill%3D%22%23fff%22%20opacity%3D%22.9%22%2F%3E%3Ctext%20y%3D%2216%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%22%20font-size%3D%2242%22%20font-weight%3D%22bold%22%20fill%3D%22%23080910%22%3E%E2%97%8E%3C%2Ftext%3E%3C%2Fg%3E%3Cpath%20d%3D%22M0%200H150L0%20150ZM768%20384H618L768%20234Z%22%20fill%3D%22%23f13b57%22%20opacity%3D%22.2%22%2F%3E%3C%2Fsvg%3E"
+    },
+    {
+      "id": "guild-glory-bot",
+      "name": "GUILD GLORY BOT (J)",
+      "category": "Bot Service",
+      "platform": "Telegram",
+      "description": "Guild Glory bot squad access.",
+      "badge": "Bot Service",
+      "variants": [
+        {
+          "id": "guild-glory-bot-1-squad",
+          "label": "1 Squad",
+          "price": 200
+        },
+        {
+          "id": "guild-glory-bot-2-squads",
+          "label": "2 Squads",
+          "price": 400
+        }
+      ],
+      "image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20768%20384%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%2305060b%22%2F%3E%3Cstop%20offset%3D%22.65%22%20stop-color%3D%22%23171725%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23050509%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22a%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23d79b28%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23ffe8a3%22%2F%3E%3C%2FlinearGradient%3E%3CradialGradient%20id%3D%22h%22%3E%3Cstop%20stop-color%3D%22%23d79b28%22%20stop-opacity%3D%22.5%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23d79b28%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3Cpattern%20id%3D%22p%22%20width%3D%2232%22%20height%3D%2232%22%20patternUnits%3D%22userSpaceOnUse%22%3E%3Cpath%20d%3D%22M32%200H0V32%22%20fill%3D%22none%22%20stroke%3D%22%23d79b28%22%20stroke-opacity%3D%22.18%22%2F%3E%3C%2Fpattern%3E%3Cfilter%20id%3D%22f%22%3E%3CfeGaussianBlur%20stdDeviation%3D%227%22%20result%3D%22b%22%2F%3E%3CfeMerge%3E%3CfeMergeNode%20in%3D%22b%22%2F%3E%3CfeMergeNode%20in%3D%22SourceGraphic%22%2F%3E%3C%2FfeMerge%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Crect%20width%3D%22768%22%20height%3D%22384%22%20rx%3D%2220%22%20fill%3D%22url(%23g)%22%2F%3E%3Crect%20width%3D%22768%22%20height%3D%22384%22%20fill%3D%22url(%23p)%22%2F%3E%3Ccircle%20cx%3D%22600%22%20cy%3D%22190%22%20r%3D%22225%22%20fill%3D%22url(%23h)%22%2F%3E%3Cpath%20d%3D%22M18%2072H425M18%20305H425M748%2020V364%22%20stroke%3D%22%23d79b28%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%2236%22%20y%3D%2245%22%20font-family%3D%22Arial%22%20font-size%3D%2217%22%20font-weight%3D%22bold%22%20letter-spacing%3D%224%22%20fill%3D%22%23ffe8a3%22%3EBRIZZ%20STORE%20%2F%20NEPAL%3C%2Ftext%3E%3Ctext%20x%3D%2236%22%20y%3D%22150%22%20font-family%3D%22Arial%22%20font-size%3D%2238%22%20font-weight%3D%22900%22%20fill%3D%22%23fff%22%3EPRIME%20HOOK%3C%2Ftext%3E%3Ctext%20x%3D%2236%22%20y%3D%22205%22%20font-family%3D%22Arial%22%20font-size%3D%2222%22%20font-weight%3D%22bold%22%20letter-spacing%3D%222%22%20fill%3D%22url(%23a)%22%3EPREMIUM%20ACCESS%3C%2Ftext%3E%3Cpath%20d%3D%22M36%20229H390%22%20stroke%3D%22url(%23a)%22%20stroke-width%3D%225%22%2F%3E%3Crect%20x%3D%2236%22%20y%3D%22252%22%20width%3D%22270%22%20height%3D%2242%22%20rx%3D%228%22%20fill%3D%22%23080910%22%20stroke%3D%22%23d79b28%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%2251%22%20y%3D%22279%22%20font-family%3D%22Arial%22%20font-size%3D%2215%22%20font-weight%3D%22bold%22%20fill%3D%22%23fff%22%3EPLAY%20%E2%80%A2%20ENHANCE%20%E2%80%A2%20DOMINATE%3C%2Ftext%3E%3Ctext%20x%3D%2236%22%20y%3D%22345%22%20font-family%3D%22Arial%22%20font-size%3D%2214%22%20font-weight%3D%22bold%22%20letter-spacing%3D%223%22%20fill%3D%22%23d0d0d8%22%3EPREMIUM%20DIGITAL%20ACCESS%3C%2Ftext%3E%3Cg%20transform%3D%22translate(600%20190)%22%20filter%3D%22url(%23f)%22%3E%3Ccircle%20r%3D%22112%22%20fill%3D%22%23090a12%22%20stroke%3D%22url(%23a)%22%20stroke-width%3D%225%22%2F%3E%3Ccircle%20r%3D%2288%22%20fill%3D%22none%22%20stroke%3D%22%23ffe8a3%22%20stroke-opacity%3D%22.65%22%20stroke-width%3D%222%22%20stroke-dasharray%3D%227%2010%22%2F%3E%3Cpath%20d%3D%22M0-72L22-25L72%200L22%2025L0%2072L-22%2025L-72%200L-22-25Z%22%20fill%3D%22url(%23a)%22%2F%3E%3Ccircle%20r%3D%2225%22%20fill%3D%22%23fff%22%20opacity%3D%22.9%22%2F%3E%3Ctext%20y%3D%2216%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%22%20font-size%3D%2242%22%20font-weight%3D%22bold%22%20fill%3D%22%23080910%22%3E%E2%8C%91%3C%2Ftext%3E%3C%2Fg%3E%3Cpath%20d%3D%22M0%200H150L0%20150ZM768%20384H618L768%20234Z%22%20fill%3D%22%23d79b28%22%20opacity%3D%22.2%22%2F%3E%3C%2Fsvg%3E"
+    },
+    {
+      "id": "drip-wire",
+      "name": "DRIP WIRE - SAFE VERSION (Wire)",
+      "category": "FF Proxy",
+      "platform": [
+        "Android",
+        "iOS"
+      ],
+      "description": "DRIP WIRE safe version access for Android and iOS.",
+      "badge": "Safe Version",
+      "variants": [
+        {
+          "id": "drip-wire-6-hours",
+          "label": "6 Hours",
+          "price": 130
+        },
+        {
+          "id": "drip-wire-12-hours",
+          "label": "12 Hours",
+          "price": 250
+        },
+        {
+          "id": "drip-wire-1-day",
+          "label": "1 Day",
+          "price": 400
+        },
+        {
+          "id": "drip-wire-7-days",
+          "label": "7 Days",
+          "price": 1050
+        }
+      ],
+      "image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20768%20384%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%2305060b%22%2F%3E%3Cstop%20offset%3D%22.65%22%20stop-color%3D%22%23171725%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23050509%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22a%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23a34cff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f0c6ff%22%2F%3E%3C%2FlinearGradient%3E%3CradialGradient%20id%3D%22h%22%3E%3Cstop%20stop-color%3D%22%23a34cff%22%20stop-opacity%3D%22.5%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23a34cff%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3Cpattern%20id%3D%22p%22%20width%3D%2232%22%20height%3D%2232%22%20patternUnits%3D%22userSpaceOnUse%22%3E%3Cpath%20d%3D%22M32%200H0V32%22%20fill%3D%22none%22%20stroke%3D%22%23a34cff%22%20stroke-opacity%3D%22.18%22%2F%3E%3C%2Fpattern%3E%3Cfilter%20id%3D%22f%22%3E%3CfeGaussianBlur%20stdDeviation%3D%227%22%20result%3D%22b%22%2F%3E%3CfeMerge%3E%3CfeMergeNode%20in%3D%22b%22%2F%3E%3CfeMergeNode%20in%3D%22SourceGraphic%22%2F%3E%3C%2FfeMerge%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Crect%20width%3D%22768%22%20height%3D%22384%22%20rx%3D%2220%22%20fill%3D%22url(%23g)%22%2F%3E%3Crect%20width%3D%22768%22%20height%3D%22384%22%20fill%3D%22url(%23p)%22%2F%3E%3Ccircle%20cx%3D%22600%22%20cy%3D%22190%22%20r%3D%22225%22%20fill%3D%22url(%23h)%22%2F%3E%3Cpath%20d%3D%22M18%2072H425M18%20305H425M748%2020V364%22%20stroke%3D%22%23a34cff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%2236%22%20y%3D%2245%22%20font-family%3D%22Arial%22%20font-size%3D%2217%22%20font-weight%3D%22bold%22%20letter-spacing%3D%224%22%20fill%3D%22%23f0c6ff%22%3EBRIZZ%20STORE%20%2F%20NEPAL%3C%2Ftext%3E%3Ctext%20x%3D%2236%22%20y%3D%22150%22%20font-family%3D%22Arial%22%20font-size%3D%2248%22%20font-weight%3D%22900%22%20fill%3D%22%23fff%22%3EDRIP%20WIRE%3C%2Ftext%3E%3Ctext%20x%3D%2236%22%20y%3D%22205%22%20font-family%3D%22Arial%22%20font-size%3D%2222%22%20font-weight%3D%22bold%22%20letter-spacing%3D%222%22%20fill%3D%22url(%23a)%22%3EANDROID%20%2B%20iOS%3C%2Ftext%3E%3Cpath%20d%3D%22M36%20229H390%22%20stroke%3D%22url(%23a)%22%20stroke-width%3D%225%22%2F%3E%3Crect%20x%3D%2236%22%20y%3D%22252%22%20width%3D%22270%22%20height%3D%2242%22%20rx%3D%228%22%20fill%3D%22%23080910%22%20stroke%3D%22%23a34cff%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%2251%22%20y%3D%22279%22%20font-family%3D%22Arial%22%20font-size%3D%2215%22%20font-weight%3D%22bold%22%20fill%3D%22%23fff%22%3EPLAY%20%E2%80%A2%20ENHANCE%20%E2%80%A2%20DOMINATE%3C%2Ftext%3E%3Ctext%20x%3D%2236%22%20y%3D%22345%22%20font-family%3D%22Arial%22%20font-size%3D%2214%22%20font-weight%3D%22bold%22%20letter-spacing%3D%223%22%20fill%3D%22%23d0d0d8%22%3EPREMIUM%20DIGITAL%20ACCESS%3C%2Ftext%3E%3Cg%20transform%3D%22translate(600%20190)%22%20filter%3D%22url(%23f)%22%3E%3Ccircle%20r%3D%22112%22%20fill%3D%22%23090a12%22%20stroke%3D%22url(%23a)%22%20stroke-width%3D%225%22%2F%3E%3Ccircle%20r%3D%2288%22%20fill%3D%22none%22%20stroke%3D%22%23f0c6ff%22%20stroke-opacity%3D%22.65%22%20stroke-width%3D%222%22%20stroke-dasharray%3D%227%2010%22%2F%3E%3Cpath%20d%3D%22M0-72L22-25L72%200L22%2025L0%2072L-22%2025L-72%200L-22-25Z%22%20fill%3D%22url(%23a)%22%2F%3E%3Ccircle%20r%3D%2225%22%20fill%3D%22%23fff%22%20opacity%3D%22.9%22%2F%3E%3Ctext%20y%3D%2216%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%22%20font-size%3D%2242%22%20font-weight%3D%22bold%22%20fill%3D%22%23080910%22%3E%E2%97%86%3C%2Ftext%3E%3C%2Fg%3E%3Cpath%20d%3D%22M0%200H150L0%20150ZM768%20384H618L768%20234Z%22%20fill%3D%22%23a34cff%22%20opacity%3D%22.2%22%2F%3E%3C%2Fsvg%3E"
+    },
+    {
+      "id": "x-reg-panel",
+      "name": "X REG PANEL (m)",
+      "category": "Android Panel",
+      "platform": "Android",
+      "description": "X REG panel access plans.",
+      "badge": "Panel",
+      "variants": [
+        {
+          "id": "x-reg-panel-1-hour",
           "label": "1 Hour",
           "price": 70
         },
         {
-          "id": "bala-3h",
+          "id": "x-reg-panel-3-hours",
           "label": "3 Hours",
           "price": 130
         },
         {
-          "id": "bala-6h",
+          "id": "x-reg-panel-6-hours",
           "label": "6 Hours",
+          "price": 180
+        },
+        {
+          "id": "x-reg-panel-12-hours",
+          "label": "12 Hours",
           "price": 250
         },
         {
-          "id": "bala-12h",
-          "label": "12 Hours",
-          "price": 420
-        },
-        {
-          "id": "bala-1d",
+          "id": "x-reg-panel-1-day",
           "label": "1 Day",
-          "price": 690
-        },
-        {
-          "id": "bala-2d",
-          "label": "2 Days",
-          "price": 1250
-        },
-        {
-          "id": "bala-3d",
-          "label": "3 Days",
-          "price": 1700
-        },
-        {
-          "id": "bala-5d",
-          "label": "5 Days",
-          "price": 1900
-        },
-        {
-          "id": "bala-7d",
-          "label": "7 Days",
-          "price": 3900
+          "price": 350
         }
       ],
-      "image": "/assets/products/bala-mods.svg"
+      "image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20768%20384%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%2305060b%22%2F%3E%3Cstop%20offset%3D%22.65%22%20stop-color%3D%22%23171725%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23050509%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22a%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%2383d62d%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23ddff98%22%2F%3E%3C%2FlinearGradient%3E%3CradialGradient%20id%3D%22h%22%3E%3Cstop%20stop-color%3D%22%2383d62d%22%20stop-opacity%3D%22.5%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2383d62d%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3Cpattern%20id%3D%22p%22%20width%3D%2232%22%20height%3D%2232%22%20patternUnits%3D%22userSpaceOnUse%22%3E%3Cpath%20d%3D%22M32%200H0V32%22%20fill%3D%22none%22%20stroke%3D%22%2383d62d%22%20stroke-opacity%3D%22.18%22%2F%3E%3C%2Fpattern%3E%3Cfilter%20id%3D%22f%22%3E%3CfeGaussianBlur%20stdDeviation%3D%227%22%20result%3D%22b%22%2F%3E%3CfeMerge%3E%3CfeMergeNode%20in%3D%22b%22%2F%3E%3CfeMergeNode%20in%3D%22SourceGraphic%22%2F%3E%3C%2FfeMerge%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Crect%20width%3D%22768%22%20height%3D%22384%22%20rx%3D%2220%22%20fill%3D%22url(%23g)%22%2F%3E%3Crect%20width%3D%22768%22%20height%3D%22384%22%20fill%3D%22url(%23p)%22%2F%3E%3Ccircle%20cx%3D%22600%22%20cy%3D%22190%22%20r%3D%22225%22%20fill%3D%22url(%23h)%22%2F%3E%3Cpath%20d%3D%22M18%2072H425M18%20305H425M748%2020V364%22%20stroke%3D%22%2383d62d%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%2236%22%20y%3D%2245%22%20font-family%3D%22Arial%22%20font-size%3D%2217%22%20font-weight%3D%22bold%22%20letter-spacing%3D%224%22%20fill%3D%22%23ddff98%22%3EBRIZZ%20STORE%20%2F%20NEPAL%3C%2Ftext%3E%3Ctext%20x%3D%2236%22%20y%3D%22150%22%20font-family%3D%22Arial%22%20font-size%3D%2248%22%20font-weight%3D%22900%22%20fill%3D%22%23fff%22%3EHG%20CHEATS%3C%2Ftext%3E%3Ctext%20x%3D%2236%22%20y%3D%22205%22%20font-family%3D%22Arial%22%20font-size%3D%2222%22%20font-weight%3D%22bold%22%20letter-spacing%3D%222%22%20fill%3D%22url(%23a)%22%3EDIGITAL%20ACCESS%3C%2Ftext%3E%3Cpath%20d%3D%22M36%20229H390%22%20stroke%3D%22url(%23a)%22%20stroke-width%3D%225%22%2F%3E%3Crect%20x%3D%2236%22%20y%3D%22252%22%20width%3D%22270%22%20height%3D%2242%22%20rx%3D%228%22%20fill%3D%22%23080910%22%20stroke%3D%22%2383d62d%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%2251%22%20y%3D%22279%22%20font-family%3D%22Arial%22%20font-size%3D%2215%22%20font-weight%3D%22bold%22%20fill%3D%22%23fff%22%3EPLAY%20%E2%80%A2%20ENHANCE%20%E2%80%A2%20DOMINATE%3C%2Ftext%3E%3Ctext%20x%3D%2236%22%20y%3D%22345%22%20font-family%3D%22Arial%22%20font-size%3D%2214%22%20font-weight%3D%22bold%22%20letter-spacing%3D%223%22%20fill%3D%22%23d0d0d8%22%3EPREMIUM%20DIGITAL%20ACCESS%3C%2Ftext%3E%3Cg%20transform%3D%22translate(600%20190)%22%20filter%3D%22url(%23f)%22%3E%3Ccircle%20r%3D%22112%22%20fill%3D%22%23090a12%22%20stroke%3D%22url(%23a)%22%20stroke-width%3D%225%22%2F%3E%3Ccircle%20r%3D%2288%22%20fill%3D%22none%22%20stroke%3D%22%23ddff98%22%20stroke-opacity%3D%22.65%22%20stroke-width%3D%222%22%20stroke-dasharray%3D%227%2010%22%2F%3E%3Cpath%20d%3D%22M0-72L22-25L72%200L22%2025L0%2072L-22%2025L-72%200L-22-25Z%22%20fill%3D%22url(%23a)%22%2F%3E%3Ccircle%20r%3D%2225%22%20fill%3D%22%23fff%22%20opacity%3D%22.9%22%2F%3E%3Ctext%20y%3D%2216%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%22%20font-size%3D%2242%22%20font-weight%3D%22bold%22%20fill%3D%22%23080910%22%3E%E2%8C%81%3C%2Ftext%3E%3C%2Fg%3E%3Cpath%20d%3D%22M0%200H150L0%20150ZM768%20384H618L768%20234Z%22%20fill%3D%22%2383d62d%22%20opacity%3D%22.2%22%2F%3E%3C%2Fsvg%3E"
+    },
+    {
+      "id": "aim-hack",
+      "name": "AIM HACK - NON-ROOT & iOS (n)",
+      "category": "Non-Root Panel",
+      "platform": [
+        "Android",
+        "iOS"
+      ],
+      "description": "AIM HACK non-root access for Android and iOS.",
+      "badge": "Non-Root · iOS",
+      "variants": [
+        {
+          "id": "aim-hack-1-hour",
+          "label": "1 Hour",
+          "price": 70
+        },
+        {
+          "id": "aim-hack-3-hours",
+          "label": "3 Hours",
+          "price": 140
+        },
+        {
+          "id": "aim-hack-6-hours",
+          "label": "6 Hours",
+          "price": 200
+        },
+        {
+          "id": "aim-hack-12-hours",
+          "label": "12 Hours",
+          "price": 310
+        },
+        {
+          "id": "aim-hack-1-day",
+          "label": "1 Day",
+          "price": 400
+        },
+        {
+          "id": "aim-hack-3-days",
+          "label": "3 Days",
+          "price": 510
+        },
+        {
+          "id": "aim-hack-7-days",
+          "label": "7 Days",
+          "price": 710
+        },
+        {
+          "id": "aim-hack-30-days",
+          "label": "30 Days",
+          "price": 1710
+        }
+      ],
+      "image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20768%20384%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%2305060b%22%2F%3E%3Cstop%20offset%3D%22.65%22%20stop-color%3D%22%23171725%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23050509%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22a%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%239d4fff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23e5c6ff%22%2F%3E%3C%2FlinearGradient%3E%3CradialGradient%20id%3D%22h%22%3E%3Cstop%20stop-color%3D%22%239d4fff%22%20stop-opacity%3D%22.5%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%239d4fff%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3Cpattern%20id%3D%22p%22%20width%3D%2232%22%20height%3D%2232%22%20patternUnits%3D%22userSpaceOnUse%22%3E%3Cpath%20d%3D%22M32%200H0V32%22%20fill%3D%22none%22%20stroke%3D%22%239d4fff%22%20stroke-opacity%3D%22.18%22%2F%3E%3C%2Fpattern%3E%3Cfilter%20id%3D%22f%22%3E%3CfeGaussianBlur%20stdDeviation%3D%227%22%20result%3D%22b%22%2F%3E%3CfeMerge%3E%3CfeMergeNode%20in%3D%22b%22%2F%3E%3CfeMergeNode%20in%3D%22SourceGraphic%22%2F%3E%3C%2FfeMerge%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Crect%20width%3D%22768%22%20height%3D%22384%22%20rx%3D%2220%22%20fill%3D%22url(%23g)%22%2F%3E%3Crect%20width%3D%22768%22%20height%3D%22384%22%20fill%3D%22url(%23p)%22%2F%3E%3Ccircle%20cx%3D%22600%22%20cy%3D%22190%22%20r%3D%22225%22%20fill%3D%22url(%23h)%22%2F%3E%3Cpath%20d%3D%22M18%2072H425M18%20305H425M748%2020V364%22%20stroke%3D%22%239d4fff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%2236%22%20y%3D%2245%22%20font-family%3D%22Arial%22%20font-size%3D%2217%22%20font-weight%3D%22bold%22%20letter-spacing%3D%224%22%20fill%3D%22%23e5c6ff%22%3EBRIZZ%20STORE%20%2F%20NEPAL%3C%2Ftext%3E%3Ctext%20x%3D%2236%22%20y%3D%22150%22%20font-family%3D%22Arial%22%20font-size%3D%2238%22%20font-weight%3D%22900%22%20fill%3D%22%23fff%22%3EDRIPCLIENT%3C%2Ftext%3E%3Ctext%20x%3D%2236%22%20y%3D%22205%22%20font-family%3D%22Arial%22%20font-size%3D%2222%22%20font-weight%3D%22bold%22%20letter-spacing%3D%222%22%20fill%3D%22url(%23a)%22%3ENON-ROOT%3C%2Ftext%3E%3Cpath%20d%3D%22M36%20229H390%22%20stroke%3D%22url(%23a)%22%20stroke-width%3D%225%22%2F%3E%3Crect%20x%3D%2236%22%20y%3D%22252%22%20width%3D%22270%22%20height%3D%2242%22%20rx%3D%228%22%20fill%3D%22%23080910%22%20stroke%3D%22%239d4fff%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%2251%22%20y%3D%22279%22%20font-family%3D%22Arial%22%20font-size%3D%2215%22%20font-weight%3D%22bold%22%20fill%3D%22%23fff%22%3EPLAY%20%E2%80%A2%20ENHANCE%20%E2%80%A2%20DOMINATE%3C%2Ftext%3E%3Ctext%20x%3D%2236%22%20y%3D%22345%22%20font-family%3D%22Arial%22%20font-size%3D%2214%22%20font-weight%3D%22bold%22%20letter-spacing%3D%223%22%20fill%3D%22%23d0d0d8%22%3EPREMIUM%20DIGITAL%20ACCESS%3C%2Ftext%3E%3Cg%20transform%3D%22translate(600%20190)%22%20filter%3D%22url(%23f)%22%3E%3Ccircle%20r%3D%22112%22%20fill%3D%22%23090a12%22%20stroke%3D%22url(%23a)%22%20stroke-width%3D%225%22%2F%3E%3Ccircle%20r%3D%2288%22%20fill%3D%22none%22%20stroke%3D%22%23e5c6ff%22%20stroke-opacity%3D%22.65%22%20stroke-width%3D%222%22%20stroke-dasharray%3D%227%2010%22%2F%3E%3Cpath%20d%3D%22M0-72L22-25L72%200L22%2025L0%2072L-22%2025L-72%200L-22-25Z%22%20fill%3D%22url(%23a)%22%2F%3E%3Ccircle%20r%3D%2225%22%20fill%3D%22%23fff%22%20opacity%3D%22.9%22%2F%3E%3Ctext%20y%3D%2216%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%22%20font-size%3D%2242%22%20font-weight%3D%22bold%22%20fill%3D%22%23080910%22%3E%E2%97%88%3C%2Ftext%3E%3C%2Fg%3E%3Cpath%20d%3D%22M0%200H150L0%20150ZM768%20384H618L768%20234Z%22%20fill%3D%22%239d4fff%22%20opacity%3D%22.2%22%2F%3E%3C%2Fsvg%3E"
     },
     {
       "id": "zrax-nonroot",
@@ -116,45 +671,6 @@
       "image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20768%20384%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%2305060b%22%2F%3E%3Cstop%20offset%3D%22.65%22%20stop-color%3D%22%23171725%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23050509%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22a%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%235e9bc8%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23d6efff%22%2F%3E%3C%2FlinearGradient%3E%3CradialGradient%20id%3D%22h%22%3E%3Cstop%20stop-color%3D%22%235e9bc8%22%20stop-opacity%3D%22.5%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%235e9bc8%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3Cpattern%20id%3D%22p%22%20width%3D%2232%22%20height%3D%2232%22%20patternUnits%3D%22userSpaceOnUse%22%3E%3Cpath%20d%3D%22M32%200H0V32%22%20fill%3D%22none%22%20stroke%3D%22%235e9bc8%22%20stroke-opacity%3D%22.18%22%2F%3E%3C%2Fpattern%3E%3Cfilter%20id%3D%22f%22%3E%3CfeGaussianBlur%20stdDeviation%3D%227%22%20result%3D%22b%22%2F%3E%3CfeMerge%3E%3CfeMergeNode%20in%3D%22b%22%2F%3E%3CfeMergeNode%20in%3D%22SourceGraphic%22%2F%3E%3C%2FfeMerge%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Crect%20width%3D%22768%22%20height%3D%22384%22%20rx%3D%2220%22%20fill%3D%22url(%23g)%22%2F%3E%3Crect%20width%3D%22768%22%20height%3D%22384%22%20fill%3D%22url(%23p)%22%2F%3E%3Ccircle%20cx%3D%22600%22%20cy%3D%22190%22%20r%3D%22225%22%20fill%3D%22url(%23h)%22%2F%3E%3Cpath%20d%3D%22M18%2072H425M18%20305H425M748%2020V364%22%20stroke%3D%22%235e9bc8%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%2236%22%20y%3D%2245%22%20font-family%3D%22Arial%22%20font-size%3D%2217%22%20font-weight%3D%22bold%22%20letter-spacing%3D%224%22%20fill%3D%22%23d6efff%22%3EBRIZZ%20STORE%20%2F%20NEPAL%3C%2Ftext%3E%3Ctext%20x%3D%2236%22%20y%3D%22150%22%20font-family%3D%22Arial%22%20font-size%3D%2238%22%20font-weight%3D%22900%22%20fill%3D%22%23fff%22%3EBR%20MODS%20PC%3C%2Ftext%3E%3Ctext%20x%3D%2236%22%20y%3D%22205%22%20font-family%3D%22Arial%22%20font-size%3D%2222%22%20font-weight%3D%22bold%22%20letter-spacing%3D%222%22%20fill%3D%22url(%23a)%22%3EWINDOWS%20EDITION%3C%2Ftext%3E%3Cpath%20d%3D%22M36%20229H390%22%20stroke%3D%22url(%23a)%22%20stroke-width%3D%225%22%2F%3E%3Crect%20x%3D%2236%22%20y%3D%22252%22%20width%3D%22270%22%20height%3D%2242%22%20rx%3D%228%22%20fill%3D%22%23080910%22%20stroke%3D%22%235e9bc8%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%2251%22%20y%3D%22279%22%20font-family%3D%22Arial%22%20font-size%3D%2215%22%20font-weight%3D%22bold%22%20fill%3D%22%23fff%22%3EPLAY%20%E2%80%A2%20ENHANCE%20%E2%80%A2%20DOMINATE%3C%2Ftext%3E%3Ctext%20x%3D%2236%22%20y%3D%22345%22%20font-family%3D%22Arial%22%20font-size%3D%2214%22%20font-weight%3D%22bold%22%20letter-spacing%3D%223%22%20fill%3D%22%23d0d0d8%22%3EPREMIUM%20DIGITAL%20ACCESS%3C%2Ftext%3E%3Cg%20transform%3D%22translate(600%20190)%22%20filter%3D%22url(%23f)%22%3E%3Ccircle%20r%3D%22112%22%20fill%3D%22%23090a12%22%20stroke%3D%22url(%23a)%22%20stroke-width%3D%225%22%2F%3E%3Ccircle%20r%3D%2288%22%20fill%3D%22none%22%20stroke%3D%22%23d6efff%22%20stroke-opacity%3D%22.65%22%20stroke-width%3D%222%22%20stroke-dasharray%3D%227%2010%22%2F%3E%3Cpath%20d%3D%22M0-72L22-25L72%200L22%2025L0%2072L-22%2025L-72%200L-22-25Z%22%20fill%3D%22url(%23a)%22%2F%3E%3Ccircle%20r%3D%2225%22%20fill%3D%22%23fff%22%20opacity%3D%22.9%22%2F%3E%3Ctext%20y%3D%2216%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%22%20font-size%3D%2242%22%20font-weight%3D%22bold%22%20fill%3D%22%23080910%22%3E%E2%96%A6%3C%2Ftext%3E%3C%2Fg%3E%3Cpath%20d%3D%22M0%200H150L0%20150ZM768%20384H618L768%20234Z%22%20fill%3D%22%235e9bc8%22%20opacity%3D%22.2%22%2F%3E%3C%2Fsvg%3E"
     },
     {
-      "id": "drip-wire",
-      "name": "DRIP WIRE",
-      "category": "FF Proxy",
-      "platform": [
-        "Android",
-        "iOS"
-      ],
-      "description": "DRIP WIRE access for Android and iOS. Choose a duration that fits your needs.",
-      "badge": "Safe Version",
-      "image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20768%20384%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%2305060b%22%2F%3E%3Cstop%20offset%3D%22.65%22%20stop-color%3D%22%23171725%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23050509%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22a%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23a34cff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f0c6ff%22%2F%3E%3C%2FlinearGradient%3E%3CradialGradient%20id%3D%22h%22%3E%3Cstop%20stop-color%3D%22%23a34cff%22%20stop-opacity%3D%22.5%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23a34cff%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3Cpattern%20id%3D%22p%22%20width%3D%2232%22%20height%3D%2232%22%20patternUnits%3D%22userSpaceOnUse%22%3E%3Cpath%20d%3D%22M32%200H0V32%22%20fill%3D%22none%22%20stroke%3D%22%23a34cff%22%20stroke-opacity%3D%22.18%22%2F%3E%3C%2Fpattern%3E%3Cfilter%20id%3D%22f%22%3E%3CfeGaussianBlur%20stdDeviation%3D%227%22%20result%3D%22b%22%2F%3E%3CfeMerge%3E%3CfeMergeNode%20in%3D%22b%22%2F%3E%3CfeMergeNode%20in%3D%22SourceGraphic%22%2F%3E%3C%2FfeMerge%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Crect%20width%3D%22768%22%20height%3D%22384%22%20rx%3D%2220%22%20fill%3D%22url(%23g)%22%2F%3E%3Crect%20width%3D%22768%22%20height%3D%22384%22%20fill%3D%22url(%23p)%22%2F%3E%3Ccircle%20cx%3D%22600%22%20cy%3D%22190%22%20r%3D%22225%22%20fill%3D%22url(%23h)%22%2F%3E%3Cpath%20d%3D%22M18%2072H425M18%20305H425M748%2020V364%22%20stroke%3D%22%23a34cff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%2236%22%20y%3D%2245%22%20font-family%3D%22Arial%22%20font-size%3D%2217%22%20font-weight%3D%22bold%22%20letter-spacing%3D%224%22%20fill%3D%22%23f0c6ff%22%3EBRIZZ%20STORE%20%2F%20NEPAL%3C%2Ftext%3E%3Ctext%20x%3D%2236%22%20y%3D%22150%22%20font-family%3D%22Arial%22%20font-size%3D%2248%22%20font-weight%3D%22900%22%20fill%3D%22%23fff%22%3EDRIP%20WIRE%3C%2Ftext%3E%3Ctext%20x%3D%2236%22%20y%3D%22205%22%20font-family%3D%22Arial%22%20font-size%3D%2222%22%20font-weight%3D%22bold%22%20letter-spacing%3D%222%22%20fill%3D%22url(%23a)%22%3EANDROID%20%2B%20iOS%3C%2Ftext%3E%3Cpath%20d%3D%22M36%20229H390%22%20stroke%3D%22url(%23a)%22%20stroke-width%3D%225%22%2F%3E%3Crect%20x%3D%2236%22%20y%3D%22252%22%20width%3D%22270%22%20height%3D%2242%22%20rx%3D%228%22%20fill%3D%22%23080910%22%20stroke%3D%22%23a34cff%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%2251%22%20y%3D%22279%22%20font-family%3D%22Arial%22%20font-size%3D%2215%22%20font-weight%3D%22bold%22%20fill%3D%22%23fff%22%3EPLAY%20%E2%80%A2%20ENHANCE%20%E2%80%A2%20DOMINATE%3C%2Ftext%3E%3Ctext%20x%3D%2236%22%20y%3D%22345%22%20font-family%3D%22Arial%22%20font-size%3D%2214%22%20font-weight%3D%22bold%22%20letter-spacing%3D%223%22%20fill%3D%22%23d0d0d8%22%3EPREMIUM%20DIGITAL%20ACCESS%3C%2Ftext%3E%3Cg%20transform%3D%22translate(600%20190)%22%20filter%3D%22url(%23f)%22%3E%3Ccircle%20r%3D%22112%22%20fill%3D%22%23090a12%22%20stroke%3D%22url(%23a)%22%20stroke-width%3D%225%22%2F%3E%3Ccircle%20r%3D%2288%22%20fill%3D%22none%22%20stroke%3D%22%23f0c6ff%22%20stroke-opacity%3D%22.65%22%20stroke-width%3D%222%22%20stroke-dasharray%3D%227%2010%22%2F%3E%3Cpath%20d%3D%22M0-72L22-25L72%200L22%2025L0%2072L-22%2025L-72%200L-22-25Z%22%20fill%3D%22url(%23a)%22%2F%3E%3Ccircle%20r%3D%2225%22%20fill%3D%22%23fff%22%20opacity%3D%22.9%22%2F%3E%3Ctext%20y%3D%2216%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%22%20font-size%3D%2242%22%20font-weight%3D%22bold%22%20fill%3D%22%23080910%22%3E%E2%97%86%3C%2Ftext%3E%3C%2Fg%3E%3Cpath%20d%3D%22M0%200H150L0%20150ZM768%20384H618L768%20234Z%22%20fill%3D%22%23a34cff%22%20opacity%3D%22.2%22%2F%3E%3C%2Fsvg%3E",
-      "variants": [
-        {
-          "id": "drip-6h",
-          "label": "6 Hours",
-          "price": 70
-        },
-        {
-          "id": "drip-12h",
-          "label": "12 Hours",
-          "price": 105
-        },
-        {
-          "id": "drip-1d",
-          "label": "1 Day",
-          "price": 165
-        },
-        {
-          "id": "drip-7d",
-          "label": "7 Days",
-          "price": 605
-        },
-        {
-          "id": "drip-30d",
-          "label": "30 Days",
-          "price": 1370
-        }
-      ]
-    },
-    {
       "id": "br-mod-ff",
       "name": "BR MOD FF",
       "platform": "Android",
@@ -175,16 +691,6 @@
       "image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20768%20384%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%2305060b%22%2F%3E%3Cstop%20offset%3D%22.65%22%20stop-color%3D%22%23171725%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23050509%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22a%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%239d4fff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23e5c6ff%22%2F%3E%3C%2FlinearGradient%3E%3CradialGradient%20id%3D%22h%22%3E%3Cstop%20stop-color%3D%22%239d4fff%22%20stop-opacity%3D%22.5%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%239d4fff%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3Cpattern%20id%3D%22p%22%20width%3D%2232%22%20height%3D%2232%22%20patternUnits%3D%22userSpaceOnUse%22%3E%3Cpath%20d%3D%22M32%200H0V32%22%20fill%3D%22none%22%20stroke%3D%22%239d4fff%22%20stroke-opacity%3D%22.18%22%2F%3E%3C%2Fpattern%3E%3Cfilter%20id%3D%22f%22%3E%3CfeGaussianBlur%20stdDeviation%3D%227%22%20result%3D%22b%22%2F%3E%3CfeMerge%3E%3CfeMergeNode%20in%3D%22b%22%2F%3E%3CfeMergeNode%20in%3D%22SourceGraphic%22%2F%3E%3C%2FfeMerge%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Crect%20width%3D%22768%22%20height%3D%22384%22%20rx%3D%2220%22%20fill%3D%22url(%23g)%22%2F%3E%3Crect%20width%3D%22768%22%20height%3D%22384%22%20fill%3D%22url(%23p)%22%2F%3E%3Ccircle%20cx%3D%22600%22%20cy%3D%22190%22%20r%3D%22225%22%20fill%3D%22url(%23h)%22%2F%3E%3Cpath%20d%3D%22M18%2072H425M18%20305H425M748%2020V364%22%20stroke%3D%22%239d4fff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%2236%22%20y%3D%2245%22%20font-family%3D%22Arial%22%20font-size%3D%2217%22%20font-weight%3D%22bold%22%20letter-spacing%3D%224%22%20fill%3D%22%23e5c6ff%22%3EBRIZZ%20STORE%20%2F%20NEPAL%3C%2Ftext%3E%3Ctext%20x%3D%2236%22%20y%3D%22150%22%20font-family%3D%22Arial%22%20font-size%3D%2238%22%20font-weight%3D%22900%22%20fill%3D%22%23fff%22%3EDRIPCLIENT%3C%2Ftext%3E%3Ctext%20x%3D%2236%22%20y%3D%22205%22%20font-family%3D%22Arial%22%20font-size%3D%2222%22%20font-weight%3D%22bold%22%20letter-spacing%3D%222%22%20fill%3D%22url(%23a)%22%3ENON-ROOT%3C%2Ftext%3E%3Cpath%20d%3D%22M36%20229H390%22%20stroke%3D%22url(%23a)%22%20stroke-width%3D%225%22%2F%3E%3Crect%20x%3D%2236%22%20y%3D%22252%22%20width%3D%22270%22%20height%3D%2242%22%20rx%3D%228%22%20fill%3D%22%23080910%22%20stroke%3D%22%239d4fff%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%2251%22%20y%3D%22279%22%20font-family%3D%22Arial%22%20font-size%3D%2215%22%20font-weight%3D%22bold%22%20fill%3D%22%23fff%22%3EPLAY%20%E2%80%A2%20ENHANCE%20%E2%80%A2%20DOMINATE%3C%2Ftext%3E%3Ctext%20x%3D%2236%22%20y%3D%22345%22%20font-family%3D%22Arial%22%20font-size%3D%2214%22%20font-weight%3D%22bold%22%20letter-spacing%3D%223%22%20fill%3D%22%23d0d0d8%22%3EPREMIUM%20DIGITAL%20ACCESS%3C%2Ftext%3E%3Cg%20transform%3D%22translate(600%20190)%22%20filter%3D%22url(%23f)%22%3E%3Ccircle%20r%3D%22112%22%20fill%3D%22%23090a12%22%20stroke%3D%22url(%23a)%22%20stroke-width%3D%225%22%2F%3E%3Ccircle%20r%3D%2288%22%20fill%3D%22none%22%20stroke%3D%22%23e5c6ff%22%20stroke-opacity%3D%22.65%22%20stroke-width%3D%222%22%20stroke-dasharray%3D%227%2010%22%2F%3E%3Cpath%20d%3D%22M0-72L22-25L72%200L22%2025L0%2072L-22%2025L-72%200L-22-25Z%22%20fill%3D%22url(%23a)%22%2F%3E%3Ccircle%20r%3D%2225%22%20fill%3D%22%23fff%22%20opacity%3D%22.9%22%2F%3E%3Ctext%20y%3D%2216%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%22%20font-size%3D%2242%22%20font-weight%3D%22bold%22%20fill%3D%22%23080910%22%3E%E2%97%88%3C%2Ftext%3E%3C%2Fg%3E%3Cpath%20d%3D%22M0%200H150L0%20150ZM768%20384H618L768%20234Z%22%20fill%3D%22%239d4fff%22%20opacity%3D%22.2%22%2F%3E%3C%2Fsvg%3E"
     },
     {
-      "id": "dripclient-root",
-      "name": "DRIPCLIENT ROOT",
-      "platform": "Android",
-      "category": "Root Panel",
-      "description": "Root access listing. Contact support for current pricing.",
-      "badge": "Root",
-      "priceStatus": "quote",
-      "image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20768%20384%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%2305060b%22%2F%3E%3Cstop%20offset%3D%22.65%22%20stop-color%3D%22%23171725%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23050509%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22a%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23f13b57%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23ffb6c4%22%2F%3E%3C%2FlinearGradient%3E%3CradialGradient%20id%3D%22h%22%3E%3Cstop%20stop-color%3D%22%23f13b57%22%20stop-opacity%3D%22.5%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f13b57%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3Cpattern%20id%3D%22p%22%20width%3D%2232%22%20height%3D%2232%22%20patternUnits%3D%22userSpaceOnUse%22%3E%3Cpath%20d%3D%22M32%200H0V32%22%20fill%3D%22none%22%20stroke%3D%22%23f13b57%22%20stroke-opacity%3D%22.18%22%2F%3E%3C%2Fpattern%3E%3Cfilter%20id%3D%22f%22%3E%3CfeGaussianBlur%20stdDeviation%3D%227%22%20result%3D%22b%22%2F%3E%3CfeMerge%3E%3CfeMergeNode%20in%3D%22b%22%2F%3E%3CfeMergeNode%20in%3D%22SourceGraphic%22%2F%3E%3C%2FfeMerge%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Crect%20width%3D%22768%22%20height%3D%22384%22%20rx%3D%2220%22%20fill%3D%22url(%23g)%22%2F%3E%3Crect%20width%3D%22768%22%20height%3D%22384%22%20fill%3D%22url(%23p)%22%2F%3E%3Ccircle%20cx%3D%22600%22%20cy%3D%22190%22%20r%3D%22225%22%20fill%3D%22url(%23h)%22%2F%3E%3Cpath%20d%3D%22M18%2072H425M18%20305H425M748%2020V364%22%20stroke%3D%22%23f13b57%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%2236%22%20y%3D%2245%22%20font-family%3D%22Arial%22%20font-size%3D%2217%22%20font-weight%3D%22bold%22%20letter-spacing%3D%224%22%20fill%3D%22%23ffb6c4%22%3EBRIZZ%20STORE%20%2F%20NEPAL%3C%2Ftext%3E%3Ctext%20x%3D%2236%22%20y%3D%22150%22%20font-family%3D%22Arial%22%20font-size%3D%2238%22%20font-weight%3D%22900%22%20fill%3D%22%23fff%22%3EDRIPCLIENT%3C%2Ftext%3E%3Ctext%20x%3D%2236%22%20y%3D%22205%22%20font-family%3D%22Arial%22%20font-size%3D%2222%22%20font-weight%3D%22bold%22%20letter-spacing%3D%222%22%20fill%3D%22url(%23a)%22%3EROOT%20ACCESS%3C%2Ftext%3E%3Cpath%20d%3D%22M36%20229H390%22%20stroke%3D%22url(%23a)%22%20stroke-width%3D%225%22%2F%3E%3Crect%20x%3D%2236%22%20y%3D%22252%22%20width%3D%22270%22%20height%3D%2242%22%20rx%3D%228%22%20fill%3D%22%23080910%22%20stroke%3D%22%23f13b57%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%2251%22%20y%3D%22279%22%20font-family%3D%22Arial%22%20font-size%3D%2215%22%20font-weight%3D%22bold%22%20fill%3D%22%23fff%22%3EPLAY%20%E2%80%A2%20ENHANCE%20%E2%80%A2%20DOMINATE%3C%2Ftext%3E%3Ctext%20x%3D%2236%22%20y%3D%22345%22%20font-family%3D%22Arial%22%20font-size%3D%2214%22%20font-weight%3D%22bold%22%20letter-spacing%3D%223%22%20fill%3D%22%23d0d0d8%22%3EPREMIUM%20DIGITAL%20ACCESS%3C%2Ftext%3E%3Cg%20transform%3D%22translate(600%20190)%22%20filter%3D%22url(%23f)%22%3E%3Ccircle%20r%3D%22112%22%20fill%3D%22%23090a12%22%20stroke%3D%22url(%23a)%22%20stroke-width%3D%225%22%2F%3E%3Ccircle%20r%3D%2288%22%20fill%3D%22none%22%20stroke%3D%22%23ffb6c4%22%20stroke-opacity%3D%22.65%22%20stroke-width%3D%222%22%20stroke-dasharray%3D%227%2010%22%2F%3E%3Cpath%20d%3D%22M0-72L22-25L72%200L22%2025L0%2072L-22%2025L-72%200L-22-25Z%22%20fill%3D%22url(%23a)%22%2F%3E%3Ccircle%20r%3D%2225%22%20fill%3D%22%23fff%22%20opacity%3D%22.9%22%2F%3E%3Ctext%20y%3D%2216%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%22%20font-size%3D%2242%22%20font-weight%3D%22bold%22%20fill%3D%22%23080910%22%3E%E2%97%8E%3C%2Ftext%3E%3C%2Fg%3E%3Cpath%20d%3D%22M0%200H150L0%20150ZM768%20384H618L768%20234Z%22%20fill%3D%22%23f13b57%22%20opacity%3D%22.2%22%2F%3E%3C%2Fsvg%3E"
-    },
-    {
       "id": "dripclient-proxy",
       "name": "DRIPCLIENT PROXY",
       "platform": "Android",
@@ -195,16 +701,6 @@
       "image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20768%20384%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%2305060b%22%2F%3E%3Cstop%20offset%3D%22.65%22%20stop-color%3D%22%23171725%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23050509%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22a%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23168edc%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%239cf5ff%22%2F%3E%3C%2FlinearGradient%3E%3CradialGradient%20id%3D%22h%22%3E%3Cstop%20stop-color%3D%22%23168edc%22%20stop-opacity%3D%22.5%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23168edc%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3Cpattern%20id%3D%22p%22%20width%3D%2232%22%20height%3D%2232%22%20patternUnits%3D%22userSpaceOnUse%22%3E%3Cpath%20d%3D%22M32%200H0V32%22%20fill%3D%22none%22%20stroke%3D%22%23168edc%22%20stroke-opacity%3D%22.18%22%2F%3E%3C%2Fpattern%3E%3Cfilter%20id%3D%22f%22%3E%3CfeGaussianBlur%20stdDeviation%3D%227%22%20result%3D%22b%22%2F%3E%3CfeMerge%3E%3CfeMergeNode%20in%3D%22b%22%2F%3E%3CfeMergeNode%20in%3D%22SourceGraphic%22%2F%3E%3C%2FfeMerge%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Crect%20width%3D%22768%22%20height%3D%22384%22%20rx%3D%2220%22%20fill%3D%22url(%23g)%22%2F%3E%3Crect%20width%3D%22768%22%20height%3D%22384%22%20fill%3D%22url(%23p)%22%2F%3E%3Ccircle%20cx%3D%22600%22%20cy%3D%22190%22%20r%3D%22225%22%20fill%3D%22url(%23h)%22%2F%3E%3Cpath%20d%3D%22M18%2072H425M18%20305H425M748%2020V364%22%20stroke%3D%22%23168edc%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%2236%22%20y%3D%2245%22%20font-family%3D%22Arial%22%20font-size%3D%2217%22%20font-weight%3D%22bold%22%20letter-spacing%3D%224%22%20fill%3D%22%239cf5ff%22%3EBRIZZ%20STORE%20%2F%20NEPAL%3C%2Ftext%3E%3Ctext%20x%3D%2236%22%20y%3D%22150%22%20font-family%3D%22Arial%22%20font-size%3D%2238%22%20font-weight%3D%22900%22%20fill%3D%22%23fff%22%3EDRIPCLIENT%3C%2Ftext%3E%3Ctext%20x%3D%2236%22%20y%3D%22205%22%20font-family%3D%22Arial%22%20font-size%3D%2222%22%20font-weight%3D%22bold%22%20letter-spacing%3D%222%22%20fill%3D%22url(%23a)%22%3EPROXY%20NETWORK%3C%2Ftext%3E%3Cpath%20d%3D%22M36%20229H390%22%20stroke%3D%22url(%23a)%22%20stroke-width%3D%225%22%2F%3E%3Crect%20x%3D%2236%22%20y%3D%22252%22%20width%3D%22270%22%20height%3D%2242%22%20rx%3D%228%22%20fill%3D%22%23080910%22%20stroke%3D%22%23168edc%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%2251%22%20y%3D%22279%22%20font-family%3D%22Arial%22%20font-size%3D%2215%22%20font-weight%3D%22bold%22%20fill%3D%22%23fff%22%3EPLAY%20%E2%80%A2%20ENHANCE%20%E2%80%A2%20DOMINATE%3C%2Ftext%3E%3Ctext%20x%3D%2236%22%20y%3D%22345%22%20font-family%3D%22Arial%22%20font-size%3D%2214%22%20font-weight%3D%22bold%22%20letter-spacing%3D%223%22%20fill%3D%22%23d0d0d8%22%3EPREMIUM%20DIGITAL%20ACCESS%3C%2Ftext%3E%3Cg%20transform%3D%22translate(600%20190)%22%20filter%3D%22url(%23f)%22%3E%3Ccircle%20r%3D%22112%22%20fill%3D%22%23090a12%22%20stroke%3D%22url(%23a)%22%20stroke-width%3D%225%22%2F%3E%3Ccircle%20r%3D%2288%22%20fill%3D%22none%22%20stroke%3D%22%239cf5ff%22%20stroke-opacity%3D%22.65%22%20stroke-width%3D%222%22%20stroke-dasharray%3D%227%2010%22%2F%3E%3Cpath%20d%3D%22M0-72L22-25L72%200L22%2025L0%2072L-22%2025L-72%200L-22-25Z%22%20fill%3D%22url(%23a)%22%2F%3E%3Ccircle%20r%3D%2225%22%20fill%3D%22%23fff%22%20opacity%3D%22.9%22%2F%3E%3Ctext%20y%3D%2216%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%22%20font-size%3D%2242%22%20font-weight%3D%22bold%22%20fill%3D%22%23080910%22%3E%E2%8C%98%3C%2Ftext%3E%3C%2Fg%3E%3Cpath%20d%3D%22M0%200H150L0%20150ZM768%20384H618L768%20234Z%22%20fill%3D%22%23168edc%22%20opacity%3D%22.2%22%2F%3E%3C%2Fsvg%3E"
     },
     {
-      "id": "hex-blade",
-      "name": "HEX BLADE",
-      "platform": "Android",
-      "category": "Android Panel",
-      "description": "Panel listing. Contact support for current pricing.",
-      "badge": "Panel",
-      "priceStatus": "quote",
-      "image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20768%20384%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%2305060b%22%2F%3E%3Cstop%20offset%3D%22.65%22%20stop-color%3D%22%23171725%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23050509%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22a%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%238050ff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23d0c4ff%22%2F%3E%3C%2FlinearGradient%3E%3CradialGradient%20id%3D%22h%22%3E%3Cstop%20stop-color%3D%22%238050ff%22%20stop-opacity%3D%22.5%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%238050ff%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3Cpattern%20id%3D%22p%22%20width%3D%2232%22%20height%3D%2232%22%20patternUnits%3D%22userSpaceOnUse%22%3E%3Cpath%20d%3D%22M32%200H0V32%22%20fill%3D%22none%22%20stroke%3D%22%238050ff%22%20stroke-opacity%3D%22.18%22%2F%3E%3C%2Fpattern%3E%3Cfilter%20id%3D%22f%22%3E%3CfeGaussianBlur%20stdDeviation%3D%227%22%20result%3D%22b%22%2F%3E%3CfeMerge%3E%3CfeMergeNode%20in%3D%22b%22%2F%3E%3CfeMergeNode%20in%3D%22SourceGraphic%22%2F%3E%3C%2FfeMerge%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Crect%20width%3D%22768%22%20height%3D%22384%22%20rx%3D%2220%22%20fill%3D%22url(%23g)%22%2F%3E%3Crect%20width%3D%22768%22%20height%3D%22384%22%20fill%3D%22url(%23p)%22%2F%3E%3Ccircle%20cx%3D%22600%22%20cy%3D%22190%22%20r%3D%22225%22%20fill%3D%22url(%23h)%22%2F%3E%3Cpath%20d%3D%22M18%2072H425M18%20305H425M748%2020V364%22%20stroke%3D%22%238050ff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%2236%22%20y%3D%2245%22%20font-family%3D%22Arial%22%20font-size%3D%2217%22%20font-weight%3D%22bold%22%20letter-spacing%3D%224%22%20fill%3D%22%23d0c4ff%22%3EBRIZZ%20STORE%20%2F%20NEPAL%3C%2Ftext%3E%3Ctext%20x%3D%2236%22%20y%3D%22150%22%20font-family%3D%22Arial%22%20font-size%3D%2248%22%20font-weight%3D%22900%22%20fill%3D%22%23fff%22%3EHEX%20BLADE%3C%2Ftext%3E%3Ctext%20x%3D%2236%22%20y%3D%22205%22%20font-family%3D%22Arial%22%20font-size%3D%2222%22%20font-weight%3D%22bold%22%20letter-spacing%3D%222%22%20fill%3D%22url(%23a)%22%3EPREMIUM%20PANEL%3C%2Ftext%3E%3Cpath%20d%3D%22M36%20229H390%22%20stroke%3D%22url(%23a)%22%20stroke-width%3D%225%22%2F%3E%3Crect%20x%3D%2236%22%20y%3D%22252%22%20width%3D%22270%22%20height%3D%2242%22%20rx%3D%228%22%20fill%3D%22%23080910%22%20stroke%3D%22%238050ff%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%2251%22%20y%3D%22279%22%20font-family%3D%22Arial%22%20font-size%3D%2215%22%20font-weight%3D%22bold%22%20fill%3D%22%23fff%22%3EPLAY%20%E2%80%A2%20ENHANCE%20%E2%80%A2%20DOMINATE%3C%2Ftext%3E%3Ctext%20x%3D%2236%22%20y%3D%22345%22%20font-family%3D%22Arial%22%20font-size%3D%2214%22%20font-weight%3D%22bold%22%20letter-spacing%3D%223%22%20fill%3D%22%23d0d0d8%22%3EPREMIUM%20DIGITAL%20ACCESS%3C%2Ftext%3E%3Cg%20transform%3D%22translate(600%20190)%22%20filter%3D%22url(%23f)%22%3E%3Ccircle%20r%3D%22112%22%20fill%3D%22%23090a12%22%20stroke%3D%22url(%23a)%22%20stroke-width%3D%225%22%2F%3E%3Ccircle%20r%3D%2288%22%20fill%3D%22none%22%20stroke%3D%22%23d0c4ff%22%20stroke-opacity%3D%22.65%22%20stroke-width%3D%222%22%20stroke-dasharray%3D%227%2010%22%2F%3E%3Cpath%20d%3D%22M0-72L22-25L72%200L22%2025L0%2072L-22%2025L-72%200L-22-25Z%22%20fill%3D%22url(%23a)%22%2F%3E%3Ccircle%20r%3D%2225%22%20fill%3D%22%23fff%22%20opacity%3D%22.9%22%2F%3E%3Ctext%20y%3D%2216%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%22%20font-size%3D%2242%22%20font-weight%3D%22bold%22%20fill%3D%22%23080910%22%3E%E2%9C%A7%3C%2Ftext%3E%3C%2Fg%3E%3Cpath%20d%3D%22M0%200H150L0%20150ZM768%20384H618L768%20234Z%22%20fill%3D%22%238050ff%22%20opacity%3D%22.2%22%2F%3E%3C%2Fsvg%3E"
-    },
-    {
       "id": "hg-cheats",
       "name": "HG CHEATS",
       "platform": "Android",
@@ -213,26 +709,6 @@
       "badge": "Panel",
       "priceStatus": "quote",
       "image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20768%20384%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%2305060b%22%2F%3E%3Cstop%20offset%3D%22.65%22%20stop-color%3D%22%23171725%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23050509%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22a%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%2383d62d%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23ddff98%22%2F%3E%3C%2FlinearGradient%3E%3CradialGradient%20id%3D%22h%22%3E%3Cstop%20stop-color%3D%22%2383d62d%22%20stop-opacity%3D%22.5%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2383d62d%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3Cpattern%20id%3D%22p%22%20width%3D%2232%22%20height%3D%2232%22%20patternUnits%3D%22userSpaceOnUse%22%3E%3Cpath%20d%3D%22M32%200H0V32%22%20fill%3D%22none%22%20stroke%3D%22%2383d62d%22%20stroke-opacity%3D%22.18%22%2F%3E%3C%2Fpattern%3E%3Cfilter%20id%3D%22f%22%3E%3CfeGaussianBlur%20stdDeviation%3D%227%22%20result%3D%22b%22%2F%3E%3CfeMerge%3E%3CfeMergeNode%20in%3D%22b%22%2F%3E%3CfeMergeNode%20in%3D%22SourceGraphic%22%2F%3E%3C%2FfeMerge%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Crect%20width%3D%22768%22%20height%3D%22384%22%20rx%3D%2220%22%20fill%3D%22url(%23g)%22%2F%3E%3Crect%20width%3D%22768%22%20height%3D%22384%22%20fill%3D%22url(%23p)%22%2F%3E%3Ccircle%20cx%3D%22600%22%20cy%3D%22190%22%20r%3D%22225%22%20fill%3D%22url(%23h)%22%2F%3E%3Cpath%20d%3D%22M18%2072H425M18%20305H425M748%2020V364%22%20stroke%3D%22%2383d62d%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%2236%22%20y%3D%2245%22%20font-family%3D%22Arial%22%20font-size%3D%2217%22%20font-weight%3D%22bold%22%20letter-spacing%3D%224%22%20fill%3D%22%23ddff98%22%3EBRIZZ%20STORE%20%2F%20NEPAL%3C%2Ftext%3E%3Ctext%20x%3D%2236%22%20y%3D%22150%22%20font-family%3D%22Arial%22%20font-size%3D%2248%22%20font-weight%3D%22900%22%20fill%3D%22%23fff%22%3EHG%20CHEATS%3C%2Ftext%3E%3Ctext%20x%3D%2236%22%20y%3D%22205%22%20font-family%3D%22Arial%22%20font-size%3D%2222%22%20font-weight%3D%22bold%22%20letter-spacing%3D%222%22%20fill%3D%22url(%23a)%22%3EDIGITAL%20ACCESS%3C%2Ftext%3E%3Cpath%20d%3D%22M36%20229H390%22%20stroke%3D%22url(%23a)%22%20stroke-width%3D%225%22%2F%3E%3Crect%20x%3D%2236%22%20y%3D%22252%22%20width%3D%22270%22%20height%3D%2242%22%20rx%3D%228%22%20fill%3D%22%23080910%22%20stroke%3D%22%2383d62d%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%2251%22%20y%3D%22279%22%20font-family%3D%22Arial%22%20font-size%3D%2215%22%20font-weight%3D%22bold%22%20fill%3D%22%23fff%22%3EPLAY%20%E2%80%A2%20ENHANCE%20%E2%80%A2%20DOMINATE%3C%2Ftext%3E%3Ctext%20x%3D%2236%22%20y%3D%22345%22%20font-family%3D%22Arial%22%20font-size%3D%2214%22%20font-weight%3D%22bold%22%20letter-spacing%3D%223%22%20fill%3D%22%23d0d0d8%22%3EPREMIUM%20DIGITAL%20ACCESS%3C%2Ftext%3E%3Cg%20transform%3D%22translate(600%20190)%22%20filter%3D%22url(%23f)%22%3E%3Ccircle%20r%3D%22112%22%20fill%3D%22%23090a12%22%20stroke%3D%22url(%23a)%22%20stroke-width%3D%225%22%2F%3E%3Ccircle%20r%3D%2288%22%20fill%3D%22none%22%20stroke%3D%22%23ddff98%22%20stroke-opacity%3D%22.65%22%20stroke-width%3D%222%22%20stroke-dasharray%3D%227%2010%22%2F%3E%3Cpath%20d%3D%22M0-72L22-25L72%200L22%2025L0%2072L-22%2025L-72%200L-22-25Z%22%20fill%3D%22url(%23a)%22%2F%3E%3Ccircle%20r%3D%2225%22%20fill%3D%22%23fff%22%20opacity%3D%22.9%22%2F%3E%3Ctext%20y%3D%2216%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%22%20font-size%3D%2242%22%20font-weight%3D%22bold%22%20fill%3D%22%23080910%22%3E%E2%8C%81%3C%2Ftext%3E%3C%2Fg%3E%3Cpath%20d%3D%22M0%200H150L0%20150ZM768%20384H618L768%20234Z%22%20fill%3D%22%2383d62d%22%20opacity%3D%22.2%22%2F%3E%3C%2Fsvg%3E"
-    },
-    {
-      "id": "pato-team",
-      "name": "PATO TEAM",
-      "platform": "Android",
-      "category": "Android Panel",
-      "description": "Panel listing. Contact support for current pricing.",
-      "badge": "Panel",
-      "priceStatus": "quote",
-      "image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20768%20384%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%2305060b%22%2F%3E%3Cstop%20offset%3D%22.65%22%20stop-color%3D%22%23171725%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23050509%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22a%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%2318c8c4%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23b0fff3%22%2F%3E%3C%2FlinearGradient%3E%3CradialGradient%20id%3D%22h%22%3E%3Cstop%20stop-color%3D%22%2318c8c4%22%20stop-opacity%3D%22.5%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2318c8c4%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3Cpattern%20id%3D%22p%22%20width%3D%2232%22%20height%3D%2232%22%20patternUnits%3D%22userSpaceOnUse%22%3E%3Cpath%20d%3D%22M32%200H0V32%22%20fill%3D%22none%22%20stroke%3D%22%2318c8c4%22%20stroke-opacity%3D%22.18%22%2F%3E%3C%2Fpattern%3E%3Cfilter%20id%3D%22f%22%3E%3CfeGaussianBlur%20stdDeviation%3D%227%22%20result%3D%22b%22%2F%3E%3CfeMerge%3E%3CfeMergeNode%20in%3D%22b%22%2F%3E%3CfeMergeNode%20in%3D%22SourceGraphic%22%2F%3E%3C%2FfeMerge%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Crect%20width%3D%22768%22%20height%3D%22384%22%20rx%3D%2220%22%20fill%3D%22url(%23g)%22%2F%3E%3Crect%20width%3D%22768%22%20height%3D%22384%22%20fill%3D%22url(%23p)%22%2F%3E%3Ccircle%20cx%3D%22600%22%20cy%3D%22190%22%20r%3D%22225%22%20fill%3D%22url(%23h)%22%2F%3E%3Cpath%20d%3D%22M18%2072H425M18%20305H425M748%2020V364%22%20stroke%3D%22%2318c8c4%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%2236%22%20y%3D%2245%22%20font-family%3D%22Arial%22%20font-size%3D%2217%22%20font-weight%3D%22bold%22%20letter-spacing%3D%224%22%20fill%3D%22%23b0fff3%22%3EBRIZZ%20STORE%20%2F%20NEPAL%3C%2Ftext%3E%3Ctext%20x%3D%2236%22%20y%3D%22150%22%20font-family%3D%22Arial%22%20font-size%3D%2248%22%20font-weight%3D%22900%22%20fill%3D%22%23fff%22%3EPATO%20TEAM%3C%2Ftext%3E%3Ctext%20x%3D%2236%22%20y%3D%22205%22%20font-family%3D%22Arial%22%20font-size%3D%2222%22%20font-weight%3D%22bold%22%20letter-spacing%3D%222%22%20fill%3D%22url(%23a)%22%3ETEAM%20PANEL%3C%2Ftext%3E%3Cpath%20d%3D%22M36%20229H390%22%20stroke%3D%22url(%23a)%22%20stroke-width%3D%225%22%2F%3E%3Crect%20x%3D%2236%22%20y%3D%22252%22%20width%3D%22270%22%20height%3D%2242%22%20rx%3D%228%22%20fill%3D%22%23080910%22%20stroke%3D%22%2318c8c4%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%2251%22%20y%3D%22279%22%20font-family%3D%22Arial%22%20font-size%3D%2215%22%20font-weight%3D%22bold%22%20fill%3D%22%23fff%22%3EPLAY%20%E2%80%A2%20ENHANCE%20%E2%80%A2%20DOMINATE%3C%2Ftext%3E%3Ctext%20x%3D%2236%22%20y%3D%22345%22%20font-family%3D%22Arial%22%20font-size%3D%2214%22%20font-weight%3D%22bold%22%20letter-spacing%3D%223%22%20fill%3D%22%23d0d0d8%22%3EPREMIUM%20DIGITAL%20ACCESS%3C%2Ftext%3E%3Cg%20transform%3D%22translate(600%20190)%22%20filter%3D%22url(%23f)%22%3E%3Ccircle%20r%3D%22112%22%20fill%3D%22%23090a12%22%20stroke%3D%22url(%23a)%22%20stroke-width%3D%225%22%2F%3E%3Ccircle%20r%3D%2288%22%20fill%3D%22none%22%20stroke%3D%22%23b0fff3%22%20stroke-opacity%3D%22.65%22%20stroke-width%3D%222%22%20stroke-dasharray%3D%227%2010%22%2F%3E%3Cpath%20d%3D%22M0-72L22-25L72%200L22%2025L0%2072L-22%2025L-72%200L-22-25Z%22%20fill%3D%22url(%23a)%22%2F%3E%3Ccircle%20r%3D%2225%22%20fill%3D%22%23fff%22%20opacity%3D%22.9%22%2F%3E%3Ctext%20y%3D%2216%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%22%20font-size%3D%2242%22%20font-weight%3D%22bold%22%20fill%3D%22%23080910%22%3E%E2%99%9C%3C%2Ftext%3E%3C%2Fg%3E%3Cpath%20d%3D%22M0%200H150L0%20150ZM768%20384H618L768%20234Z%22%20fill%3D%22%2318c8c4%22%20opacity%3D%22.2%22%2F%3E%3C%2Fsvg%3E"
-    },
-    {
-      "id": "prime-hook",
-      "name": "PRIME HOOK",
-      "platform": "Android",
-      "category": "Android Panel",
-      "description": "Panel listing. Contact support for current pricing.",
-      "badge": "Panel",
-      "priceStatus": "quote",
-      "image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20768%20384%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%2305060b%22%2F%3E%3Cstop%20offset%3D%22.65%22%20stop-color%3D%22%23171725%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23050509%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22a%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23d79b28%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23ffe8a3%22%2F%3E%3C%2FlinearGradient%3E%3CradialGradient%20id%3D%22h%22%3E%3Cstop%20stop-color%3D%22%23d79b28%22%20stop-opacity%3D%22.5%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23d79b28%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3Cpattern%20id%3D%22p%22%20width%3D%2232%22%20height%3D%2232%22%20patternUnits%3D%22userSpaceOnUse%22%3E%3Cpath%20d%3D%22M32%200H0V32%22%20fill%3D%22none%22%20stroke%3D%22%23d79b28%22%20stroke-opacity%3D%22.18%22%2F%3E%3C%2Fpattern%3E%3Cfilter%20id%3D%22f%22%3E%3CfeGaussianBlur%20stdDeviation%3D%227%22%20result%3D%22b%22%2F%3E%3CfeMerge%3E%3CfeMergeNode%20in%3D%22b%22%2F%3E%3CfeMergeNode%20in%3D%22SourceGraphic%22%2F%3E%3C%2FfeMerge%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Crect%20width%3D%22768%22%20height%3D%22384%22%20rx%3D%2220%22%20fill%3D%22url(%23g)%22%2F%3E%3Crect%20width%3D%22768%22%20height%3D%22384%22%20fill%3D%22url(%23p)%22%2F%3E%3Ccircle%20cx%3D%22600%22%20cy%3D%22190%22%20r%3D%22225%22%20fill%3D%22url(%23h)%22%2F%3E%3Cpath%20d%3D%22M18%2072H425M18%20305H425M748%2020V364%22%20stroke%3D%22%23d79b28%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%2236%22%20y%3D%2245%22%20font-family%3D%22Arial%22%20font-size%3D%2217%22%20font-weight%3D%22bold%22%20letter-spacing%3D%224%22%20fill%3D%22%23ffe8a3%22%3EBRIZZ%20STORE%20%2F%20NEPAL%3C%2Ftext%3E%3Ctext%20x%3D%2236%22%20y%3D%22150%22%20font-family%3D%22Arial%22%20font-size%3D%2238%22%20font-weight%3D%22900%22%20fill%3D%22%23fff%22%3EPRIME%20HOOK%3C%2Ftext%3E%3Ctext%20x%3D%2236%22%20y%3D%22205%22%20font-family%3D%22Arial%22%20font-size%3D%2222%22%20font-weight%3D%22bold%22%20letter-spacing%3D%222%22%20fill%3D%22url(%23a)%22%3EPREMIUM%20ACCESS%3C%2Ftext%3E%3Cpath%20d%3D%22M36%20229H390%22%20stroke%3D%22url(%23a)%22%20stroke-width%3D%225%22%2F%3E%3Crect%20x%3D%2236%22%20y%3D%22252%22%20width%3D%22270%22%20height%3D%2242%22%20rx%3D%228%22%20fill%3D%22%23080910%22%20stroke%3D%22%23d79b28%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%2251%22%20y%3D%22279%22%20font-family%3D%22Arial%22%20font-size%3D%2215%22%20font-weight%3D%22bold%22%20fill%3D%22%23fff%22%3EPLAY%20%E2%80%A2%20ENHANCE%20%E2%80%A2%20DOMINATE%3C%2Ftext%3E%3Ctext%20x%3D%2236%22%20y%3D%22345%22%20font-family%3D%22Arial%22%20font-size%3D%2214%22%20font-weight%3D%22bold%22%20letter-spacing%3D%223%22%20fill%3D%22%23d0d0d8%22%3EPREMIUM%20DIGITAL%20ACCESS%3C%2Ftext%3E%3Cg%20transform%3D%22translate(600%20190)%22%20filter%3D%22url(%23f)%22%3E%3Ccircle%20r%3D%22112%22%20fill%3D%22%23090a12%22%20stroke%3D%22url(%23a)%22%20stroke-width%3D%225%22%2F%3E%3Ccircle%20r%3D%2288%22%20fill%3D%22none%22%20stroke%3D%22%23ffe8a3%22%20stroke-opacity%3D%22.65%22%20stroke-width%3D%222%22%20stroke-dasharray%3D%227%2010%22%2F%3E%3Cpath%20d%3D%22M0-72L22-25L72%200L22%2025L0%2072L-22%2025L-72%200L-22-25Z%22%20fill%3D%22url(%23a)%22%2F%3E%3Ccircle%20r%3D%2225%22%20fill%3D%22%23fff%22%20opacity%3D%22.9%22%2F%3E%3Ctext%20y%3D%2216%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%22%20font-size%3D%2242%22%20font-weight%3D%22bold%22%20fill%3D%22%23080910%22%3E%E2%8C%91%3C%2Ftext%3E%3C%2Fg%3E%3Cpath%20d%3D%22M0%200H150L0%20150ZM768%20384H618L768%20234Z%22%20fill%3D%22%23d79b28%22%20opacity%3D%22.2%22%2F%3E%3C%2Fsvg%3E"
     },
     {
       "id": "free-fire-topup",
