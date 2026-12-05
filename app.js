@@ -8,6 +8,8 @@
   let toastTimer = null;
   let walletClient = null;
   let currentAuthSession = null;
+  let headerWalletBalance = null;
+  let headerWalletRequestId = 0;
   let authEventVersion = 0;
   let resellerDiscountPercent = 0;
   let currentCoupon = null;
@@ -385,6 +387,7 @@
         result = await response.json().catch(() => ({}));
       }
       if (!response.ok) throw new Error(result.error || "Order could not be sent. Please contact support.");
+      if (walletPayment) setHeaderWalletBalance(result.balance);
       message.className = "form-message success";
       message.textContent = walletPayment
         ? "Payment successful. Order " + result.orderId + " is confirmed. Remaining wallet balance: " + money(result.balance) + (result.notificationSent === false ? ". Admin alert is delayed; your order is saved." : ".")
@@ -409,6 +412,48 @@
     }
   }
 
+  function setHeaderWalletBalance(value) {
+    const amount = Number(value);
+    headerWalletBalance = Number.isFinite(amount) && amount >= 0 ? amount : null;
+    const display = byId("header-wallet-amount");
+    if (display) display.textContent = headerWalletBalance === null
+      ? "Unavailable"
+      : money(headerWalletBalance);
+    const option = document.querySelector('#checkout-form select[name="payment"] option[value="Wallet balance"]');
+    if (option) option.textContent = headerWalletBalance === null
+      ? "Wallet balance · balance unavailable"
+      : "Wallet balance · " + money(headerWalletBalance);
+  }
+
+  async function refreshHeaderWalletBalance(session) {
+    const chip = byId("header-wallet-balance");
+    if (!chip) return;
+    const requestId = ++headerWalletRequestId;
+    if (!session || !session.access_token) {
+      chip.hidden = true;
+      setHeaderWalletBalance(null);
+      const option = document.querySelector('#checkout-form select[name="payment"] option[value="Wallet balance"]');
+      if (option) option.textContent = "Wallet balance · sign in first";
+      return;
+    }
+    chip.hidden = false;
+    const display = byId("header-wallet-amount");
+    if (display) display.textContent = headerWalletBalance === null ? "Loading..." : money(headerWalletBalance);
+    try {
+      const response = await fetch("/api/wallet/balance?summary=1", {
+        headers: { Authorization: "Bearer " + session.access_token },
+        cache: "no-store"
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.error || "Wallet balance unavailable.");
+      if (requestId !== headerWalletRequestId) return;
+      setHeaderWalletBalance(data.balance);
+    } catch (_) {
+      if (requestId !== headerWalletRequestId) return;
+      setHeaderWalletBalance(null);
+    }
+  }
+
   function updateHeaderAccount(session) {
     currentAuthSession = session || null;
     const link = byId("account-link");
@@ -429,6 +474,7 @@
     }
     if (initial) initial.hidden = true;
     signout.hidden = !session;
+    void refreshHeaderWalletBalance(session);
   }
   async function init() {
     byId("year").textContent = new Date().getFullYear();
