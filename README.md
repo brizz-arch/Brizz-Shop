@@ -50,6 +50,7 @@ The saved ZRAX prices were approximate (about NPR 124, NPR 233 and NPR 388), so 
 - STORE_URL
 - SETUP_SECRET
 - TELEGRAM_WEBHOOK_SECRET
+- `OWNER_TELEGRAM_USER_ID` (optional numeric Telegram user ID allowed to bypass bot bans; set only to the store owner's personal Telegram user ID)
 
 ## How orders work
 
