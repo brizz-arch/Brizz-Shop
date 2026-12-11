@@ -6,7 +6,6 @@ const routes = {
   "/api/admin/orders": () => require("../lib/api/admin/orders"),
   "/api/admin/coupons": () => require("../lib/api/admin/coupons"),
   "/api/coupon/validate": () => require("../lib/api/coupon/validate"),
-  "/api/coupon/validate": () => require("../lib/api/coupon/validate"),
   "/api/admin/bot-users": () => require("../lib/api/admin/bot-users"),
   "/api/admin/resellers": () => require("../lib/api/admin/resellers"),
   "/api/admin/wallet-approve": () => require("../lib/api/admin/wallet-approve"),
@@ -14,7 +13,31 @@ const routes = {
   "/api/wallet/account": () => require("../lib/api/wallet/account"),
   "/api/wallet/balance": () => require("../lib/api/wallet/balance"),
   "/api/wallet/checkout": () => require("../lib/api/wallet/checkout"),
-  "/api/wallet/config": () => require("../lib/api/wallet/config"),
+  // Keep the public auth bootstrap self-contained so it cannot fail because
+  // Vercel omitted or failed to bundle a separate helper module.
+  "/api/wallet/config": () => async function publicAuthConfig(req, res) {
+    if (req.method !== "GET") {
+      res.statusCode = 405;
+      res.setHeader("Content-Type", "application/json; charset=utf-8");
+      return res.end(JSON.stringify({ error: "Method not allowed." }));
+    }
+    const payload = {
+      supabaseUrl: process.env.SUPABASE_URL || "",
+      supabaseAnonKey: process.env.SUPABASE_ANON_KEY || "",
+      turnstileSiteKey: process.env.TURNSTILE_SITE_KEY || "",
+      payment: {
+        esewa_qr_image_url: "/assets/payments/esewa-qr.png",
+        bank_qr_image_url: "/assets/payments/prime-bank-qr.png",
+        topup_enabled: true,
+        instructions: "Scan the selected QR, then upload your payment receipt. Your wallet is credited after admin verification."
+      }
+    };
+    res.statusCode = 200;
+    res.setHeader("Content-Type", "application/json; charset=utf-8");
+    res.setHeader("Cache-Control", "no-store, max-age=0");
+    res.setHeader("X-Content-Type-Options", "nosniff");
+    return res.end(JSON.stringify(payload));
+  },
   "/api/wallet/auth-status": () => require("../lib/api/wallet/auth-status"),
   "/api/wallet/orders": () => require("../lib/api/wallet/orders"),
   "/api/wallet/referral": () => require("../lib/api/wallet/referral"),
