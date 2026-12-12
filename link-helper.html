@@ -35,6 +35,7 @@ footer{margin:auto 0 0;padding:20px;text-align:center;color:#707987;font-size:10
       <label for="short-url">VPLINKS URL</label>
       <input id="short-url" type="url" inputmode="url" autocomplete="url" placeholder="https://vplink.in/..." maxlength="2048" required>
       <button id="resolve-button" type="submit">CHECK LINK <span aria-hidden="true">→</span></button>
+      <button id="open-original" class="copy" type="button">OPEN ORIGINAL LINK ↗</button>
     </form>
     <p class="note">This tool only reads ordinary HTTP redirects from vplink.in. It does not skip advertisements, timers, CAPTCHA, login, payment or other required verification steps.</p>
     <div class="result" id="result" aria-live="polite">
@@ -48,6 +49,14 @@ footer{margin:auto 0 0;padding:20px;text-align:center;color:#707987;font-size:10
 <script>
 (function(){
   const form=document.getElementById("resolver-form"),input=document.getElementById("short-url"),button=document.getElementById("resolve-button");
+  const openOriginal=document.getElementById("open-original");
+  openOriginal.addEventListener("click",function(){
+    const raw=input.value.trim();
+    let url;
+    try{url=new URL(raw)}catch(_){input.focus();return}
+    if(url.protocol!=="https:"||!["vplink.in","www.vplink.in"].includes(url.hostname)){input.focus();return}
+    window.open(url.toString(),"_blank","noopener,noreferrer");
+  });
   const result=document.getElementById("result"),title=document.getElementById("result-title"),message=document.getElementById("result-message"),destination=document.getElementById("destination"),copy=document.getElementById("copy-button");
   let resolvedUrl="";
   form.addEventListener("submit",async function(event){
