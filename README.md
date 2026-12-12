@@ -23,9 +23,6 @@ The current catalogue uses the saved Prince Store product list as requested:
 
 The saved ZRAX prices were approximate (about NPR 124, NPR 233 and NPR 388), so the storefront rounds them to NPR 125, NPR 235 and NPR 390 to match the shop's preferred 0/5 price endings. Confirm those three prices before accepting orders. Review catalog.json for all current plans and prices.
 
-## VPLINK link helper
-
-The Tools → Link Helper page checks `https://vplink.in` links for ordinary HTTP redirect headers and can show/copy a destination when one is returned. It does not skip publisher ads, countdowns, CAPTCHA, login, payment or other verification steps. JavaScript-driven pages must be completed in the original browser page.
 
 ## Deploy the website
 
