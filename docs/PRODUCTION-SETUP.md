@@ -18,6 +18,7 @@ Open the Vercel project settings and add the variables below to the **Production
 - `STORE_URL`: canonical deployed website URL, without a trailing slash.
 - `SETUP_SECRET`: long random secret used only to authorize the one-time webhook setup endpoint.
 - `TELEGRAM_WEBHOOK_SECRET`: random 16–256 character value using only letters, digits, underscore, or hyphen. Telegram uses this to authenticate webhook requests.
+- `OWNER_TELEGRAM_USER_ID` (optional numeric owner user ID; when omitted, the code uses a positive numeric private `ADMIN_CHAT_ID` if configured. Group chat IDs do not grant an owner bypass.)
 
 ### Payment instructions (public customer-facing values)
 Set only after verifying the receiving accounts:
