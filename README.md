@@ -183,8 +183,15 @@ The Telegram webhook uses database processing leases with unique lease tokens. A
 1. Confirm 20261214000000_telegram_update_leases.sql is applied.
 2. Run supabase/migrations/20261214181000_telegram_lease_tokens_and_checkout_idempotency.sql through the connected Supabase project's migration process.
 3. Deploy the matching application branch only after the migration succeeds.
-4. Verify duplicate delivery, active-lease retry, expired-lease recovery, manual payment checkout, wallet checkout and receipt forwarding in a staging/test account before accepting live orders.
+4. Verify duplicate delivery, active-lease retry, expired-lease recovery, Telegram wallet/manual checkout, website wallet/manual checkout, duplicate wallet top-up receipt submission, coupon reservation replay and receipt forwarding in a staging/test account before accepting live orders.
 
 The migration fixes the legacy processed_at NOT NULL conflict, fences stale workers with lease tokens, and adds unique Telegram checkout keys so repeated payment callbacks cannot create a second wallet debit. It also stores Telegram receipt file references on the order so a failed admin-forwarding attempt can resume.
 
 Set OWNER_TELEGRAM_USER_ID only to the actual private owner user ID. Admin bot commands and approval buttons require a matching one-to-one private chat and sender ID; group chats are not accepted for admin actions. Never paste bot tokens or Supabase service-role keys into GitHub or chat.
+
+
+### Checkout retries
+
+Website order, wallet checkout and wallet top-up requests send a random `Idempotency-Key`. The browser persists only the key and a payload fingerprint (not the receipt image or payment credentials). The database stores unique idempotency keys on orders and top-up requests. A retry of the same request returns the original record rather than creating a second order, wallet debit or pending top-up.
+
+Coupon reservations are also idempotent by order reference. Releasing a high-value confirmation reservation permits the same checkout to reserve it again; re-submitting an already reserved order returns its original discount rather than consuming another use.
