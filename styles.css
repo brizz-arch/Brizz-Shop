@@ -744,3 +744,5 @@ body{background:#030405;color:#f5f5f7}
   .saved-filter{width:100%}
   .favorite-button{width:26px;height:26px;flex-basis:26px;font-size:16px}
 }
+
+@media(max-width:1100px){.catalog-toolbar{grid-template-columns:1fr}.filter-tabs{min-width:0;overflow-x:auto;scrollbar-width:thin}.filter-tab{flex:0 0 auto}}
