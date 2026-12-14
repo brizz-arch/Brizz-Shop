@@ -1053,3 +1053,5 @@ $$;
 
 revoke all on function public.record_brizz_telegram_user(bigint, text, text, text, text, bigint) from public, anon, authenticated;
 grant execute on function public.record_brizz_telegram_user(bigint, text, text, text, text, bigint) to service_role;
+
+notify pgrst, 'reload schema';
