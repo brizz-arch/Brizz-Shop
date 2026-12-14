@@ -1054,4 +1054,117 @@ $$;
 revoke all on function public.record_brizz_telegram_user(bigint, text, text, text, text, bigint) from public, anon, authenticated;
 grant execute on function public.record_brizz_telegram_user(bigint, text, text, text, text, bigint) to service_role;
 
+-- Website checkout idempotency: re-submitting the same authenticated checkout
+-- returns the existing order and never creates a second wallet debit.
+alter table public.store_orders
+  add column if not exists checkout_idempotency_key text;
+
+create unique index if not exists store_orders_checkout_idempotency_key_uidx
+  on public.store_orders (checkout_idempotency_key)
+  where checkout_idempotency_key is not null;
+
+drop function if exists public.checkout_with_wallet(uuid, text, text, text, text, jsonb, bigint);
+
+create function public.checkout_with_wallet(
+  p_user_id uuid,
+  p_order_id text,
+  p_customer_name text,
+  p_customer_contact text,
+  p_note text,
+  p_items jsonb,
+  p_total_npr bigint,
+  p_checkout_idempotency_key text
+) returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  current_balance bigint;
+  new_order public.store_orders%rowtype;
+  existing_order public.store_orders%rowtype;
+  purchase_ref text;
+begin
+  if p_total_npr is null or p_total_npr <= 0 then
+    raise exception 'Invalid order total';
+  end if;
+  if p_items is null or jsonb_typeof(p_items) <> 'array' or jsonb_array_length(p_items) = 0 then
+    raise exception 'Invalid order items';
+  end if;
+  if p_checkout_idempotency_key is null
+     or p_checkout_idempotency_key !~* '^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$' then
+    raise exception 'Invalid checkout idempotency key';
+  end if;
+
+  select balance_npr into current_balance
+    from public.wallets
+   where user_id = p_user_id
+   for update;
+
+  if not found then
+    raise exception 'Wallet is not available for this account';
+  end if;
+
+  select * into existing_order
+    from public.store_orders
+   where checkout_idempotency_key = lower(p_checkout_idempotency_key)
+      or order_id = p_order_id
+   limit 1;
+
+  if found then
+    if existing_order.user_id <> p_user_id
+       or existing_order.payment_preference <> 'Wallet'
+       or existing_order.total_npr <> p_total_npr
+       or existing_order.order_id <> p_order_id
+       or existing_order.checkout_idempotency_key <> lower(p_checkout_idempotency_key) then
+      raise exception 'Checkout idempotency key was already used for a different order';
+    end if;
+    return jsonb_build_object(
+      'ok', true,
+      'already_processed', true,
+      'order_id', existing_order.order_id,
+      'order_uuid', existing_order.id,
+      'balance_npr', current_balance
+    );
+  end if;
+
+  if current_balance < p_total_npr then
+    raise exception 'Insufficient wallet balance';
+  end if;
+
+  update public.wallets
+     set balance_npr = balance_npr - p_total_npr, updated_at = now()
+   where user_id = p_user_id;
+
+  insert into public.store_orders (
+    user_id, order_id, checkout_idempotency_key, customer_name, customer_contact,
+    payment_preference, note, items, total_npr, status
+  ) values (
+    p_user_id, p_order_id, lower(p_checkout_idempotency_key), p_customer_name, p_customer_contact,
+    'Wallet', nullif(p_note, ''), p_items, p_total_npr, 'payment_confirmed'
+  ) returning * into new_order;
+
+  purchase_ref := 'BRZP-' || upper(encode(extensions.gen_random_bytes(5), 'hex'));
+  insert into public.wallet_transactions (
+    user_id, kind, amount_npr, status, reference, note, reviewed_at
+  ) values (
+    p_user_id, 'purchase', p_total_npr, 'approved', purchase_ref,
+    'Order ' || p_order_id, now()
+  );
+
+  return jsonb_build_object(
+    'ok', true,
+    'already_processed', false,
+    'order_id', new_order.order_id,
+    'order_uuid', new_order.id,
+    'balance_npr', current_balance - p_total_npr,
+    'purchase_reference', purchase_ref
+  );
+end;
+$$;
+
+revoke all on function public.checkout_with_wallet(uuid, text, text, text, text, jsonb, bigint, text) from public, anon, authenticated;
+grant execute on function public.checkout_with_wallet(uuid, text, text, text, text, jsonb, bigint, text) to service_role;
+
+
 notify pgrst, 'reload schema';
