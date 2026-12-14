@@ -51,6 +51,7 @@ The saved ZRAX prices were approximate (about NPR 124, NPR 233 and NPR 388), so 
 - STORE_URL
 - SETUP_SECRET
 - TELEGRAM_WEBHOOK_SECRET
+- `OWNER_TELEGRAM_USER_ID` (optional numeric owner user ID; when omitted, a positive numeric private `ADMIN_CHAT_ID` is used. A group chat ID does not grant an owner bypass.)
 
 ## How orders work
 
