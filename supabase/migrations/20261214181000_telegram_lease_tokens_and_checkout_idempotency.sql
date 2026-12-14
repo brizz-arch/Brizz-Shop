@@ -420,4 +420,15 @@ revoke all on function public.checkout_with_wallet(uuid, text, text, text, text,
 grant execute on function public.checkout_with_wallet(uuid, text, text, text, text, jsonb, bigint, text) to service_role;
 
 
+
+-- Wallet top-up requests also use an idempotency key. Re-uploading the same
+-- receipt after a network interruption returns the original pending request.
+alter table public.wallet_transactions
+  add column if not exists idempotency_key text;
+
+create unique index if not exists wallet_transactions_idempotency_key_uidx
+  on public.wallet_transactions (idempotency_key)
+  where idempotency_key is not null;
+
+
 notify pgrst, 'reload schema';
