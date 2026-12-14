@@ -203,7 +203,8 @@ begin
   if found then
     if existing_order.user_id <> p_user_id
        or existing_order.payment_preference <> 'Wallet'
-       or existing_order.total_npr <> p_total_npr then
+       or existing_order.total_npr <> p_total_npr
+       or existing_order.order_id <> p_order_id then
       raise exception 'Telegram checkout key was already used for a different order';
     end if;
     return jsonb_build_object(
