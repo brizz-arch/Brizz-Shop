@@ -363,3 +363,24 @@
 /* Coupon administration */
 .coupon-admin-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .coupon-admin-actions .ghost-button{flex:1 1 150px}
+
+
+/* Customer order progress and delivery center */
+.order-progress-wrap{margin:14px 0 12px;padding:13px 12px;background:#0d1117;border:1px solid #293440;border-radius:10px}
+.order-progress{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:0;padding:0;list-style:none}
+.order-progress-step{position:relative;display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center;color:#727c89;font-size:9px;line-height:1.35}
+.order-progress-step:not(:last-child)::after{content:"";position:absolute;top:10px;left:calc(50% + 14px);width:calc(100% - 28px);height:2px;background:#303844}
+.order-progress-step.completed:not(:last-child)::after{background:#4a9c70}
+.order-progress-dot{z-index:1;display:grid;place-items:center;width:22px;height:22px;border:1px solid #46515f;border-radius:50%;background:#171d25;color:#aeb8c5;font-size:9px;font-weight:800}
+.order-progress-step.completed{color:#8ed9aa}
+.order-progress-step.completed .order-progress-dot{border-color:#347a52;background:#173324;color:#a2edbc}
+.order-progress-step.current{color:#ffd1d6;font-weight:700}
+.order-progress-step.current .order-progress-dot{border-color:#d75a69;background:#3a1c24;color:#fff;box-shadow:0 0 0 3px #d75a6922}
+.order-progress-note{margin:12px 0 4px;color:#c0c8d2;font-size:10px;line-height:1.6}
+.order-last-updated{display:block;color:#788391;font-size:9px}
+.order-progress-cancelled{display:flex;flex-direction:column;gap:4px;margin:13px 0;padding:11px;border:1px solid #63313a;border-radius:9px;background:#26151a}
+.order-progress-cancelled strong{color:#ff9aa3;font-size:10px}
+.order-progress-cancelled span{color:#b9a0a5;font-size:9px}
+.customer-delivery-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.customer-delivery>small{display:block;margin-top:8px;color:#9aab9f;font-size:9px;line-height:1.5}
+@media(max-width:420px){.order-progress-wrap{padding:10px 7px}.order-progress-step{font-size:8px}.order-progress-dot{width:20px;height:20px}.order-progress-step:not(:last-child)::after{top:9px;left:calc(50% + 12px);width:calc(100% - 24px)}}
