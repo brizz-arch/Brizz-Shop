@@ -244,7 +244,7 @@
           ? '<div class="empty-state ios-empty"><strong>iOS collection is being prepared.</strong><span>We are adding verified iPhone and iPad options. Product names and prices will appear here once confirmed.</span></div>'
           : '<div class="empty-state">No plans match your search. Try another product name.</div>';
       const browseButton = grid.querySelector("[data-clear-saved]");
-      if (browseButton) browseButton.addEventListener("click", () => { showSavedOnly = false; updateSavedControls(); renderProducts(); });
+      if (browseButton) browseButton.addEventListener("click", () => { showSavedOnly = false; activeFilter = "all"; byId("product-search").value = ""; document.querySelectorAll(".filter-tab").forEach((tab) => tab.classList.toggle("active", tab.dataset.filter === "all")); updateSavedControls(); renderProducts(); });
       return;
     }
     grid.innerHTML = products.map((product) => {
