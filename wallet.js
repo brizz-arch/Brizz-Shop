@@ -409,6 +409,40 @@
       button.disabled = false;
     }
   }
+  function createTopupIdempotencyKey() {
+    if (window.crypto && typeof window.crypto.randomUUID === "function") {
+      return window.crypto.randomUUID().toLowerCase();
+    }
+    const bytes = new Uint8Array(16);
+    if (!window.crypto || typeof window.crypto.getRandomValues !== "function") {
+      throw new Error("Secure top-up submission is unavailable. Please refresh and try again.");
+    }
+    window.crypto.getRandomValues(bytes);
+    bytes[6] = (bytes[6] & 0x0f) | 0x40;
+    bytes[8] = (bytes[8] & 0x3f) | 0x80;
+    const hex = Array.from(bytes, value => value.toString(16).padStart(2, "0")).join("");
+    return hex.slice(0, 8) + "-" + hex.slice(8, 12) + "-" + hex.slice(12, 16) + "-" + hex.slice(16, 20) + "-" + hex.slice(20);
+  }
+
+  async function getTopupIdempotencyKey(customerId, amount, method, file) {
+    if (!window.crypto || !window.crypto.subtle || !file || typeof file.arrayBuffer !== "function") {
+      throw new Error("Secure receipt verification is unavailable. Please refresh the page.");
+    }
+    const buffer = await file.arrayBuffer();
+    const digest = await window.crypto.subtle.digest("SHA-256", buffer);
+    const hash = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, "0")).join("");
+    const fingerprint = [customerId, amount, method, hash].join(":");
+    const storageKey = "brizz_pending_topup_intent";
+    const previous = JSON.parse(localStorage.getItem(storageKey) || "null");
+    if (previous && previous.fingerprint === fingerprint &&
+        /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(previous.key || "")) {
+      return previous.key;
+    }
+    const key = createTopupIdempotencyKey();
+    localStorage.setItem(storageKey, JSON.stringify({ fingerprint: fingerprint, key: key }));
+    return key;
+  }
+
   async function submitTopup() {
     if (!user) return;
     const amount = Number($("topup-amount").value);
@@ -419,21 +453,29 @@
     if (!file || !["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 5 * 1024 * 1024) {
       return message("topup-message", "Upload a JPG, PNG or WEBP receipt image up to 5 MB.");
     }
+    let idempotencyKey;
+    try {
+      idempotencyKey = await getTopupIdempotencyKey(user.id, amount, method, file);
+    } catch (error) {
+      return message("topup-message", error.message || "Secure top-up submission is unavailable.");
+    }
     const button = $("submit-topup");
     button.disabled = true;
     button.textContent = "Uploading receipt...";
     message("topup-message", "");
     try {
       const extension = file.type === "image/png" ? "png" : file.type === "image/webp" ? "webp" : "jpg";
-      const path = user.id + "/" + crypto.randomUUID() + "." + extension;
+      const path = user.id + "/" + idempotencyKey.replace(/-/g, "") + "." + extension;
       const upload = await supabase.storage.from("wallet-proofs").upload(path, file, { contentType: file.type, upsert: false });
-      if (upload.error) throw upload.error;
+      if (upload.error && !/already exists|duplicate/i.test(String(upload.error.message || ""))) throw upload.error;
       button.textContent = "Submitting request...";
       const result = await api("/api/wallet/topup", {
         method: "POST",
+        headers: { "Idempotency-Key": idempotencyKey },
         body: JSON.stringify({ amount, payment_method: method, proof_path: path })
       });
       message("topup-message", "Request " + result.reference + " submitted. Your balance will update after manual verification.", true);
+      try { localStorage.removeItem("brizz_pending_topup_intent"); } catch (_) {}
       $("payment-proof").value = "";
       $("topup-amount").value = "";
       document.querySelectorAll("[data-amount]").forEach((b) => b.classList.remove("active"));
