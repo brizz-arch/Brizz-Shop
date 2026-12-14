@@ -5,6 +5,10 @@
   let catalog = null;
   let cart = loadCart();
   let activeFilter = "all";
+  const SAVED_PRODUCTS_KEY = "brizz_saved_products_v1";
+  let savedProductIds = loadSavedProductIds();
+  let showSavedOnly = false;
+  let activeSort = "featured";
   let toastTimer = null;
   let walletClient = null;
   let currentAuthSession = null;
@@ -172,19 +176,75 @@
       list.innerHTML = '<p class="public-referral-unavailable">Referral rankings are temporarily unavailable. Please refresh the page.</p>';
     }
   }
+  function loadSavedProductIds() {
+    try {
+      const parsed = JSON.parse(localStorage.getItem(SAVED_PRODUCTS_KEY) || "[]");
+      return Array.isArray(parsed) ? Array.from(new Set(parsed.filter((id) => typeof id === "string" && id.length > 0))).slice(0, 250) : [];
+    } catch (_) { return []; }
+  }
+  function saveSavedProductIds() {
+    try { localStorage.setItem(SAVED_PRODUCTS_KEY, JSON.stringify(savedProductIds)); }
+    catch (_) { showToast("Saved list is unavailable in this browser."); }
+  }
+  function updateSavedControls() {
+    const button = byId("show-saved-products");
+    const count = byId("saved-product-count");
+    if (count) count.textContent = String(savedProductIds.length);
+    if (button) {
+      button.classList.toggle("active", showSavedOnly);
+      button.setAttribute("aria-pressed", showSavedOnly ? "true" : "false");
+    }
+  }
+  function toggleSavedProduct(productId) {
+    const id = String(productId || "");
+    if (!catalog || !catalog.products.some((product) => product.id === id)) return;
+    if (savedProductIds.includes(id)) {
+      savedProductIds = savedProductIds.filter((savedId) => savedId !== id);
+      showToast("Removed from saved products");
+    } else {
+      if (savedProductIds.length >= 250) { showToast("Your saved list is full. Remove an item first."); return; }
+      savedProductIds = savedProductIds.concat(id);
+      showToast("Product saved for later");
+    }
+    saveSavedProductIds();
+    updateSavedControls();
+    renderProducts();
+  }
+  function productStartingPrice(product) {
+    if (!Array.isArray(product.variants) || !product.variants.length) return null;
+    const prices = product.variants.map((variant) => Number(variant.price)).filter((price) => Number.isFinite(price) && price > 0);
+    return prices.length ? Math.min(...prices) : null;
+  }
+  function sortProducts(products) {
+    if (activeSort === "featured") return products;
+    return products.sort((a, b) => {
+      if (activeSort === "name") return String(a.name).localeCompare(String(b.name));
+      const aPrice = productStartingPrice(a), bPrice = productStartingPrice(b);
+      if (aPrice === null && bPrice !== null) return 1;
+      if (bPrice === null && aPrice !== null) return -1;
+      if (aPrice === null && bPrice === null) return String(a.name).localeCompare(String(b.name));
+      return activeSort === "price-high" ? bPrice - aPrice : aPrice - bPrice;
+    });
+  }
   function renderProducts() {
     const query = byId("product-search").value.trim().toLowerCase();
-    const products = catalog.products.filter((product) => {
+    updateSavedControls();
+    const products = sortProducts(catalog.products.filter((product) => {
       const productPlatforms = Array.isArray(product.platform) ? product.platform : [product.platform];
       const matchesFilter = activeFilter === "all" || productPlatforms.includes(activeFilter) || product.category === activeFilter;
+      const matchesSaved = !showSavedOnly || savedProductIds.includes(product.id);
       const text = (product.name + " " + product.description + " " + product.category).toLowerCase();
-      return matchesFilter && text.includes(query);
-    });
+      return matchesFilter && matchesSaved && text.includes(query);
+    }));
     const grid = byId("product-grid");
     if (!products.length) {
-      grid.innerHTML = activeFilter === "iOS"
-        ? '<div class="empty-state ios-empty"><strong>iOS collection is being prepared.</strong><span>We are adding verified iPhone and iPad options. Product names and prices will appear here once confirmed.</span></div>'
-        : '<div class="empty-state">No plans match your search. Try another product name.</div>';
+      grid.innerHTML = showSavedOnly
+        ? '<div class="empty-state saved-empty"><strong>No saved products yet.</strong><span>Tap the heart on any product to keep it here for later.</span><button class="saved-empty-action" type="button" data-clear-saved>Browse all products</button></div>'
+        : activeFilter === "iOS"
+          ? '<div class="empty-state ios-empty"><strong>iOS collection is being prepared.</strong><span>We are adding verified iPhone and iPad options. Product names and prices will appear here once confirmed.</span></div>'
+          : '<div class="empty-state">No plans match your search. Try another product name.</div>';
+      const browseButton = grid.querySelector("[data-clear-saved]");
+      if (browseButton) browseButton.addEventListener("click", () => { showSavedOnly = false; updateSavedControls(); renderProducts(); });
       return;
     }
     grid.innerHTML = products.map((product) => {
@@ -209,7 +269,7 @@
             '<button class="add-button" type="button" data-add="' + product.id + '">Add to cart</button></div>';
       return '<article class="product-card reference-product-card ' + (isMaintenance ? 'is-maintenance' : '') + (quoteOnly ? ' is-quote' : '') + '" data-product="' + product.id + '">' +
         '<div class="product-art ' + (productPlatforms.includes("Windows PC") ? "product-art-pc" : productPlatforms.includes("Android") ? "product-art-android" : "product-art-ios") + '">' + artwork + '</div>' +
-        '<div class="product-info"><div class="product-card-head"><span class="product-badge">' + (isMaintenance ? 'Maintenance' : platformLabel) + '</span><span class="product-category">' + product.category + '</span></div>' +
+        '<div class="product-info"><div class="product-card-head"><span class="product-badge">' + (isMaintenance ? 'Maintenance' : platformLabel) + '</span><span class="product-category">' + product.category + '</span><button class="favorite-button" type="button" data-favorite="' + product.id + '" aria-label="Save product for later" aria-pressed="' + (savedProductIds.includes(product.id) ? "true" : "false") + '" title="' + (savedProductIds.includes(product.id) ? "Remove from saved" : "Save for later") + '">' + (savedProductIds.includes(product.id) ? "♥" : "♡") + '</button></div>' +
         '<h3>' + product.name + '</h3><p>' + product.description + '</p>' +
         '<div class="product-rating"><span>★★★★★</span><small>BRIZZ STORE</small></div>' +
         purchase + '</div></article>';
@@ -225,6 +285,9 @@
     });
     grid.querySelectorAll("[data-add]").forEach((button) => {
       button.addEventListener("click", () => addToCart(button.dataset.add));
+    });
+    grid.querySelectorAll("[data-favorite]").forEach((button) => {
+      button.addEventListener("click", () => toggleSavedProduct(button.dataset.favorite));
     });
   }
   function addToCart(productId) {
@@ -687,6 +750,8 @@
       byId("product-grid").innerHTML = '<div class="empty-state">The store catalogue could not load. Please refresh or contact support.</div>';
     }
     byId("product-search").addEventListener("input", renderProducts);
+    byId("product-sort").addEventListener("change", (event) => { activeSort = event.currentTarget.value; renderProducts(); });
+    byId("show-saved-products").addEventListener("click", () => { showSavedOnly = !showSavedOnly; updateSavedControls(); renderProducts(); });
     document.querySelectorAll(".filter-tab").forEach((button) => {
       button.addEventListener("click", () => {
         activeFilter = button.dataset.filter;
