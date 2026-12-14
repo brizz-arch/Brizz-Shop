@@ -210,9 +210,18 @@
     updateSavedControls();
     renderProducts();
   }
+  function pruneSavedProductIds() {
+    if (!catalog || !Array.isArray(catalog.products)) return;
+    const availableIds = new Set(catalog.products.map((product) => product.id));
+    const nextIds = savedProductIds.filter((id) => availableIds.has(id));
+    if (nextIds.length !== savedProductIds.length) {
+      savedProductIds = nextIds;
+      saveSavedProductIds();
+    }
+  }
   function productStartingPrice(product) {
     if (!Array.isArray(product.variants) || !product.variants.length) return null;
-    const prices = product.variants.map((variant) => Number(variant.price)).filter((price) => Number.isFinite(price) && price > 0);
+    const prices = product.variants.map((variant) => Number(shownPrice(variant, product))).filter((price) => Number.isFinite(price) && price > 0);
     return prices.length ? Math.min(...prices) : null;
   }
   function sortProducts(products) {
@@ -744,6 +753,7 @@
       const response = await fetch("/catalog.json", { cache: "no-cache" });
       if (!response.ok) throw new Error("Catalog unavailable");
       catalog = await response.json();
+      pruneSavedProductIds();
       renderProducts();
       renderCart();
     } catch (_) {
