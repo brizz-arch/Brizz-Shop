@@ -1371,4 +1371,11 @@ comment on column public.store_coupons.used_count is 'Total successful coupon re
 comment on column public.store_coupons.validity_days is 'Configured validity duration in days; NULL means no expiry.';
 
 
+-- Idempotent wallet top-up submissions.
+alter table public.wallet_transactions
+  add column if not exists idempotency_key text;
+create unique index if not exists wallet_transactions_idempotency_key_uidx
+  on public.wallet_transactions (idempotency_key)
+  where idempotency_key is not null;
+
 notify pgrst, 'reload schema';
