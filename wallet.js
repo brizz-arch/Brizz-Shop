@@ -182,6 +182,37 @@
     }).join("");
   }
 
+  function orderProgressMarkup(order) {
+    const status = String(order.status || "pending").toLowerCase();
+    if (status === "cancelled") {
+      return '<div class="order-progress-cancelled"><strong>Order cancelled</strong><span>This order is no longer being processed.</span></div>';
+    }
+    const steps = ["Order received", "Payment verified", "Preparing order", "Delivered"];
+    const activeIndex = ({ pending: 0, payment_confirmed: 1, processing: 2, delivered: 3 })[status];
+    if (activeIndex === undefined) {
+      return '<p class="order-progress-note">Current status: ' + escapeHtml(status.replace(/_/g, " ")) + '</p>';
+    }
+    const items = steps.map((label, index) => {
+      const state = index < activeIndex ? "completed" : index === activeIndex ? "current" : "upcoming";
+      return '<li class="order-progress-step ' + state + '"' +
+        (index === activeIndex ? ' aria-current="step"' : '') +
+        '><span class="order-progress-dot">' + (index < activeIndex ? "✓" : String(index + 1)) +
+        '</span><span>' + label + '</span></li>';
+    }).join("");
+    const notes = {
+      pending: "Waiting for the store team to verify your payment.",
+      payment_confirmed: "Payment verified. Your order is queued for preparation.",
+      processing: "Your order is being prepared. Delivery will appear here when ready.",
+      delivered: "Your delivery is ready below."
+    };
+    const updated = order.delivered_at || order.updated_at || order.created_at;
+    return '<div class="order-progress-wrap"><ol class="order-progress">' + items +
+      '</ol><p class="order-progress-note">' + notes[status] + '</p>' +
+      '<small class="order-last-updated">Last updated: ' +
+      escapeHtml(updated ? new Date(updated).toLocaleString() : "Not available") +
+      '</small></div>';
+  }
+
   async function loadOrders() {
     const container = $("customer-orders");
     if (!container || !user) return;
@@ -198,11 +229,12 @@
         ).join("<br>") : "Order details unavailable";
         const status = String(order.status || "pending").replace(/_/g, " ");
         return '<article class="customer-order"><div class="customer-order-top"><div><strong>' +
-          escapeHtml(order.order_id) + '</strong><small>' + new Date(order.created_at).toLocaleString() +
+          escapeHtml(order.order_id) + '</strong><small>Placed: ' + new Date(order.created_at).toLocaleString() +
           '</small></div><span class="status ' + escapeAttr(order.status) + '">' + escapeHtml(status) +
-          '</span></div><div class="customer-order-items">' + lines +
+          '</span></div>' + orderProgressMarkup(order) +
+          '<div class="customer-order-items">' + lines +
           '</div><div class="customer-order-total"><span>Order total</span><strong>' +
-          money(order.total_npr) + '</strong></div>' + (order.delivered_content ? '<div class="customer-delivery"><strong>Your manual delivery</strong><pre>' + escapeHtml(order.delivered_content) + '</pre></div>' : '') + '</article>';
+          money(order.total_npr) + '</strong></div>' + (order.delivered_content ? '<div class="customer-delivery"><div class="customer-delivery-heading"><strong>Your delivery</strong><button class="ghost-button small" type="button" data-copy-delivery>Copy details</button></div><pre>' + escapeHtml(order.delivered_content) + '</pre><small>Keep your key private. BRIZZ STORE staff will never ask you to share it publicly.</small></div>' : '') + '</article>';
       }).join("");
     } catch (error) {
       container.innerHTML = "<p class='muted'>" + escapeHtml(error.message) + "</p>";
@@ -655,6 +687,24 @@
     $("refresh-wallet").addEventListener("click", () => { loadWallet(); loadOrders(); });
     const refreshOrders = $("refresh-orders");
     if (refreshOrders) refreshOrders.addEventListener("click", loadOrders);
+    const customerOrders = $("customer-orders");
+    if (customerOrders) customerOrders.addEventListener("click", async (event) => {
+      const button = event.target.closest("[data-copy-delivery]");
+      if (!button) return;
+      const delivery = button.closest(".customer-delivery");
+      const content = delivery && delivery.querySelector("pre");
+      if (!content) return;
+      const original = button.textContent;
+      try {
+        if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error("Clipboard unavailable");
+        await navigator.clipboard.writeText(content.textContent || "");
+        button.textContent = "Copied!";
+      } catch (_) {
+        button.textContent = "Select text to copy";
+      }
+      button.disabled = true;
+      window.setTimeout(() => { button.textContent = original; button.disabled = false; }, 1800);
+    });
   }
   document.addEventListener("DOMContentLoaded", init);
 })();
