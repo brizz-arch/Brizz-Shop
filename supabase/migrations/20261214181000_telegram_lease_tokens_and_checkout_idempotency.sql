@@ -431,4 +431,116 @@ create unique index if not exists wallet_transactions_idempotency_key_uidx
   where idempotency_key is not null;
 
 
+-- Reclaiming a coupon for the same order must return its existing reservation.
+-- This prevents a retry after a network interruption from consuming a second use.
+create or replace function public.claim_brizz_coupon(
+  p_code text,
+  p_user_id uuid,
+  p_order_id text,
+  p_subtotal_npr bigint,
+  p_customer_key text
+) returns jsonb
+language plpgsql
+security definer
+set search_path = public, extensions
+as $function$
+declare
+  c public.store_coupons%rowtype;
+  existing_redemption public.store_coupon_redemptions%rowtype;
+  discount bigint;
+  final_total bigint;
+  customer_uses integer;
+  resolved_customer_key text;
+begin
+  if p_subtotal_npr is null or p_subtotal_npr <= 0 or length(coalesce(p_order_id,'')) < 5 then
+    raise exception 'Invalid coupon checkout details';
+  end if;
+
+  resolved_customer_key := nullif(trim(p_customer_key), '');
+  if resolved_customer_key is null then
+    if p_user_id is not null then
+      resolved_customer_key := 'user:' || p_user_id::text;
+    else
+      raise exception 'Sign in or provide customer contact details to use this coupon';
+    end if;
+  end if;
+
+  -- A duplicate submission for the same order returns the same reservation.
+  select * into existing_redemption
+    from public.store_coupon_redemptions
+   where order_id = p_order_id
+   for update;
+
+  if found then
+    if existing_redemption.code <> upper(trim(p_code))
+       or existing_redemption.user_id is distinct from p_user_id
+       or existing_redemption.customer_key <> resolved_customer_key
+       or existing_redemption.subtotal_npr <> p_subtotal_npr then
+      raise exception 'This order already has a different coupon reservation';
+    end if;
+
+    return jsonb_build_object(
+      'code', existing_redemption.code,
+      'discount_npr', existing_redemption.discount_npr,
+      'subtotal_npr', existing_redemption.subtotal_npr,
+      'total_npr', existing_redemption.subtotal_npr - existing_redemption.discount_npr,
+      'already_reserved', true,
+      'status', existing_redemption.status
+    );
+  end if;
+
+  select * into c
+    from public.store_coupons
+   where code = upper(trim(p_code))
+   for update;
+
+  if not found or not c.is_active then raise exception 'Coupon code is invalid or inactive'; end if;
+  if c.starts_at is not null and now() < c.starts_at then raise exception 'This coupon is not active yet'; end if;
+  if c.expires_at is not null and now() >= c.expires_at then raise exception 'This coupon has expired'; end if;
+  if p_subtotal_npr < c.min_order_npr then raise exception 'Order does not meet this coupon minimum'; end if;
+
+  if c.max_uses is not null then
+    select count(*)::integer into customer_uses
+      from public.store_coupon_redemptions
+     where coupon_id = c.id
+       and customer_key = resolved_customer_key
+       and status in ('pending','confirmed');
+    if customer_uses >= c.max_uses then
+      raise exception 'You have already used this coupon the maximum number of times';
+    end if;
+  end if;
+
+  if c.discount_type = 'percent' then
+    discount := floor(p_subtotal_npr * c.discount_value / 100.0)::bigint;
+    if c.max_discount_npr is not null then discount := least(discount, c.max_discount_npr); end if;
+  else
+    discount := c.discount_value;
+  end if;
+
+  discount := least(discount, greatest(0, p_subtotal_npr - 1));
+  if discount <= 0 then raise exception 'Coupon does not apply a discount to this order'; end if;
+  final_total := p_subtotal_npr - discount;
+
+  insert into public.store_coupon_redemptions (
+    coupon_id, code, order_id, user_id, customer_key, subtotal_npr, discount_npr, status
+  ) values (
+    c.id, c.code, p_order_id, p_user_id, resolved_customer_key,
+    p_subtotal_npr, discount, 'pending'
+  );
+
+  return jsonb_build_object(
+    'code', c.code,
+    'discount_npr', discount,
+    'subtotal_npr', p_subtotal_npr,
+    'total_npr', final_total,
+    'already_reserved', false,
+    'status', 'pending'
+  );
+end;
+$function$;
+
+revoke all on function public.claim_brizz_coupon(text, uuid, text, bigint, text) from public, anon, authenticated;
+grant execute on function public.claim_brizz_coupon(text, uuid, text, bigint, text) to service_role;
+
+
 notify pgrst, 'reload schema';
