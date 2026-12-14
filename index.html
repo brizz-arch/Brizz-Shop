@@ -94,7 +94,11 @@
           <button class="filter-tab" data-filter="Windows PC" type="button"><span class="filter-icon">▣</span> PC</button>
           <button class="filter-tab" data-filter="iOS" type="button"><span class="filter-icon apple-filter-icon">●</span> iOS</button>
         </div>
-        <label class="search-wrap"><span>⌕</span><input id="product-search" type="search" placeholder="Search products..." aria-label="Search products"></label>
+        <div class="catalog-actions">
+          <label class="search-wrap"><span>⌕</span><input id="product-search" type="search" placeholder="Search products..." aria-label="Search products"></label>
+          <label class="sort-wrap"><span>Sort</span><select id="product-sort" aria-label="Sort products"><option value="featured">Featured</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option><option value="name">Name: A to Z</option></select></label>
+          <button class="saved-filter" id="show-saved-products" type="button" aria-pressed="false"><span aria-hidden="true">♡</span> Saved <b id="saved-product-count">0</b></button>
+        </div>
       </div>
       <div class="product-grid" id="product-grid">
         <div class="loading-card">Loading the store...</div>
