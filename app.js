@@ -350,13 +350,13 @@
     const fingerprint = checkoutIntentFingerprint(userId, payload);
     const storageKey = "brizz_pending_checkout_intent";
     try {
-      const previous = JSON.parse(sessionStorage.getItem(storageKey) || "null");
+      const previous = JSON.parse(localStorage.getItem(storageKey) || "null");
       if (previous && previous.fingerprint === fingerprint &&
           /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(previous.key || "")) {
         return previous.key;
       }
       const key = createCheckoutIdempotencyKey();
-      sessionStorage.setItem(storageKey, JSON.stringify({ fingerprint: fingerprint, key: key }));
+      localStorage.setItem(storageKey, JSON.stringify({ fingerprint: fingerprint, key: key }));
       return key;
     } catch (error) {
       if (error && /Secure checkout/.test(error.message || "")) throw error;
@@ -436,7 +436,7 @@
       }
       if (!response.ok) throw new Error(result.error || "Order could not be sent. Please contact support.");
       if (walletPayment) setHeaderWalletBalance(result.balance);
-      try { sessionStorage.removeItem("brizz_pending_checkout_intent"); } catch (_) {}
+      try { localStorage.removeItem("brizz_pending_checkout_intent"); } catch (_) {}
       message.className = "form-message success";
       message.textContent = walletPayment
         ? "Payment successful. Order " + result.orderId + " is confirmed. Remaining wallet balance: " + money(result.balance) + (result.notificationSent === false ? ". Admin alert is delayed; your order is saved." : ".")
