@@ -113,3 +113,18 @@ test("treats malformed claim responses as retryable", async () => {
     releaseUpdate: async () => true
   }), RetryableUpdateError);
 });
+
+test("normalizes non-Error failures and still releases the lease", async () => {
+  let releaseMessage = "";
+  await assert.rejects(() => runClaimedUpdate({
+    updateId: 107,
+    claimUpdate: async () => ({ claimed: true, lease_token: leaseToken }),
+    processUpdate: async () => { throw "temporary failure"; },
+    completeUpdate: async () => true,
+    releaseUpdate: async (id, token, message) => {
+      releaseMessage = message;
+      return true;
+    }
+  }), error => error instanceof Error && /temporary failure/.test(error.message));
+  assert.equal(releaseMessage, "temporary failure");
+});
