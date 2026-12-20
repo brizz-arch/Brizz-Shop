@@ -564,6 +564,11 @@
     $("admin-panel").classList.remove("hidden");
     $("admin-identity").textContent = session.user.email || "Signed in";
     await reloadDashboard();
+    const params = new URLSearchParams(location.search);
+    if (params.get("view") === "support") {
+      activateAdminTab("support");
+      if (params.get("ticket")) await openSupportTicket(params.get("ticket"));
+    }
   }
   document.addEventListener("DOMContentLoaded", init);
 })();
