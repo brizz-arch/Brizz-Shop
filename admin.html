@@ -46,7 +46,7 @@
         <button class="admin-tab" type="button" data-admin-tab="wallet">Wallet top-ups</button>
         <button class="admin-tab" type="button" data-admin-tab="resellers">Resellers</button>
         <button class="admin-tab" type="button" data-admin-tab="bot-users">Bot users</button>
-        <button class="admin-tab" type="button" data-admin-tab="coupons">Coupon codes</button>
+        <button class="admin-tab" type="button" data-admin-tab="coupons">Coupon codes</button>\n        <button class="admin-tab" type="button" data-admin-tab="support">Support inbox</button>
       </div>
       <div class="admin-tools">
         <label class="admin-search-label" for="admin-search">Search current section</label>
@@ -75,6 +75,60 @@
           <p class="muted">One shared code works for everyone. The usage limit applies separately to each customer. Coupon usage is counted after payment approval; wallet purchases count immediately. Leave uses or validity days empty for unlimited / no expiry.</p>
         </form>
         <div id="coupons-list" class="admin-list"><div class="panel muted">Loading coupons...</div></div>
+      </section>
+      <section class="admin-section hidden" id="support-section">
+        <div class="section-subhead"><div><h3>Customer support inbox</h3><span>Website and Telegram conversations in one place.</span></div><button class="ghost-button small" id="support-refresh" type="button">Refresh inbox</button></div>
+        <div class="support-admin-filters">
+          <label>Status
+            <select id="support-status-filter">
+              <option value="">All statuses</option>
+              <option value="waiting_admin">Waiting for BRIZZ</option>
+              <option value="waiting_customer">Waiting for customer</option>
+              <option value="open">Open</option>
+              <option value="resolved">Resolved</option>
+              <option value="closed">Closed</option>
+            </select>
+          </label>
+          <label>Category
+            <select id="support-category-filter">
+              <option value="">All categories</option>
+              <option value="order">Order</option>
+              <option value="payment">Payment</option>
+              <option value="product">Product</option>
+              <option value="account">Account</option>
+              <option value="technical">Technical</option>
+              <option value="other">Other</option>
+            </select>
+          </label>
+        </div>
+        <div class="support-admin-layout">
+          <div id="support-ticket-list" class="support-admin-list"><div class="panel muted">Loading support tickets...</div></div>
+          <section id="support-ticket-detail" class="panel support-admin-detail" aria-live="polite">
+            <div class="eyebrow">TICKET DETAILS</div>
+            <h3 id="support-ticket-title">Select a ticket</h3>
+            <p class="muted" id="support-ticket-meta">Choose a conversation from the inbox to view its messages.</p>
+            <div id="support-ticket-thread" class="support-thread support-admin-thread"></div>
+            <form id="support-reply-form" class="support-form hidden">
+              <label>Reply to customer
+                <textarea id="support-reply-message" maxlength="3000" rows="4" placeholder="Write a helpful reply..." required></textarea>
+              </label>
+              <button class="primary-button" id="support-send-reply" type="submit">Send reply <span>→</span></button>
+            </form>
+            <div id="support-status-controls" class="support-status-controls hidden">
+              <label>Update ticket status
+                <select id="support-status-update">
+                  <option value="open">Open</option>
+                  <option value="waiting_customer">Waiting for customer</option>
+                  <option value="waiting_admin">Waiting for BRIZZ</option>
+                  <option value="resolved">Resolved</option>
+                  <option value="closed">Closed</option>
+                </select>
+              </label>
+              <button class="ghost-button" id="support-save-status" type="button">Save status</button>
+            </div>
+            <p class="message" id="support-detail-message" role="status" aria-live="polite"></p>
+          </section>
+        </div>
       </section>
       <p class="message" id="admin-message" role="status"></p>
     </section>
