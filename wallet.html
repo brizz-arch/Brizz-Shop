@@ -26,7 +26,7 @@
 <script>(function(){fetch('/api/maintenance',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(data=>{if(data&&data.enabled){document.getElementById('brizz-maintenance-title').textContent=data.title||'We are making improvements.';document.getElementById('brizz-maintenance-message').textContent=data.message||'BRIZZ STORE is undergoing maintenance. Please check back soon.';document.getElementById('brizz-maintenance').classList.add('active');document.body.style.overflow='hidden';}}).catch(()=>{});})();</script>
   <header class="wallet-header">
     <a class="brand" href="/"><span class="brand-mark">B<span>.</span></span><span class="brand-copy"><strong>BRIZZ</strong><small>STORE</small></span></a>
-    <nav><a href="/">Store</a><a class="active" href="/wallet">Wallet</a><a href="https://t.me/BrizzXYeager" target="_blank" rel="noreferrer">Support ↗</a></nav>
+    <nav><a href="/">Store</a><a class="active" href="/wallet">Wallet</a><a href="/wallet?view=support">Support</a></nav>
   </header>
   <main class="wallet-shell">
     <div class="wallet-intro">
@@ -67,7 +67,7 @@
           <div class="sidebar-label">MY ACCOUNT</div>
           <button class="account-nav active" type="button" data-account-view="overview">Overview</button>
           <button class="account-nav" type="button" data-account-view="profile">Profile</button>
-          <button class="account-nav" type="button" data-account-view="wallet">Wallet & History</button>
+          <button class="account-nav" type="button" data-account-view="wallet">Wallet & History</button>\n          <button class="account-nav" type="button" data-account-view="support">Support Center</button>
           <button class="account-nav" type="button" data-account-view="referrals">Referrals</button>
           <button class="account-nav" type="button" data-account-view="leaderboard">Leaderboard</button>
           <button class="account-nav" type="button" data-account-view="reseller">Become a Reseller</button>
@@ -130,6 +130,40 @@
           <div class="history-heading"><div><div class="eyebrow">YOUR PURCHASES</div><h3>Order history</h3></div><span class="muted">Latest 50</span></div>
           <div id="customer-orders" class="customer-orders"><p class="muted">Your wallet purchases will appear here.</p></div>
         </section>
+        </section>
+        <section class="account-view hidden" data-view="support">
+          <div class="panel">
+            <div class="eyebrow">CUSTOMER CARE</div>
+            <h3>How can we help?</h3>
+            <p class="muted">Open a private support ticket. Keep the same ticket reference when replying here or in the BRIZZ STORE Telegram bot.</p>
+            <form id="support-create-form" class="support-form">
+              <label>Category
+                <select id="support-category" required>
+                  <option value="order">Order</option>
+                  <option value="payment">Payment</option>
+                  <option value="product">Product</option>
+                  <option value="account">Account</option>
+                  <option value="technical">Technical issue</option>
+                  <option value="other">Other</option>
+                </select>
+              </label>
+              <label>Subject
+                <input id="support-subject" maxlength="120" minlength="3" required placeholder="What do you need help with?">
+              </label>
+              <label>Order reference <span class="muted">(optional)</span>
+                <input id="support-order-reference" maxlength="40" placeholder="Enter your BRIZZ order ID">
+              </label>
+              <label>Message
+                <textarea id="support-message" maxlength="3000" minlength="1" rows="5" required placeholder="Describe the issue. Never include passwords or private account credentials."></textarea>
+              </label>
+              <button class="primary-button" id="support-create-button" type="submit">Open support ticket <span>→</span></button>
+              <p class="message" id="support-create-status" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+          <div class="panel support-history-panel">
+            <div class="history-heading"><div><div class="eyebrow">YOUR CONVERSATIONS</div><h3>Support history</h3></div><button class="ghost-button small" id="support-refresh" type="button">Refresh</button></div>
+            <div id="support-ticket-list" class="support-ticket-list"><p class="muted">Your support tickets will appear here.</p></div>
+          </div>
         </section>
         <section class="account-view hidden" data-view="referrals">
           <div class="panel"><div class="eyebrow">INVITE & EARN</div><h3>Your referral link</h3>
