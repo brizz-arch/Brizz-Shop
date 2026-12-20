@@ -723,7 +723,7 @@
       document.querySelectorAll("[data-amount]").forEach((b) => b.classList.toggle("active", b === button));
     }));
     $("submit-topup").addEventListener("click", submitTopup);
-    $("refresh-wallet").addEventListener("click", () => { loadWallet(); loadOrders(); });\n
+    $("refresh-wallet").addEventListener("click", () => { loadWallet(); loadOrders(); });
     $("support-create-form").addEventListener("submit", async (event) => {
       event.preventDefault();
       const button = $("support-create-button");
