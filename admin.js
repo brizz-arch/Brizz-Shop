@@ -303,7 +303,7 @@
   }
 
   function supportLabel(value) {
-    return String(value || "").replace(/_/g, " ").replace(/\\b\\w/g, letter => letter.toUpperCase());
+    return String(value || "").replace(/_/g, " ").replace(/\b\w/g, letter => letter.toUpperCase());
   }
   async function loadSupportTickets() {
     const container = $("support-ticket-list");
