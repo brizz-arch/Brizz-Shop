@@ -22,7 +22,7 @@ test("support subjects and categories are validated", () => {
 });
 
 test("support references cannot be guessed from arbitrary input", () => {
-  assert.equal(normalizeReference("brz-abcdef123456"), "BRZ-ABCDEF123456");
+  assert.equal(normalizeReference("brz-abcdef1234567890abcdef1234"), "BRZ-ABCDEF1234567890ABCDEF1234");
   assert.throws(() => normalizeReference("BRZ-123"), /valid BRIZZ support reference/);
 });
 
