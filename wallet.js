@@ -122,9 +122,11 @@
     // auth-state events for refreshes too; resetting to the URL's original view
     // here caused every section to jump back to Overview.
     if (!sameUser) {
-      activateAccountView(new URLSearchParams(location.search).get("view") || "overview");
+      const initialView = new URLSearchParams(location.search).get("view") || "overview";
+      activateAccountView(initialView);
       loadWallet();
       loadOrders();
+      if (initialView === "support") loadSupport();
       loadAccount();
       attachPendingReferral();
     }
