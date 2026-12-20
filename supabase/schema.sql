@@ -1584,8 +1584,8 @@ begin
   if p_order_id is not null and not exists (
     select 1 from public.store_orders o
      where o.order_id = p_order_id
-       and ((p_user_id is not null and o.user_id = p_user_id)
-         or (p_telegram_user_id is not null and o.telegram_user_id = p_telegram_user_id))
+       and p_user_id is not null
+       and o.user_id = p_user_id
   ) then
     raise exception 'Order reference does not belong to this customer';
   end if;
