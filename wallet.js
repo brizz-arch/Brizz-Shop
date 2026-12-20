@@ -521,7 +521,7 @@
   }
 
   function supportStatusLabel(status) {
-    return String(status || "open").replace(/_/g, " ").replace(/\\b\\w/g, letter => letter.toUpperCase());
+    return String(status || "open").replace(/_/g, " ").replace(/\b\w/g, letter => letter.toUpperCase());
   }
   async function loadSupport() {
     const container = $("support-ticket-list");
