@@ -5,7 +5,9 @@
   let session = null;
   let adminData = { orders: [], topups: [], resellers: [], botUsers: [] };
   let activeTab = "orders";
-  let couponData = [];\n  let supportTickets = [];\n  let selectedSupportReference = "";
+  let couponData = [];
+  let supportTickets = [];
+  let selectedSupportReference = "";
   function showMessage(text, success) {
     $("admin-message").textContent = text || "";
     $("admin-message").classList.toggle("success", Boolean(success));
@@ -294,7 +296,8 @@
     $("wallet-section").classList.toggle("hidden", tab !== "wallet");
     $("resellers-section").classList.toggle("hidden", tab !== "resellers");
     $("bot-users-section").classList.toggle("hidden", tab !== "bot-users");
-    $("coupons-section").classList.toggle("hidden", tab !== "coupons");\n    $("support-section").classList.toggle("hidden", tab !== "support");
+    $("coupons-section").classList.toggle("hidden", tab !== "coupons");
+    $("support-section").classList.toggle("hidden", tab !== "support");
     if ($("admin-search")) $("admin-search").value = "";
     applyAdminSearch();
   }
@@ -371,7 +374,7 @@
           (item.sender_telegram_user_id ? "Customer · Telegram" : "Customer · Website");
         return '<article class="support-message ' + (item.sender_type === "admin" ? "from-admin" : "from-customer") + '">' +
           '<div class="support-message-head"><strong>' + safe(sender) + '</strong><small>' +
-          safe(dateLabel(item.created_at)) + '</small></div><p>' + safe(item.body).replace(/\\n/g, "<br>") + '</p></article>';
+          safe(dateLabel(item.created_at)) + '</small></div><p>' + safe(item.body).replace(/\n/g, "<br>") + '</p></article>';
       }).join("") || '<p class="muted">No messages in this ticket.</p>';
       $("support-reply-form").classList.toggle("hidden", ticket.status === "closed");
       $("support-status-controls").classList.remove("hidden");
@@ -542,7 +545,16 @@
     $("maintenance-refresh").addEventListener("click", loadMaintenance);
     $("coupon-create-form").addEventListener("submit", createCoupon);
     $("coupon-new-type").addEventListener("change",()=>{$("coupon-new-value").max=$("coupon-new-type").value==="percent"?"100":"";$("coupon-new-cap").disabled=$("coupon-new-type").value==="fixed";if($("coupon-new-cap").disabled)$("coupon-new-cap").value="";});
-    $("admin-search").addEventListener("input", applyAdminSearch);\n    $("support-refresh").addEventListener("click", loadSupportTickets);\n    $("support-status-filter").addEventListener("change", loadSupportTickets);\n    $("support-category-filter").addEventListener("change", loadSupportTickets);\n    $("support-ticket-list").addEventListener("click", (event) => {\n      const button = event.target.closest("[data-open-support]");\n      if (button) openSupportTicket(button.dataset.openSupport);\n    });\n    $("support-reply-form").addEventListener("submit", sendSupportReply);\n    $("support-save-status").addEventListener("click", saveSupportStatus);
+    $("admin-search").addEventListener("input", applyAdminSearch);
+    $("support-refresh").addEventListener("click", loadSupportTickets);
+    $("support-status-filter").addEventListener("change", loadSupportTickets);
+    $("support-category-filter").addEventListener("change", loadSupportTickets);
+    $("support-ticket-list").addEventListener("click", (event) => {
+      const button = event.target.closest("[data-open-support]");
+      if (button) openSupportTicket(button.dataset.openSupport);
+    });
+    $("support-reply-form").addEventListener("submit", sendSupportReply);
+    $("support-save-status").addEventListener("click", saveSupportStatus);
     $("export-orders").addEventListener("click", exportOrders);
     document.querySelectorAll("[data-admin-tab]").forEach((button) => button.addEventListener("click", () => activateAdminTab(button.dataset.adminTab)));
     $("admin-signout").addEventListener("click", async () => { if (!supabase || !supabase.auth) return; await supabase.auth.signOut(); session = null; $("admin-auth").classList.remove("hidden"); $("admin-panel").classList.add("hidden"); });
