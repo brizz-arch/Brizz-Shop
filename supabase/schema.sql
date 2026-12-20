@@ -1498,7 +1498,7 @@ create extension if not exists pgcrypto;
 
 create table if not exists public.support_tickets (
   id uuid primary key default gen_random_uuid(),
-  public_reference text not null unique default ('BRZ-' || upper(encode(gen_random_bytes(12), 'hex'))),
+  public_reference text not null unique default ('BRZ-' || upper(encode(extensions.gen_random_bytes(12), 'hex'))),
   user_id uuid references auth.users(id) on delete set null,
   telegram_user_id text,
   telegram_username text,
@@ -1552,7 +1552,7 @@ create or replace function public.create_brizz_support_ticket(
 ) returns jsonb
 language plpgsql
 security definer
-set search_path = public
+set search_path = ''
 as $function$
 declare
   created_ticket public.support_tickets%rowtype;
@@ -1637,7 +1637,7 @@ create or replace function public.add_brizz_support_message(
 ) returns jsonb
 language plpgsql
 security definer
-set search_path = public
+set search_path = ''
 as $function$
 declare
   target_ticket public.support_tickets%rowtype;
@@ -1717,3 +1717,5 @@ grant execute on function public.add_brizz_support_message(text,text,uuid,text,t
 
 comment on table public.support_tickets is 'Private BRIZZ STORE support tickets shared between authenticated website customers and verified Telegram identities.';
 comment on table public.support_messages is 'Private chronological support messages; all access is through server-side ownership-checked APIs.';
+
+notify pgrst, 'reload schema';
