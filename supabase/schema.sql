@@ -1494,11 +1494,9 @@ notify pgrst, 'reload schema';
 
 
 -- Shared website + Telegram customer support inbox.
-create extension if not exists pgcrypto;
-
 create table if not exists public.support_tickets (
   id uuid primary key default gen_random_uuid(),
-  public_reference text not null unique default ('BRZ-' || upper(encode(extensions.gen_random_bytes(12), 'hex'))),
+  public_reference text not null unique default ('BRZ-' || upper(substr(replace(gen_random_uuid()::text, '-', ''), 1, 24))),
   user_id uuid references auth.users(id) on delete set null,
   telegram_user_id text,
   telegram_username text,
