@@ -24,16 +24,53 @@ export default {
       }
 
       const supplied = request.headers.get("x-telegram-bot-api-secret-token") || "";
-      if (supplied !== env.TELEGRAM_WEBHOOK_SECRET) {
-        return json({ error: "unauthorized" }, 401);
-      }
+      const expected = env.TELEGRAM_WEBHOOK_SECRET;
+      // Compare fixed-length digests to avoid an early-exit secret comparison.
+      const encoder = new TextEncoder();
+      const digest = async (value) => new Uint8Array(
+        await crypto.subtle.digest("SHA-256", encoder.encode(value))
+      );
+      const [suppliedHash, expectedHash] = await Promise.all([
+        digest(supplied),
+        digest(expected)
+      ]);
+      let mismatch = 0;
+      for (let i = 0; i < suppliedHash.length; i++) mismatch |= suppliedHash[i] ^ expectedHash[i];
+      if (mismatch !== 0) return json({ error: "unauthorized" }, 401);
 
-      const length = Number(request.headers.get("content-length") || 0);
-      if (length > 1024 * 1024) return json({ error: "payload_too_large" }, 413);
+      const declaredLength = Number(request.headers.get("content-length") || 0);
+      const maxBytes = 1024 * 1024;
+      if (declaredLength > maxBytes) return json({ error: "payload_too_large" }, 413);
+
+      let bytes;
+      try {
+        if (!request.body) return json({ error: "invalid_json" }, 400);
+        const reader = request.body.getReader();
+        const chunks = [];
+        let total = 0;
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          total += value.byteLength;
+          if (total > maxBytes) {
+            await reader.cancel();
+            return json({ error: "payload_too_large" }, 413);
+          }
+          chunks.push(value);
+        }
+        bytes = new Uint8Array(total);
+        let offset = 0;
+        for (const chunk of chunks) {
+          bytes.set(chunk, offset);
+          offset += chunk.byteLength;
+        }
+      } catch {
+        return json({ error: "invalid_body" }, 400);
+      }
 
       let update;
       try {
-        update = await request.json();
+        update = JSON.parse(new TextDecoder().decode(bytes));
       } catch {
         return json({ error: "invalid_json" }, 400);
       }
