@@ -319,6 +319,51 @@
     const dialog = byId(id);
     if (dialog && dialog.open) dialog.close();
   }
+  function checkoutIntentFingerprint(userId, payload) {
+    const source = JSON.stringify({ userId: userId, payload: payload });
+    let first = 2166136261;
+    let second = 2246822519;
+    for (let i = 0; i < source.length; i += 1) {
+      const code = source.charCodeAt(i);
+      first = Math.imul(first ^ code, 16777619);
+      second = Math.imul(second ^ code, 3266489917);
+    }
+    return (first >>> 0).toString(16) + (second >>> 0).toString(16);
+  }
+
+  function createCheckoutIdempotencyKey() {
+    if (window.crypto && typeof window.crypto.randomUUID === "function") {
+      return window.crypto.randomUUID().toLowerCase();
+    }
+    const bytes = new Uint8Array(16);
+    if (!window.crypto || typeof window.crypto.getRandomValues !== "function") {
+      throw new Error("Secure checkout session is unavailable. Please refresh and try again.");
+    }
+    window.crypto.getRandomValues(bytes);
+    bytes[6] = (bytes[6] & 0x0f) | 0x40;
+    bytes[8] = (bytes[8] & 0x3f) | 0x80;
+    const hex = Array.from(bytes, value => value.toString(16).padStart(2, "0")).join("");
+    return hex.slice(0, 8) + "-" + hex.slice(8, 12) + "-" + hex.slice(12, 16) + "-" + hex.slice(16, 20) + "-" + hex.slice(20);
+  }
+
+  function getCheckoutIdempotencyKey(userId, payload) {
+    const fingerprint = checkoutIntentFingerprint(userId, payload);
+    const storageKey = "brizz_pending_checkout_intent";
+    try {
+      const previous = JSON.parse(localStorage.getItem(storageKey) || "null");
+      if (previous && previous.fingerprint === fingerprint &&
+          /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(previous.key || "")) {
+        return previous.key;
+      }
+      const key = createCheckoutIdempotencyKey();
+      localStorage.setItem(storageKey, JSON.stringify({ fingerprint: fingerprint, key: key }));
+      return key;
+    } catch (error) {
+      if (error && /Secure checkout/.test(error.message || "")) throw error;
+      return createCheckoutIdempotencyKey();
+    }
+  }
+
   async function submitOrder(event) {
     event.preventDefault();
     if (!cart.length) return;
@@ -347,11 +392,14 @@
       const session = auth.data && auth.data.session;
       if (!session) throw new Error("Sign in to your BRIZZ account before placing an order. This ensures your purchase appears in My Orders.");
       currentAuthSession = session;
+      // Reuse the same random key after network failures and both high-value
+      // confirmation prompts. A changed cart/details gets a fresh key.
+      const idempotencyKey = getCheckoutIdempotencyKey(session.user.id, payload);
       const sendCheckout = (highValueConfirmed) => {
         if (walletPayment) {
           return fetch("/api/wallet/checkout", {
             method: "POST",
-            headers: { "Content-Type": "application/json", Authorization: "Bearer " + session.access_token },
+            headers: { "Content-Type": "application/json", Authorization: "Bearer " + session.access_token, "Idempotency-Key": idempotencyKey },
             body: JSON.stringify({
               name: payload.name,
               contact: payload.contact,
@@ -364,7 +412,7 @@
         }
         return fetch("/api/order", {
           method: "POST",
-          headers: { "Content-Type": "application/json", Authorization: "Bearer " + session.access_token },
+          headers: { "Content-Type": "application/json", Authorization: "Bearer " + session.access_token, "Idempotency-Key": idempotencyKey },
           body: JSON.stringify({ ...payload, highValueConfirmed })
         });
       };
@@ -388,6 +436,7 @@
       }
       if (!response.ok) throw new Error(result.error || "Order could not be sent. Please contact support.");
       if (walletPayment) setHeaderWalletBalance(result.balance);
+      try { localStorage.removeItem("brizz_pending_checkout_intent"); } catch (_) {}
       message.className = "form-message success";
       message.textContent = walletPayment
         ? "Payment successful. Order " + result.orderId + " is confirmed. Remaining wallet balance: " + money(result.balance) + (result.notificationSent === false ? ". Admin alert is delayed; your order is saved." : ".")

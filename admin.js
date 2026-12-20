@@ -6,6 +6,8 @@
   let adminData = { orders: [], topups: [], resellers: [], botUsers: [] };
   let activeTab = "orders";
   let couponData = [];
+  let supportTickets = [];
+  let selectedSupportReference = "";
   function showMessage(text, success) {
     $("admin-message").textContent = text || "";
     $("admin-message").classList.toggle("success", Boolean(success));
@@ -295,9 +297,135 @@
     $("resellers-section").classList.toggle("hidden", tab !== "resellers");
     $("bot-users-section").classList.toggle("hidden", tab !== "bot-users");
     $("coupons-section").classList.toggle("hidden", tab !== "coupons");
+    $("support-section").classList.toggle("hidden", tab !== "support");
     if ($("admin-search")) $("admin-search").value = "";
     applyAdminSearch();
   }
+
+  function supportLabel(value) {
+    return String(value || "").replace(/_/g, " ").replace(/\b\w/g, letter => letter.toUpperCase());
+  }
+  async function loadSupportTickets() {
+    const container = $("support-ticket-list");
+    if (!container) return;
+    container.innerHTML = '<div class="panel muted">Loading support tickets...</div>';
+    const params = new URLSearchParams();
+    const status = $("support-status-filter") && $("support-status-filter").value;
+    const category = $("support-category-filter") && $("support-category-filter").value;
+    if (status) params.set("status", status);
+    if (category) params.set("category", category);
+    try {
+      const data = await request("/api/admin/support" + (params.toString() ? "?" + params.toString() : ""));
+      supportTickets = data.tickets || [];
+      if (!supportTickets.length) {
+        container.innerHTML = '<div class="panel muted">No support tickets match these filters.</div>';
+        return;
+      }
+      container.innerHTML = supportTickets.map(ticket => {
+        const identity = ticket.telegram_username ? "@" + ticket.telegram_username :
+          (ticket.telegram_user_id ? "Telegram customer" : "Website customer");
+        return '<button type="button" class="support-ticket-card ' +
+          (selectedSupportReference === ticket.public_reference ? "active" : "") +
+          '" data-open-support="' + safe(ticket.public_reference) + '">' +
+          '<div class="support-ticket-card-top"><strong>' + safe(ticket.subject) + '</strong><span class="support-status status-' +
+          safe(ticket.status) + '">' + safe(supportLabel(ticket.status)) + '</span></div>' +
+          '<small>' + safe(ticket.public_reference) + ' · ' + safe(supportLabel(ticket.category)) + '</small>' +
+          '<small>' + safe(identity) + (ticket.order_id ? ' · ' + safe(ticket.order_id) : '') + '</small>' +
+          '<small class="muted">Updated ' + safe(dateLabel(ticket.last_message_at || ticket.updated_at)) + '</small>' +
+          '</button>';
+      }).join("");
+      applyAdminSearch();
+      if (selectedSupportReference && supportTickets.some(item => item.public_reference === selectedSupportReference)) {
+        const active = container.querySelector('[data-open-support="' + selectedSupportReference + '"]');
+        if (active) active.classList.add("active");
+      }
+    } catch (error) {
+      container.innerHTML = '<div class="panel muted">' + safe(error.message || "Could not load support tickets.") + '</div>';
+    }
+  }
+  async function openSupportTicket(reference) {
+    if (!reference) return;
+    selectedSupportReference = reference;
+    const detail = $("support-ticket-detail");
+    $("support-ticket-title").textContent = "Loading ticket...";
+    $("support-ticket-meta").textContent = reference;
+    $("support-ticket-thread").innerHTML = "";
+    $("support-reply-form").classList.add("hidden");
+    $("support-status-controls").classList.add("hidden");
+    try {
+      const data = await request("/api/admin/support?reference=" + encodeURIComponent(reference));
+      const ticket = data.ticket;
+      if (!ticket) throw new Error("Support ticket not found.");
+      selectedSupportReference = ticket.public_reference;
+      $("support-ticket-title").textContent = ticket.subject;
+      $("support-ticket-meta").textContent = [
+        ticket.public_reference,
+        supportLabel(ticket.category),
+        supportLabel(ticket.status),
+        ticket.order_id ? "Order " + ticket.order_id : "",
+        ticket.telegram_username ? "@" + ticket.telegram_username :
+          (ticket.telegram_user_id ? "Telegram customer" : "Website customer"),
+        "Opened " + dateLabel(ticket.created_at),
+        "Updated " + dateLabel(ticket.last_message_at || ticket.updated_at)
+      ].filter(Boolean).join(" · ");
+      const messages = Array.isArray(ticket.messages) ? ticket.messages : [];
+      $("support-ticket-thread").innerHTML = messages.map(item => {
+        const sender = item.sender_type === "admin" ? "BRIZZ STORE admin" :
+          (item.sender_telegram_user_id ? "Customer · Telegram" : "Customer · Website");
+        return '<article class="support-message ' + (item.sender_type === "admin" ? "from-admin" : "from-customer") + '">' +
+          '<div class="support-message-head"><strong>' + safe(sender) + '</strong><small>' +
+          safe(dateLabel(item.created_at)) + '</small></div><p>' + safe(item.body).replace(/\n/g, "<br>") + '</p></article>';
+      }).join("") || '<p class="muted">No messages in this ticket.</p>';
+      $("support-reply-form").classList.toggle("hidden", ticket.status === "closed");
+      $("support-status-controls").classList.remove("hidden");
+      $("support-status-update").value = ticket.status;
+      $("support-detail-message").textContent = "";
+      await loadSupportTickets();
+    } catch (error) {
+      $("support-ticket-title").textContent = "Could not open ticket";
+      $("support-ticket-meta").textContent = error.message || "Refresh the inbox and try again.";
+    }
+  }
+  async function sendSupportReply(event) {
+    event.preventDefault();
+    if (!selectedSupportReference) return;
+    const button = $("support-send-reply");
+    const message = $("support-reply-message").value.trim();
+    if (!message) return;
+    button.disabled = true;
+    $("support-detail-message").textContent = "Sending reply...";
+    try {
+      await request("/api/admin/support", { reference: selectedSupportReference, message }, "POST");
+      $("support-reply-message").value = "";
+      $("support-detail-message").textContent = "Reply sent. Telegram customers are notified when their account is linked.";
+      $("support-detail-message").classList.add("success");
+      await openSupportTicket(selectedSupportReference);
+    } catch (error) {
+      $("support-detail-message").textContent = error.message || "Could not send reply.";
+    } finally {
+      button.disabled = false;
+    }
+  }
+  async function saveSupportStatus() {
+    if (!selectedSupportReference) return;
+    const button = $("support-save-status");
+    button.disabled = true;
+    $("support-detail-message").textContent = "Updating ticket status...";
+    try {
+      await request("/api/admin/support", {
+        reference: selectedSupportReference,
+        status: $("support-status-update").value
+      }, "PATCH");
+      $("support-detail-message").textContent = "Ticket status updated.";
+      $("support-detail-message").classList.add("success");
+      await openSupportTicket(selectedSupportReference);
+    } catch (error) {
+      $("support-detail-message").textContent = error.message || "Could not update ticket status.";
+    } finally {
+      button.disabled = false;
+    }
+  }
+
   async function loadMaintenance() {
     const button=$("maintenance-toggle"), status=$("maintenance-status");
     if(!button)return;
@@ -418,6 +546,15 @@
     $("coupon-create-form").addEventListener("submit", createCoupon);
     $("coupon-new-type").addEventListener("change",()=>{$("coupon-new-value").max=$("coupon-new-type").value==="percent"?"100":"";$("coupon-new-cap").disabled=$("coupon-new-type").value==="fixed";if($("coupon-new-cap").disabled)$("coupon-new-cap").value="";});
     $("admin-search").addEventListener("input", applyAdminSearch);
+    $("support-refresh").addEventListener("click", loadSupportTickets);
+    $("support-status-filter").addEventListener("change", loadSupportTickets);
+    $("support-category-filter").addEventListener("change", loadSupportTickets);
+    $("support-ticket-list").addEventListener("click", (event) => {
+      const button = event.target.closest("[data-open-support]");
+      if (button) openSupportTicket(button.dataset.openSupport);
+    });
+    $("support-reply-form").addEventListener("submit", sendSupportReply);
+    $("support-save-status").addEventListener("click", saveSupportStatus);
     $("export-orders").addEventListener("click", exportOrders);
     document.querySelectorAll("[data-admin-tab]").forEach((button) => button.addEventListener("click", () => activateAdminTab(button.dataset.adminTab)));
     $("admin-signout").addEventListener("click", async () => { if (!supabase || !supabase.auth) return; await supabase.auth.signOut(); session = null; $("admin-auth").classList.remove("hidden"); $("admin-panel").classList.add("hidden"); });
@@ -427,6 +564,11 @@
     $("admin-panel").classList.remove("hidden");
     $("admin-identity").textContent = session.user.email || "Signed in";
     await reloadDashboard();
+    const params = new URLSearchParams(location.search);
+    if (params.get("view") === "support") {
+      activateAdminTab("support");
+      if (params.get("ticket")) await openSupportTicket(params.get("ticket"));
+    }
   }
   document.addEventListener("DOMContentLoaded", init);
 })();

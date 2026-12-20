@@ -363,3 +363,82 @@
 /* Coupon administration */
 .coupon-admin-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .coupon-admin-actions .ghost-button{flex:1 1 150px}
+
+
+/* Customer order progress and delivery center */
+.order-progress-wrap{margin:14px 0 12px;padding:13px 12px;background:#0d1117;border:1px solid #293440;border-radius:10px}
+.order-progress{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:0;padding:0;list-style:none}
+.order-progress-step{position:relative;display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center;color:#727c89;font-size:9px;line-height:1.35}
+.order-progress-step:not(:last-child)::after{content:"";position:absolute;top:10px;left:calc(50% + 14px);width:calc(100% - 28px);height:2px;background:#303844}
+.order-progress-step.completed:not(:last-child)::after{background:#4a9c70}
+.order-progress-dot{z-index:1;display:grid;place-items:center;width:22px;height:22px;border:1px solid #46515f;border-radius:50%;background:#171d25;color:#aeb8c5;font-size:9px;font-weight:800}
+.order-progress-step.completed{color:#8ed9aa}
+.order-progress-step.completed .order-progress-dot{border-color:#347a52;background:#173324;color:#a2edbc}
+.order-progress-step.current{color:#ffd1d6;font-weight:700}
+.order-progress-step.current .order-progress-dot{border-color:#d75a69;background:#3a1c24;color:#fff;box-shadow:0 0 0 3px #d75a6922}
+.order-progress-note{margin:12px 0 4px;color:#c0c8d2;font-size:10px;line-height:1.6}
+.order-last-updated{display:block;color:#788391;font-size:9px}
+.order-progress-cancelled{display:flex;flex-direction:column;gap:4px;margin:13px 0;padding:11px;border:1px solid #63313a;border-radius:9px;background:#26151a}
+.order-progress-cancelled strong{color:#ff9aa3;font-size:10px}
+.order-progress-cancelled span{color:#b9a0a5;font-size:9px}
+.customer-delivery-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.customer-delivery>small{display:block;margin-top:8px;color:#9aab9f;font-size:9px;line-height:1.5}
+@media(max-width:420px){.order-progress-wrap{padding:10px 7px}.order-progress-step{font-size:8px}.order-progress-dot{width:20px;height:20px}.order-progress-step:not(:last-child)::after{top:9px;left:calc(50% + 12px);width:calc(100% - 24px)}}
+
+
+/* Shared customer support center */
+.support-form{display:grid;gap:12px;margin-top:15px}
+.support-form label,.support-admin-filters label,.support-status-controls label{display:grid;gap:7px;color:#c6ccd5;font-size:11px;font-weight:600}
+.support-form input,.support-form select,.support-form textarea,.support-admin-filters select,.support-status-controls select{width:100%;min-height:42px;padding:11px 12px;border:1px solid #343b46;border-radius:9px;background:#0c0f14;color:#f4f5f7;font:500 12px "DM Sans";outline:none}
+.support-form textarea{min-height:110px;resize:vertical;line-height:1.6}
+.support-form input:focus,.support-form select:focus,.support-form textarea:focus,.support-admin-filters select:focus,.support-status-controls select:focus{border-color:#d94b5b;box-shadow:0 0 0 3px #d94b5b1c}
+.support-history-panel{margin-top:18px}
+.support-ticket-list{display:grid;gap:12px;margin-top:16px}
+.support-ticket-card{display:block;width:100%;text-align:left;padding:15px;border:1px solid #303742;border-radius:12px;background:#11151b;color:#eef0f4}
+.support-ticket-card h4{margin:7px 0 4px;font:600 14px "Space Grotesk"}
+.support-ticket-card>small{display:block;margin-top:5px;color:#8c96a4;font-size:10px}
+.support-ticket-head,.support-ticket-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.support-ticket-head h4{margin:7px 0 5px;font:600 15px "Space Grotesk"}
+.support-ticket-head small{color:#d77c88;font-size:9px;letter-spacing:1px;font-weight:700}
+.support-ticket-head .muted{font-size:10px}
+.support-status{display:inline-flex;align-items:center;flex-shrink:0;padding:6px 8px;border:1px solid #454c57;border-radius:999px;background:#191f27;color:#c4cbd4;font-size:9px;font-weight:700;letter-spacing:.3px}
+.support-status.status-waiting_admin{border-color:#70404a;background:#29181e;color:#f1a0a8}
+.support-status.status-waiting_customer{border-color:#695833;background:#282318;color:#e8ca86}
+.support-status.status-resolved{border-color:#315f49;background:#14251c;color:#9de1b8}
+.support-status.status-closed{border-color:#424750;background:#1a1d22;color:#929aa6}
+.support-thread{display:grid;gap:9px;margin:15px 0}
+.support-message{padding:12px;border:1px solid #303742;border-radius:10px;background:#0d1117;overflow-wrap:anywhere}
+.support-message.from-admin{border-color:#59404a;background:#1b151b}
+.support-message-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.support-message-head strong{font-size:10px}
+.support-message-head small{color:#8c96a4;font-size:9px}
+.support-message p{margin:9px 0 0;color:#d5d9df;font-size:11px;line-height:1.7}
+.support-reply-form{display:grid;gap:8px;padding-top:12px;border-top:1px solid #2d333d}
+.support-reply-form label{display:grid;gap:7px;color:#c6ccd5;font-size:11px;font-weight:600}
+.support-reply-form textarea{width:100%;min-height:76px;padding:10px;border:1px solid #343b46;border-radius:9px;background:#0c0f14;color:#f4f5f7;font:500 12px "DM Sans";resize:vertical}
+.support-reply-form button{justify-self:start}
+.support-admin-filters{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}
+.support-admin-filters label{min-width:180px;flex:1}
+.support-admin-layout{display:grid;grid-template-columns:minmax(220px,.75fr) minmax(0,1.45fr);gap:14px;align-items:start}
+.support-admin-list{display:grid;gap:8px;max-height:780px;overflow:auto}
+.support-admin-list .support-ticket-card{cursor:pointer}
+.support-admin-list .support-ticket-card:hover,.support-admin-list .support-ticket-card.active{border-color:#b74b59;background:#1b171d}
+.support-ticket-card-top strong{font-size:11px;line-height:1.45}
+.support-ticket-card-top .support-status{font-size:8px;padding:5px 6px}
+.support-admin-detail{min-height:350px}
+.support-admin-detail h3{margin:8px 0}
+.support-admin-thread{max-height:520px;overflow:auto;padding-right:3px}
+.support-status-controls{display:flex;align-items:end;gap:10px;flex-wrap:wrap;padding-top:14px;border-top:1px solid #303742}
+.support-status-controls label{min-width:190px;flex:1}
+.support-detail-message{margin-top:12px}
+@media(max-width:760px){
+ .support-admin-layout{grid-template-columns:1fr}
+ .support-admin-list{max-height:360px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+ .support-admin-detail{min-height:260px}
+}
+@media(max-width:480px){
+ .support-ticket-head{display:grid;grid-template-columns:1fr;gap:8px}
+ .support-ticket-head .support-status{justify-self:start}
+ .support-admin-filters label{min-width:100%}
+ .support-admin-list{grid-template-columns:1fr}
+}

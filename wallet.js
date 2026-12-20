@@ -90,7 +90,7 @@
     return data;
   }
   function activateAccountView(viewName) {
-    const allowed = ["overview","profile","wallet","orders","referrals","leaderboard","reseller"];
+    const allowed = ["overview","profile","wallet","orders","support","referrals","leaderboard","reseller"];
     const target = allowed.includes(viewName) ? viewName : "overview";
     document.querySelectorAll("[data-account-view]").forEach((button) => button.classList.toggle("active", button.dataset.accountView === target));
     document.querySelectorAll("[data-view]").forEach((view) => view.classList.toggle("hidden", view.dataset.view !== target));
@@ -122,9 +122,11 @@
     // auth-state events for refreshes too; resetting to the URL's original view
     // here caused every section to jump back to Overview.
     if (!sameUser) {
-      activateAccountView(new URLSearchParams(location.search).get("view") || "overview");
+      const initialView = new URLSearchParams(location.search).get("view") || "overview";
+      activateAccountView(initialView);
       loadWallet();
       loadOrders();
+      if (initialView === "support") loadSupport();
       loadAccount();
       attachPendingReferral();
     }
@@ -182,6 +184,37 @@
     }).join("");
   }
 
+  function orderProgressMarkup(order) {
+    const status = String(order.status || "pending").toLowerCase();
+    if (status === "cancelled") {
+      return '<div class="order-progress-cancelled"><strong>Order cancelled</strong><span>This order is no longer being processed.</span></div>';
+    }
+    const steps = ["Order received", "Payment verified", "Preparing order", "Delivered"];
+    const activeIndex = ({ pending: 0, payment_confirmed: 1, processing: 2, delivered: 3 })[status];
+    if (activeIndex === undefined) {
+      return '<p class="order-progress-note">Current status: ' + escapeHtml(status.replace(/_/g, " ")) + '</p>';
+    }
+    const items = steps.map((label, index) => {
+      const state = index < activeIndex ? "completed" : index === activeIndex ? "current" : "upcoming";
+      return '<li class="order-progress-step ' + state + '"' +
+        (index === activeIndex ? ' aria-current="step"' : '') +
+        '><span class="order-progress-dot">' + (index < activeIndex ? "✓" : String(index + 1)) +
+        '</span><span>' + label + '</span></li>';
+    }).join("");
+    const notes = {
+      pending: "Waiting for the store team to verify your payment.",
+      payment_confirmed: "Payment verified. Your order is queued for preparation.",
+      processing: "Your order is being prepared. Delivery will appear here when ready.",
+      delivered: "Your delivery is ready below."
+    };
+    const updated = order.delivered_at || order.updated_at || order.created_at;
+    return '<div class="order-progress-wrap"><ol class="order-progress">' + items +
+      '</ol><p class="order-progress-note">' + notes[status] + '</p>' +
+      '<small class="order-last-updated">Last updated: ' +
+      escapeHtml(updated ? new Date(updated).toLocaleString() : "Not available") +
+      '</small></div>';
+  }
+
   async function loadOrders() {
     const container = $("customer-orders");
     if (!container || !user) return;
@@ -198,11 +231,12 @@
         ).join("<br>") : "Order details unavailable";
         const status = String(order.status || "pending").replace(/_/g, " ");
         return '<article class="customer-order"><div class="customer-order-top"><div><strong>' +
-          escapeHtml(order.order_id) + '</strong><small>' + new Date(order.created_at).toLocaleString() +
+          escapeHtml(order.order_id) + '</strong><small>Placed: ' + new Date(order.created_at).toLocaleString() +
           '</small></div><span class="status ' + escapeAttr(order.status) + '">' + escapeHtml(status) +
-          '</span></div><div class="customer-order-items">' + lines +
+          '</span></div>' + orderProgressMarkup(order) +
+          '<div class="customer-order-items">' + lines +
           '</div><div class="customer-order-total"><span>Order total</span><strong>' +
-          money(order.total_npr) + '</strong></div>' + (order.delivered_content ? '<div class="customer-delivery"><strong>Your manual delivery</strong><pre>' + escapeHtml(order.delivered_content) + '</pre></div>' : '') + '</article>';
+          money(order.total_npr) + '</strong></div>' + (order.delivered_content ? '<div class="customer-delivery"><div class="customer-delivery-heading"><strong>Your delivery</strong><button class="ghost-button small" type="button" data-copy-delivery>Copy details</button></div><pre>' + escapeHtml(order.delivered_content) + '</pre><small>Keep your key private. BRIZZ STORE staff will never ask you to share it publicly.</small></div>' : '') + '</article>';
       }).join("");
     } catch (error) {
       container.innerHTML = "<p class='muted'>" + escapeHtml(error.message) + "</p>";
@@ -409,6 +443,40 @@
       button.disabled = false;
     }
   }
+  function createTopupIdempotencyKey() {
+    if (window.crypto && typeof window.crypto.randomUUID === "function") {
+      return window.crypto.randomUUID().toLowerCase();
+    }
+    const bytes = new Uint8Array(16);
+    if (!window.crypto || typeof window.crypto.getRandomValues !== "function") {
+      throw new Error("Secure top-up submission is unavailable. Please refresh and try again.");
+    }
+    window.crypto.getRandomValues(bytes);
+    bytes[6] = (bytes[6] & 0x0f) | 0x40;
+    bytes[8] = (bytes[8] & 0x3f) | 0x80;
+    const hex = Array.from(bytes, value => value.toString(16).padStart(2, "0")).join("");
+    return hex.slice(0, 8) + "-" + hex.slice(8, 12) + "-" + hex.slice(12, 16) + "-" + hex.slice(16, 20) + "-" + hex.slice(20);
+  }
+
+  async function getTopupIdempotencyKey(customerId, amount, method, file) {
+    if (!window.crypto || !window.crypto.subtle || !file || typeof file.arrayBuffer !== "function") {
+      throw new Error("Secure receipt verification is unavailable. Please refresh the page.");
+    }
+    const buffer = await file.arrayBuffer();
+    const digest = await window.crypto.subtle.digest("SHA-256", buffer);
+    const hash = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, "0")).join("");
+    const fingerprint = [customerId, amount, method, hash].join(":");
+    const storageKey = "brizz_pending_topup_intent";
+    const previous = JSON.parse(localStorage.getItem(storageKey) || "null");
+    if (previous && previous.fingerprint === fingerprint &&
+        /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(previous.key || "")) {
+      return previous.key;
+    }
+    const key = createTopupIdempotencyKey();
+    localStorage.setItem(storageKey, JSON.stringify({ fingerprint: fingerprint, key: key }));
+    return key;
+  }
+
   async function submitTopup() {
     if (!user) return;
     const amount = Number($("topup-amount").value);
@@ -419,21 +487,29 @@
     if (!file || !["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 5 * 1024 * 1024) {
       return message("topup-message", "Upload a JPG, PNG or WEBP receipt image up to 5 MB.");
     }
+    let idempotencyKey;
+    try {
+      idempotencyKey = await getTopupIdempotencyKey(user.id, amount, method, file);
+    } catch (error) {
+      return message("topup-message", error.message || "Secure top-up submission is unavailable.");
+    }
     const button = $("submit-topup");
     button.disabled = true;
     button.textContent = "Uploading receipt...";
     message("topup-message", "");
     try {
       const extension = file.type === "image/png" ? "png" : file.type === "image/webp" ? "webp" : "jpg";
-      const path = user.id + "/" + crypto.randomUUID() + "." + extension;
+      const path = user.id + "/" + idempotencyKey.replace(/-/g, "") + "." + extension;
       const upload = await supabase.storage.from("wallet-proofs").upload(path, file, { contentType: file.type, upsert: false });
-      if (upload.error) throw upload.error;
+      if (upload.error && !/already exists|duplicate/i.test(String(upload.error.message || ""))) throw upload.error;
       button.textContent = "Submitting request...";
       const result = await api("/api/wallet/topup", {
         method: "POST",
+        headers: { "Idempotency-Key": idempotencyKey },
         body: JSON.stringify({ amount, payment_method: method, proof_path: path })
       });
       message("topup-message", "Request " + result.reference + " submitted. Your balance will update after manual verification.", true);
+      try { localStorage.removeItem("brizz_pending_topup_intent"); } catch (_) {}
       $("payment-proof").value = "";
       $("topup-amount").value = "";
       document.querySelectorAll("[data-amount]").forEach((b) => b.classList.remove("active"));
@@ -445,6 +521,45 @@
       button.innerHTML = "Submit top-up request <span>→</span>";
     }
   }
+
+  function supportStatusLabel(status) {
+    return String(status || "open").replace(/_/g, " ").replace(/\b\w/g, letter => letter.toUpperCase());
+  }
+  async function loadSupport() {
+    const container = $("support-ticket-list");
+    if (!container || !user) return;
+    container.innerHTML = "<p class='muted'>Loading your support history...</p>";
+    try {
+      const data = await api("/api/support");
+      const tickets = Array.isArray(data.tickets) ? data.tickets : [];
+      if (!tickets.length) {
+        container.innerHTML = "<p class='muted'>No support tickets yet. Open a ticket above and our team will reply here.</p>";
+        return;
+      }
+      container.innerHTML = tickets.map(ticket => {
+        const messages = (ticket.messages || []).map(item => {
+          const sender = item.sender_type === "admin" ? "BRIZZ STORE team" : "You";
+          return '<article class="support-message ' + (item.sender_type === "admin" ? "from-admin" : "from-customer") + '">' +
+            '<div class="support-message-head"><strong>' + sender + '</strong><small>' +
+            escapeHtml(item.created_at ? new Date(item.created_at).toLocaleString() : "Time unavailable") +
+            '</small></div><p>' + escapeHtml(item.body).replace(/\n/g, "<br>") + '</p></article>';
+        }).join("");
+        const closed = ticket.status === "closed";
+        return '<article class="support-ticket-card" data-support-reference="' + escapeAttr(ticket.public_reference) + '">' +
+          '<div class="support-ticket-head"><div><small>REFERENCE · ' + escapeHtml(ticket.public_reference) +
+          '</small><h4>' + escapeHtml(ticket.subject) + '</h4><p class="muted">' + escapeHtml(supportStatusLabel(ticket.category)) +
+          (ticket.order_id ? " · Order " + escapeHtml(ticket.order_id) : "") + '</p></div><span class="support-status status-' +
+          escapeAttr(ticket.status) + '">' + escapeHtml(supportStatusLabel(ticket.status)) + '</span></div>' +
+          '<div class="support-thread">' + messages + '</div>' +
+          (closed ? '<p class="muted">This ticket is closed. Open a new ticket if you need more help.</p>' :
+          '<form class="support-reply-form" data-support-reply-form><label>Reply to this ticket<textarea data-support-reply-message maxlength="3000" rows="3" required placeholder="Write your reply..."></textarea></label><button class="ghost-button small" type="submit">Send reply</button><span class="muted" data-support-reply-status role="status"></span></form>') +
+          '</article>';
+      }).join("");
+    } catch (error) {
+      container.innerHTML = '<p class="muted">' + escapeHtml(error.message || "Could not load support history.") + '</p>';
+    }
+  }
+
   async function init() {
     $("year").textContent = new Date().getFullYear();
     await captureReferralIntentFromUrl();
@@ -509,6 +624,7 @@
     });
     function navigateAccountView(target, scroll) {
       activateAccountView(target);
+      if (target === "support") loadSupport();
       const params = new URLSearchParams(location.search);
       params.set("view", target);
       history.replaceState(null, "", location.pathname + "?" + params.toString() + location.hash);
@@ -611,8 +727,77 @@
     }));
     $("submit-topup").addEventListener("click", submitTopup);
     $("refresh-wallet").addEventListener("click", () => { loadWallet(); loadOrders(); });
+    $("support-create-form").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const button = $("support-create-button");
+      button.disabled = true;
+      message("support-create-status", "Opening your support ticket...");
+      try {
+        const result = await api("/api/support", {
+          method: "POST",
+          body: JSON.stringify({
+            category: $("support-category").value,
+            subject: $("support-subject").value.trim(),
+            order_reference: $("support-order-reference").value.trim(),
+            message: $("support-message").value.trim()
+          })
+        });
+        $("support-create-form").reset();
+        message("support-create-status", "Ticket opened. Reference: " + (result.reference || "saved") + ". Keep this reference for Telegram replies.", true);
+        await loadSupport();
+      } catch (error) {
+        message("support-create-status", error.message || "Could not open your support ticket.");
+      } finally {
+        button.disabled = false;
+      }
+    });
+    $("support-refresh").addEventListener("click", loadSupport);
+    $("support-ticket-list").addEventListener("submit", async (event) => {
+      const form = event.target.closest("[data-support-reply-form]");
+      if (!form) return;
+      event.preventDefault();
+      const card = form.closest("[data-support-reference]");
+      const textarea = form.querySelector("[data-support-reply-message]");
+      const status = form.querySelector("[data-support-reply-status]");
+      const button = form.querySelector("button[type='submit']");
+      if (!card || !textarea || !textarea.value.trim()) return;
+      button.disabled = true;
+      status.textContent = "Sending...";
+      try {
+        await api("/api/support", {
+          method: "POST",
+          body: JSON.stringify({ reference: card.dataset.supportReference, message: textarea.value.trim() })
+        });
+        textarea.value = "";
+        status.textContent = "Reply sent.";
+        await loadSupport();
+      } catch (error) {
+        status.textContent = error.message || "Could not send reply.";
+      } finally {
+        button.disabled = false;
+      }
+    });
+
     const refreshOrders = $("refresh-orders");
     if (refreshOrders) refreshOrders.addEventListener("click", loadOrders);
+    const customerOrders = $("customer-orders");
+    if (customerOrders) customerOrders.addEventListener("click", async (event) => {
+      const button = event.target.closest("[data-copy-delivery]");
+      if (!button) return;
+      const delivery = button.closest(".customer-delivery");
+      const content = delivery && delivery.querySelector("pre");
+      if (!content) return;
+      const original = button.textContent;
+      try {
+        if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error("Clipboard unavailable");
+        await navigator.clipboard.writeText(content.textContent || "");
+        button.textContent = "Copied!";
+      } catch (_) {
+        button.textContent = "Select text to copy";
+      }
+      button.disabled = true;
+      window.setTimeout(() => { button.textContent = original; button.disabled = false; }, 1800);
+    });
   }
   document.addEventListener("DOMContentLoaded", init);
 })();
