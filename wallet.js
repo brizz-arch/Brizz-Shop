@@ -624,6 +624,7 @@
     });
     function navigateAccountView(target, scroll) {
       activateAccountView(target);
+      if (target === "support") loadSupport();
       const params = new URLSearchParams(location.search);
       params.set("view", target);
       history.replaceState(null, "", location.pathname + "?" + params.toString() + location.hash);
