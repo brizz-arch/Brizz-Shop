@@ -90,7 +90,7 @@
     return data;
   }
   function activateAccountView(viewName) {
-    const allowed = ["overview","profile","wallet","orders","referrals","leaderboard","reseller"];
+    const allowed = ["overview","profile","wallet","orders","support","referrals","leaderboard","reseller"];
     const target = allowed.includes(viewName) ? viewName : "overview";
     document.querySelectorAll("[data-account-view]").forEach((button) => button.classList.toggle("active", button.dataset.accountView === target));
     document.querySelectorAll("[data-view]").forEach((view) => view.classList.toggle("hidden", view.dataset.view !== target));
@@ -519,6 +519,45 @@
       button.innerHTML = "Submit top-up request <span>→</span>";
     }
   }
+
+  function supportStatusLabel(status) {
+    return String(status || "open").replace(/_/g, " ").replace(/\\b\\w/g, letter => letter.toUpperCase());
+  }
+  async function loadSupport() {
+    const container = $("support-ticket-list");
+    if (!container || !user) return;
+    container.innerHTML = "<p class='muted'>Loading your support history...</p>";
+    try {
+      const data = await api("/api/support");
+      const tickets = Array.isArray(data.tickets) ? data.tickets : [];
+      if (!tickets.length) {
+        container.innerHTML = "<p class='muted'>No support tickets yet. Open a ticket above and our team will reply here.</p>";
+        return;
+      }
+      container.innerHTML = tickets.map(ticket => {
+        const messages = (ticket.messages || []).map(item => {
+          const sender = item.sender_type === "admin" ? "BRIZZ STORE team" : "You";
+          return '<article class="support-message ' + (item.sender_type === "admin" ? "from-admin" : "from-customer") + '">' +
+            '<div class="support-message-head"><strong>' + sender + '</strong><small>' +
+            escapeHtml(item.created_at ? new Date(item.created_at).toLocaleString() : "Time unavailable") +
+            '</small></div><p>' + escapeHtml(item.body).replace(/\\n/g, "<br>") + '</p></article>';
+        }).join("");
+        const closed = ticket.status === "closed";
+        return '<article class="support-ticket-card" data-support-reference="' + escapeAttr(ticket.public_reference) + '">' +
+          '<div class="support-ticket-head"><div><small>REFERENCE · ' + escapeHtml(ticket.public_reference) +
+          '</small><h4>' + escapeHtml(ticket.subject) + '</h4><p class="muted">' + escapeHtml(supportStatusLabel(ticket.category)) +
+          (ticket.order_id ? " · Order " + escapeHtml(ticket.order_id) : "") + '</p></div><span class="support-status status-' +
+          escapeAttr(ticket.status) + '">' + escapeHtml(supportStatusLabel(ticket.status)) + '</span></div>' +
+          '<div class="support-thread">' + messages + '</div>' +
+          (closed ? '<p class="muted">This ticket is closed. Open a new ticket if you need more help.</p>' :
+          '<form class="support-reply-form" data-support-reply-form><label>Reply to this ticket<textarea data-support-reply-message maxlength="3000" rows="3" required placeholder="Write your reply..."></textarea></label><button class="ghost-button small" type="submit">Send reply</button><span class="muted" data-support-reply-status role="status"></span></form>') +
+          '</article>';
+      }).join("");
+    } catch (error) {
+      container.innerHTML = '<p class="muted">' + escapeHtml(error.message || "Could not load support history.") + '</p>';
+    }
+  }
+
   async function init() {
     $("year").textContent = new Date().getFullYear();
     await captureReferralIntentFromUrl();
@@ -684,7 +723,58 @@
       document.querySelectorAll("[data-amount]").forEach((b) => b.classList.toggle("active", b === button));
     }));
     $("submit-topup").addEventListener("click", submitTopup);
-    $("refresh-wallet").addEventListener("click", () => { loadWallet(); loadOrders(); });
+    $("refresh-wallet").addEventListener("click", () => { loadWallet(); loadOrders(); });\n
+    $("support-create-form").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const button = $("support-create-button");
+      button.disabled = true;
+      message("support-create-status", "Opening your support ticket...");
+      try {
+        const result = await api("/api/support", {
+          method: "POST",
+          body: JSON.stringify({
+            category: $("support-category").value,
+            subject: $("support-subject").value.trim(),
+            order_reference: $("support-order-reference").value.trim(),
+            message: $("support-message").value.trim()
+          })
+        });
+        $("support-create-form").reset();
+        message("support-create-status", "Ticket opened. Reference: " + (result.reference || "saved") + ". Keep this reference for Telegram replies.", true);
+        await loadSupport();
+      } catch (error) {
+        message("support-create-status", error.message || "Could not open your support ticket.");
+      } finally {
+        button.disabled = false;
+      }
+    });
+    $("support-refresh").addEventListener("click", loadSupport);
+    $("support-ticket-list").addEventListener("submit", async (event) => {
+      const form = event.target.closest("[data-support-reply-form]");
+      if (!form) return;
+      event.preventDefault();
+      const card = form.closest("[data-support-reference]");
+      const textarea = form.querySelector("[data-support-reply-message]");
+      const status = form.querySelector("[data-support-reply-status]");
+      const button = form.querySelector("button[type='submit']");
+      if (!card || !textarea || !textarea.value.trim()) return;
+      button.disabled = true;
+      status.textContent = "Sending...";
+      try {
+        await api("/api/support", {
+          method: "POST",
+          body: JSON.stringify({ reference: card.dataset.supportReference, message: textarea.value.trim() })
+        });
+        textarea.value = "";
+        status.textContent = "Reply sent.";
+        await loadSupport();
+      } catch (error) {
+        status.textContent = error.message || "Could not send reply.";
+      } finally {
+        button.disabled = false;
+      }
+    });
+
     const refreshOrders = $("refresh-orders");
     if (refreshOrders) refreshOrders.addEventListener("click", loadOrders);
     const customerOrders = $("customer-orders");
