@@ -540,7 +540,7 @@
           return '<article class="support-message ' + (item.sender_type === "admin" ? "from-admin" : "from-customer") + '">' +
             '<div class="support-message-head"><strong>' + sender + '</strong><small>' +
             escapeHtml(item.created_at ? new Date(item.created_at).toLocaleString() : "Time unavailable") +
-            '</small></div><p>' + escapeHtml(item.body).replace(/\\n/g, "<br>") + '</p></article>';
+            '</small></div><p>' + escapeHtml(item.body).replace(/\n/g, "<br>") + '</p></article>';
         }).join("");
         const closed = ticket.status === "closed";
         return '<article class="support-ticket-card" data-support-reference="' + escapeAttr(ticket.public_reference) + '">' +
