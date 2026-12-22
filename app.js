@@ -642,6 +642,14 @@
       const accountBoot = await window.brizzAuth.bootstrap();
       authBoot = accountBoot;
       walletClient = accountBoot.client;
+      // The account dialog may have opened before auth/CAPTCHA bootstrap finished.
+      // Mount now so the already-open dialog does not remain stuck without a challenge.
+      const accountDialog = byId("account-dialog");
+      if (accountDialog && accountDialog.open && authBoot.mountCaptcha) {
+        authBoot.mountCaptcha("account-captcha").catch(() =>
+          accountAuthMessage("Security check could not load. Refresh and try again.")
+        );
+      }
       const initialAuthEventVersion = authEventVersion;
       walletClient.auth.onAuthStateChange((_event, nextSession) => {
         authEventVersion += 1;

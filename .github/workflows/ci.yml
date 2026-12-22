@@ -60,3 +60,6 @@ jobs:
           }
           console.log('Catalogue valid:', productIds.size, 'products,', variantIds.size, 'priced plans');
           NODE
+
+      - name: Validate Supabase bootstrap schema
+        run: node scripts/validate-schema.js
