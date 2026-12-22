@@ -156,11 +156,14 @@
         const perCustomer=c.max_uses===null?"Unlimited uses per customer":Number(c.max_uses)+" use"+(Number(c.max_uses)===1?"":"s")+" per customer";
         const usage=Number(c.used_count||0)+" successful purchase"+(Number(c.used_count)===1?"":"s");
         let expiry="No expiry";
+        const expired=Boolean(c.expires_at&&Date.parse(c.expires_at)<=Date.now());
+        const active=Boolean(c.is_active)&&!expired;
+        const couponStatus=expired?"PAUSED · EXPIRED":(active?"ACTIVE":"PAUSED");
         if(c.expires_at){
           const remaining=Date.parse(c.expires_at)-Date.now();
           expiry=remaining<=0?"Expired":(Math.ceil(remaining/86400000)+" day"+(Math.ceil(remaining/86400000)===1?"":"s")+" left · expires "+dateLabel(c.expires_at));
         }
-        return '<article class="panel coupon-admin-card"><div class="review-head"><div><div class="eyebrow">SHARED COUPON CODE</div><h3 class="coupon-code-title">'+safe(c.code)+'</h3><p class="muted">'+safe(discount)+' · Minimum NPR '+Number(c.min_order_npr||0).toLocaleString("en-IN")+'</p><p class="review-date">'+safe(perCustomer)+' · '+safe(usage)+'</p><p class="review-date">'+safe(expiry)+'</p></div><span class="status">'+(c.is_active?'ACTIVE':'PAUSED')+'</span></div><div class="coupon-admin-actions"><button type="button" class="ghost-button" data-coupon-edit="'+safe(c.id)+'">Edit limits / days</button><button type="button" class="ghost-button" data-coupon-toggle="'+safe(c.id)+'" data-active="'+String(Boolean(c.is_active))+'">'+(c.is_active?'Pause coupon':'Activate coupon')+'</button></div></article>';
+        return '<article class="panel coupon-admin-card"><div class="review-head"><div><div class="eyebrow">SHARED COUPON CODE</div><h3 class="coupon-code-title">'+safe(c.code)+'</h3><p class="muted">'+safe(discount)+' · Minimum NPR '+Number(c.min_order_npr||0).toLocaleString("en-IN")+'</p><p class="review-date">'+safe(perCustomer)+' · '+safe(usage)+'</p><p class="review-date">'+safe(expiry)+'</p></div><span class="status">'+safe(couponStatus)+'</span></div><div class="coupon-admin-actions"><button type="button" class="ghost-button" data-coupon-edit="'+safe(c.id)+'">Edit limits / days</button><button type="button" class="ghost-button" data-coupon-toggle="'+safe(c.id)+'" data-active="'+String(active)+'" '+(expired?'disabled title="Set a new validity period before reactivating"':'')+'>'+(active?'Pause coupon':'Activate coupon')+'</button></div></article>';
       }).join("");
       document.querySelectorAll("[data-coupon-toggle]").forEach(button=>button.addEventListener("click",toggleCoupon));
       document.querySelectorAll("[data-coupon-edit]").forEach(button=>button.addEventListener("click",editCoupon));
