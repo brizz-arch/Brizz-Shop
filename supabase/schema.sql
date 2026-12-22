@@ -13,7 +13,7 @@ create table if not exists public.wallet_transactions (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null references auth.users(id) on delete cascade,
   kind text not null check (kind in ('topup','purchase','refund','adjustment')),
-  amount_npr bigint not null check (amount_npr > 0),
+  amount_npr bigint not null check (amount_npr > 0 and (kind <> 'topup' or amount_npr between 50 and 50000)),
   status text not null check (status in ('pending','approved','rejected')),
   reference text unique,
   note text,
