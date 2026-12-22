@@ -748,3 +748,15 @@ select cron.schedule(
   '* * * * *',
   'select public.pause_expired_brizz_coupons();'
 );
+
+
+-- Keep the validity-days field available in both full-schema installs and incremental upgrades.
+alter table public.store_coupons
+  add column if not exists validity_days integer;
+
+alter table public.store_coupons
+  drop constraint if exists store_coupons_validity_days_check;
+alter table public.store_coupons
+  add constraint store_coupons_validity_days_check
+  check (validity_days is null or validity_days between 1 and 3650);
+
