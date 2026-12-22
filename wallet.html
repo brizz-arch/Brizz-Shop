@@ -98,6 +98,17 @@
             <button class="primary-button" id="save-profile" type="button">Save profile <span>→</span></button>
             <p class="message" id="profile-message" role="status"></p>
           </div>
+          <div class="panel">
+            <div class="eyebrow">CONNECTED ACCOUNT</div><h3>Telegram</h3>
+            <p class="muted" id="telegram-link-status">Checking Telegram connection...</p>
+            <div class="profile-telegram-actions">
+              <button class="primary-button" id="generate-telegram-link" type="button">Generate one-time code →</button>
+              <button class="ghost-button" id="disconnect-telegram" type="button" hidden>Disconnect Telegram</button>
+            </div>
+            <p class="referral-code" id="telegram-link-code" hidden></p>
+            <p class="message" id="telegram-link-message" role="status"></p>
+            <p class="muted">Disconnecting Telegram does not delete your BRIZZ account, wallet balance or saved orders.</p>
+          </div>
         </section>
         <section class="account-view hidden" data-view="wallet">
         <div class="wallet-columns">
@@ -166,6 +177,6 @@
   <footer><span>© <span id="year"></span> BRIZZ STORE · Nepal 🇳🇵</span><a href="/">Back to store ↗</a></footer>
 
   <script src="/auth-client.js" defer></script>
-  <script src="/wallet.js?v=referral-signup-attribution-20261203" defer></script>
+  <script src="/wallet.js?v=telegram-unlink-20261222" defer></script>
 </body>
 </html>
