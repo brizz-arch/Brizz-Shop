@@ -20,7 +20,7 @@ for (const [tag, count] of tagCounts) {
 // Catch a single-dollar typo that a paired-tag count cannot see.
 assert.doesNotMatch(
   schema,
-  /\bas\s+\$(?!\$)/i,
+  /\bas\s+\$(?!\$)(?![A-Za-z_][A-Za-z0-9_]*\$)/i,
   "A SQL function appears to use an incomplete dollar-quote delimiter."
 );
 
