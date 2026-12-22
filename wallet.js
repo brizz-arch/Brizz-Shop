@@ -212,6 +212,7 @@
   async function loadTelegramLink() {
     const status = $("telegram-link-status");
     const button = $("generate-telegram-link");
+    const disconnectButton = $("disconnect-telegram");
     if (!status || !button) return;
     try {
       const data = await api("/api/wallet/telegram-link");
@@ -219,10 +220,18 @@
         status.textContent = "Connected" + (data.telegramUsername ? " to @" + data.telegramUsername : "") + ". Your bot can use your wallet and website order history.";
         button.disabled = true;
         button.textContent = "Telegram account connected";
+        if (disconnectButton) {
+          disconnectButton.hidden = false;
+          disconnectButton.disabled = false;
+        }
       } else {
         status.textContent = "Not connected yet. Generate a one-time code, then send /link to the BRIZZ STORE bot and paste it there.";
         button.disabled = false;
         button.textContent = "Generate one-time code →";
+        if (disconnectButton) {
+          disconnectButton.hidden = true;
+          disconnectButton.disabled = true;
+        }
       }
     } catch (error) {
       status.textContent = error.message || "Could not check Telegram connection.";
@@ -558,6 +567,27 @@
       } catch (error) {
         message("telegram-link-message", error.message);
         telegramLinkButton.disabled = false;
+      }
+    });
+    const disconnectTelegramButton = $("disconnect-telegram");
+    if (disconnectTelegramButton) disconnectTelegramButton.addEventListener("click", async () => {
+      const confirmed = window.confirm(
+        "Disconnect Telegram from your BRIZZ account? This removes the bot's access to your website wallet and linked website orders. Your BRIZZ account, balance and saved orders will not be deleted."
+      );
+      if (!confirmed) return;
+      disconnectTelegramButton.disabled = true;
+      const generateButton = $("generate-telegram-link");
+      if (generateButton) generateButton.disabled = true;
+      message("telegram-link-message", "Disconnecting Telegram...");
+      try {
+        await api("/api/wallet/telegram-link", { method: "DELETE", body: "{}" });
+        $("telegram-link-code").hidden = true;
+        message("telegram-link-message", "Telegram disconnected. Your BRIZZ account, wallet and order history are still saved.", true);
+        await loadTelegramLink();
+      } catch (error) {
+        message("telegram-link-message", error.message || "Could not disconnect Telegram.");
+        disconnectTelegramButton.disabled = false;
+        if (generateButton) generateButton.disabled = false;
       }
     });
     $("copy-referral").addEventListener("click",async()=>{
