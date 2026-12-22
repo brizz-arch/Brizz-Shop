@@ -25,14 +25,7 @@
 <section id="brizz-maintenance" role="status" aria-live="polite"><div class="maintenance-card"><div class="maintenance-mark">B.</div><div class="maintenance-eyebrow">BRIZZ STORE · MAINTENANCE MODE</div><h1 id="brizz-maintenance-title">We are making improvements.</h1><div class="maintenance-line"></div><p id="brizz-maintenance-message">We are fixing several parts of the website and improving your experience. Please check back soon.</p><small>THANK YOU FOR YOUR PATIENCE</small></div></section>
 <script>(function(){fetch('/api/maintenance',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(data=>{if(data&&data.enabled){document.getElementById('brizz-maintenance-title').textContent=data.title||'We are making improvements.';document.getElementById('brizz-maintenance-message').textContent=data.message||'BRIZZ STORE is undergoing maintenance. Please check back soon.';document.getElementById('brizz-maintenance').classList.add('active');document.body.style.overflow='hidden';}}).catch(()=>{});})();</script>
   <header class="wallet-header dashboard-header">
-    <a class="brand" href="/"><span class="brand-mark">B<span>.</span></span><span class="brand-copy"><strong>BRIZZ</strong><small>STORE</small></span></a>
-    <nav aria-label="Member navigation">
-    <a href="/">Store</a><a class="active" href="/dashboard?view=overview">Dashboard</a>
-    <a href="/dashboard?view=wallet">Wallet</a><a href="/dashboard?view=orders">Orders</a>
-    <a href="/dashboard?view=referrals">Referrals</a><a href="/dashboard?view=leaderboard">Leaderboard</a>
-    <a href="/dashboard?view=reseller">Reseller</a>
-    <a href="/link-helper">Tools</a>
-  </nav>
+    <a class="brand" href="/" aria-label="BRIZZ STORE home"><span class="brand-mark">B<span>.</span></span><span class="brand-copy"><strong>BRIZZ</strong><small>STORE</small></span></a>
   </header>
   <main class="wallet-shell">
     <div class="wallet-intro">
@@ -118,12 +111,16 @@
             <p class="message" id="profile-message" role="status"></p>
           </div>
           <div class="panel telegram-link-panel">
-            <div class="eyebrow">CONNECTED SHOPPING</div><h3>Connect your Telegram</h3>
+            <div class="eyebrow">CONNECTED SHOPPING</div><h3>Telegram connection</h3>
             <p class="muted">Link your Telegram account to use the same wallet and view website orders inside the BRIZZ STORE bot. Shopping without linking still works.</p>
             <p class="muted" id="telegram-link-status">Checking Telegram connection...</p>
-            <button class="primary-button" id="generate-telegram-link" type="button">Generate one-time code <span>→</span></button>
+            <div class="profile-telegram-actions">
+              <button class="primary-button" id="generate-telegram-link" type="button">Generate one-time code <span>→</span></button>
+              <button class="ghost-button" id="disconnect-telegram" type="button" hidden>Disconnect Telegram</button>
+            </div>
             <div class="referral-code" id="telegram-link-code" hidden></div>
             <p class="message" id="telegram-link-message" role="status" aria-live="polite"></p>
+            <p class="muted">Disconnecting Telegram does not delete your BRIZZ account, wallet balance or saved orders.</p>
           </div>
         </section>
         <section class="account-view hidden" data-view="wallet">
@@ -213,6 +210,6 @@
   <footer><span>© <span id="year"></span> BRIZZ STORE · Nepal 🇳🇵</span><a href="/">Back to store ↗</a></footer>
 
   <script src="/auth-client.js?v=auth-session-fix-20261203" defer></script>
-  <script src="/wallet.js?v=referral-signup-attribution-20261203" defer></script>
+  <script src="/wallet.js?v=telegram-unlink-20261222" defer></script>
 </body>
 </html>
