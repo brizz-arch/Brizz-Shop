@@ -16,19 +16,28 @@ function envFor(secret = "preview_test_secret_123") {
     TELEGRAM_WEBHOOK_SECRET: secret,
     DB: {
       prepare(sql) {
-        assert.match(sql, /INSERT OR IGNORE INTO telegram_updates/);
-        return {
-          bind(id, receivedAt) {
-            assert.equal(typeof receivedAt, "string");
-            return {
-              async run() {
-                const duplicate = seen.has(id);
-                seen.add(id);
-                return { meta: { changes: duplicate ? 0 : 1 } };
-              }
-            };
-          }
-        };
+        if (sql.includes("INSERT OR IGNORE INTO telegram_updates")) {
+          return {
+            bind(id, receivedAt) {
+              assert.equal(typeof receivedAt, "string");
+              return {
+                async run() {
+                  const duplicate = seen.has(id);
+                  seen.add(id);
+                  return { meta: { changes: duplicate ? 0 : 1 } };
+                }
+              };
+            }
+          };
+        }
+        if (sql.includes("FROM products WHERE is_active = 1")) {
+          return { async all() {
+            return { results: [
+              { id: "p1", slug: "sample", name: "Sample Product", description: "Preview item", price_npr: 125 }
+            ] };
+          } };
+        }
+        throw new Error("Unexpected SQL");
       }
     }
   };
@@ -88,4 +97,18 @@ test("Telegram endpoint rejects invalid update IDs", async () => {
     body: JSON.stringify({ update_id: -1 })
   }), env);
   assert.equal(response.status, 400);
+});
+
+test("public catalogue returns only active product fields", async () => {
+  const response = await worker.fetch(new Request("https://preview.test/api/products"), envFor());
+  const body = await response.json();
+  assert.equal(response.status, 200);
+  assert.equal(body.products.length, 1);
+  assert.equal(body.products[0].price_npr, 125);
+  assert.equal("key_ciphertext" in body.products[0], false);
+});
+
+test("public catalogue rejects non-GET requests", async () => {
+  const response = await worker.fetch(new Request("https://preview.test/api/products", { method: "POST" }), envFor());
+  assert.equal(response.status, 405);
 });
