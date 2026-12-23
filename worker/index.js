@@ -17,6 +17,20 @@ export default {
       });
     }
 
+    if (url.pathname === "/api/products") {
+      if (request.method !== "GET") return json({ error: "method_not_allowed" }, 405);
+      if (!env.DB) return json({ error: "database_unavailable" }, 503);
+
+      try {
+        const result = await env.DB.prepare(
+          "SELECT id, slug, name, description, price_npr FROM products WHERE is_active = 1 ORDER BY name ASC LIMIT 100"
+        ).all();
+        return json({ products: result.results || [] });
+      } catch {
+        return json({ error: "database_unavailable" }, 503);
+      }
+    }
+
     if (url.pathname === "/api/telegram") {
       if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
       if (!env.TELEGRAM_WEBHOOK_SECRET || !env.DB) {
